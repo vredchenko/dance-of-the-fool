@@ -1,6 +1,7 @@
 # Pre-launch scope: public-facing improvements
 
-**Status:** proposal for review, nothing implemented yet.
+**Status:** revised after review on 2026-12-11; nothing implemented yet. The task
+breakdown is in section 7.
 **Audited on 2026-12-09:** `main` at `ceb9a82`, release
 [v1.0.0](https://github.com/vredchenko/dance-of-the-fool/releases/tag/v1.0.0),
 the live site at <https://vredchenko.github.io/dance-of-the-fool/>, and the four
@@ -42,28 +43,22 @@ What a first-time visitor runs into today:
 
 ---
 
-## 2. Decisions needed
+## 2. Decisions
 
-Each has a recommended default; a tick is enough.
+Approved as recommended in the review of 2026-12-11.
 
-- [ ] **Canonical names.** Recommend the majority forms: *Gil / Gilel*, *Ix-Chel*,
+- [x] **Canonical names.** Recommend the majority forms: *Gil / Gilel*, *Ix-Chel*,
       *Elza*, *Vandlik*; author as *Illarion Pavliuk* everywhere (the site hero,
       PDF and EPUB currently say *Pavlyuk*; README and meta tags say *Pavliuk*).
-- [ ] **Wording of the permission status.** The site says "not affiliated with or
-      endorsed by". If anything has changed since the author was contacted, the
-      About page should say so in your words.
-- [ ] **Contact details to publish.** Which email address, plus LinkedIn and GitHub.
-      Recommend a dedicated alias, since a public address on a page linked from
-      YouTube will be harvested.
-- [ ] **GitHub Discussions on?** Recommend yes: it is the one public venue that
+- [x] **GitHub Discussions on?** Recommend yes: it is the one public venue that
       needs no new account on your side.
-- [ ] **Illustrations made in-house as vector plates,** with two pilot plates for
+- [x] **Illustrations made in-house as vector plates,** with two pilot plates for
       style approval before the other ten. Alternative: I write the brief pack and
       you run it through an image model.
-- [ ] **Feedback widget without the screenshot** (see 5.2 for why and the
+- [x] **Feedback widget without the screenshot** (see 5.2 for why and the
       alternatives).
-- [ ] **Issue tracker tidy-up** as proposed in Appendix A.
-- [ ] **Translator's notes hidden by default** for readers, one tap to show.
+- [x] **Issue tracker tidy-up** as proposed in Appendix A.
+- [x] **Translator's notes hidden by default** for readers, one tap to show.
 
 ---
 
@@ -84,7 +79,7 @@ Effort: S = under an hour, M = a few hours, L = a day or more.
 | 7 | **About page** with five short sections: the book · the author · the publisher and where to buy · how this translation was made · get in touch. Linked from the header and hero. Details in section 5 and Appendix C. | Today: one footer paragraph, publisher named only in Cyrillic, no author bio, no maintainer contact. | M |
 | 8 | **Downloads.** Add EPUB / PDF buttons to the hero. Fix the files: title and author metadata, bookmarks, real chapters, book-sized pages (not US Letter), serif body, a colophon page with the disclaimer and a link back, compressed cover. | PDF metadata `(anonymous)`, 0 bookmarks; EPUB nav "Chapter 1–6"; 1.3 MB PNG cover inside each file. | L |
 | 9 | **Repository front door.** Set the repo description, website link and topics; tidy the notes-as-issues and the stale PR and branches (Appendix A). | Description, homepage and topics are all empty. | S |
-| 10 | **Release 2.0.0** with all of the above, at least three days before the video, then freeze. | Book content changes bump the major version per `docs/VERSIONING.md`. | S |
+| 10 | **Launch check and freeze:** cross-device pass and link check at least three days before the video, then no further changes. | Each task above ships as its own release (section 7). | S |
 
 | | |
 |---|---|
@@ -212,19 +207,58 @@ justifies it.
 
 ## 6. Proposed sequence
 
-One step at a time, each a separate PR for review.
+One step at a time: text first, then structure, people, phones, look, feedback,
+and a final check. Section 7 turns this into tasks.
 
-1. **This document** agreed.
-2. **Text hygiene:** items 2–5 (scaffolding, seams, notes default, names).
-3. **Structure:** item 6 (parts and chapters) and item 8 (downloads).
-4. **People:** item 7 (About, author, publisher, contact) and item 9 (repo front door).
-5. **Phones:** item 1, then page weight (item 12).
-6. **Look:** two pilot plates → approval → redesign and remaining plates (item 11).
-7. **Feedback:** items 13–14.
-8. **Release 2.0.0,** cross-device check, link check, freeze.
+---
 
-Steps 2–5 are the minimum worth having before the video. Steps 6–7 make it
-memorable.
+## 7. Task breakdown
+
+Each task is one GitHub issue, closed by one pull request, shipped as one release.
+Tasks run in order, one open PR at a time, so version bumps never collide.
+
+Versions follow [`docs/VERSIONING.md`](../VERSIONING.md): book changes bump X,
+website changes bump Y, anything else bumps Z, and the highest applicable part
+wins. The repo is at 1.0.0 today. Each PR carries its own `VERSION` bump; after
+the merge, the release is one run of the *Release* workflow.
+
+### Before the video
+
+| Task | Issue title | Covers | Kind | Release |
+|------|-------------|--------|------|---------|
+| T1 | Text pass: remove scaffolding, unify names, normalise part and chapter markup | Items 2, 5 and the markup half of 6. Adds a glossary file. Three commits, one per concern. | book | 2.0.0 |
+| T2 | Reader: continuous prose across page seams; notes hidden by default | Items 3, 4. Same joining applied to PDF and EPUB. | website | 2.1.0 |
+| T3 | Reader: contents by part and chapter, one page per chapter | Rest of item 6; the per-chapter split from item 12. | website | 2.2.0 |
+| T4 | Mobile: compact header and bottom bar | Item 1. | website | 2.3.0 |
+| T5 | Downloads: finished PDF and EPUB, download buttons in the hero | Item 8. | website | 2.4.0 |
+| T6 | About page: the book, the author, the publisher, the method, get in touch | Item 7, section 5.1, Appendix C. | website | 2.5.0 |
+| T7 | Repository front door and community setup | Items 9, 14 and Appendix A: description and topics, notes-as-issues, [pull request 19](https://github.com/vredchenko/dance-of-the-fool/pull/19), stale branches, Discussions, issue forms, labels. | other | 2.5.1 |
+| T8 | Page weight: lazy search index, WebP cover, self-hosted fonts | Rest of item 12. | website | 2.6.0 |
+| T9 | Visual identity and twelve illustrations | Item 11, section 4. Two pilot plates are posted on the PR for approval before the rest is drawn. Includes social card, favicon, 404 page. | website | 2.7.0 |
+| T10 | Select-to-comment feedback | Item 13, section 5.2 option A. | website | 2.8.0 |
+| T11 | Launch check and freeze | Item 10. A checklist issue; a PR and release only if the check finds something. | n/a | n/a |
+
+T1 to T6 are the minimum worth having before the video. T7 is mostly repository
+settings and can run alongside. T8 to T10 make it memorable.
+
+### After the video, or if time allows
+
+| Task | Issue title | Covers | Kind | Release |
+|------|-------------|--------|------|---------|
+| T12 | Dependencies and CI: Astro and Tailwind upgrade, current Node, Dependabot | Item 16. | other | patch |
+| T13 | Search-engine basics: sitemap, canonical URLs, book metadata, titles | Item 17. | website | minor |
+| T14 | Docs refresh: `CLAUDE.md`, README; remove `docs/launch/` | Item 18. | other | patch |
+
+### Needs the maintainer
+
+| Task | Issue title | Covers | Blocked on |
+|------|-------------|--------|------------|
+| T15 | Cookie-less visit counter | Item 15. | Choice of provider and an account there. |
+| T16 | Custom domain | Item 19. | A DNS record; only worth doing before the video. |
+
+**This pull request.** Merge it; do not close it. The issues link to the screenshots
+in `docs/launch/img/`, which exist only on this branch until it is merged. T14
+removes the folder once the launch is over.
 
 ---
 
