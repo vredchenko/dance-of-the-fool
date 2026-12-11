@@ -190,7 +190,7 @@ In the distance Vandlik's rifle rumbled—she was concentratedly burning beasts 
 
 Abu's tester beeped, glowing with green light. Alex and I, as if coming to our senses, dragged the major onto the linkor. Irma looked at the black scorched spot on the snow and cried. I had to grab her by the shoulders and forcibly drag her inside. The heavy ship hatch clanged shut. "Three Crowns of Cortez" trembled with its whole hull, breaking free from the mycelium's last embrace.
 
-**15**
+### 15
 
 We exited the transverse jump one-sixth of a light year from the Sun. Jeweler's precision. One short jump remained directly to Earth. Three weeks with acceleration and deceleration.
 
@@ -272,8 +272,7 @@ Kyiv, 2012–2018
 
 ## Page 466
 
-**DISCLAIMER**
-
+# DISCLAIMER
 
 I must admit, I made up this story. It's not excluded that it will actually happen in the future, but for now all characters are fictional, coincidences are accidental and all that. But...
 

@@ -220,7 +220,7 @@ The meaning of her words slowly sinks to the bottom of consciousness—like in t
 
 "She's alive, your Elza. Was found. How could you forget that!"
 
-**12**
+### 12
 
 Sixteen hours until evacuation.
 

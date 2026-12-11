@@ -19,6 +19,8 @@ except ImportError:
     EBOOKLIB_AVAILABLE = False
     print("⚠ Warning: ebooklib not installed. Install with: pip install ebooklib")
 
+from book_markup import split_annotation
+
 REPO_ROOT = Path(__file__).parent.parent
 
 
@@ -39,6 +41,9 @@ def load_translation_chunks() -> List[Dict[str, Any]]:
         # For reader-friendly output, get clean content without chunk/page headers
         # Remove the main header (# Translation: Pages X-Y (Chunk N/39))
         content = re.sub(r'^#\s+Translation:.*?\n', '', content, flags=re.MULTILINE, count=1)
+
+        # The annotation (publisher's blurb) is front matter, placed after the title page
+        content, annotation = split_annotation(content)
 
         # Remove page markers (## Page N)
         content = re.sub(r'^##\s+Page\s+\d+\n', '', content, flags=re.MULTILINE)
@@ -79,6 +84,7 @@ def load_translation_chunks() -> List[Dict[str, Any]]:
         chunks.append({
             "chunk_number": chunk_num,
             "content": content,
+            "annotation": annotation,
             "uncertainties": uncertainties
         })
 
@@ -138,8 +144,11 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False):
     book.add_author('Illarion Pavliuk')
     book.set_language('en')
 
-    # Add description
-    if include_uncertainties:
+    # Description: the book's annotation (publisher's blurb), where the source has one
+    annotation = next((c['annotation'] for c in chunks if c['annotation']), '')
+    if annotation:
+        description = ' '.join(annotation.split())
+    elif include_uncertainties:
         description = 'English translation of "Танець недоумка" by Ілларіон Павлюк, including translator notes and uncertainties.'
     else:
         description = 'English translation of "Танець недоумка" by Ілларіон Павлюк.'
@@ -274,6 +283,23 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False):
 
     # Track all chapters for spine and TOC
     all_chapters = [title_page]
+
+    # Annotation page after the title page (front matter, not in the TOC)
+    if annotation:
+        annotation_page = epub.EpubHtml(title='Annotation', file_name='annotation.xhtml', lang='en')
+        annotation_page.content = f'''<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Annotation</title>
+<link href="style/nav.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div style="margin-top: 3em;">
+{markdown_to_html(annotation)}
+</div>
+</body>
+</html>'''
+        book.add_item(annotation_page)
+        all_chapters.append(annotation_page)
     toc = []
 
     # Process each chunk, combining content naturally without chunk headers

@@ -152,7 +152,7 @@ But I stood with my mouth open, trying to clothe in words what I saw:
 
 "What the hell is this..."
 
-**33**
+### 33
 
 "A basement of an abandoned building," Irma chuckled. "What should it be like, in your opinion?"
 
@@ -252,13 +252,11 @@ I released my hands, plopping to the floor. It seems Irma also jumped down and t
 
 Fear is cocaine. It makes you deaf to reason's arguments, and you see only what you're afraid to see.
 
-## Page 263 - Part 3: Woman with Jaguar Eyes
+## Page 263
 
-**Part 3**
+# Part 3: Woman with Jaguar Eyes
 
-**Woman with Jaguar Eyes**
-
-**1**
+### 1
 
 Light cut my eyes even through closed eyelids. Very bright. I squinted with all my might. Felt better. And immediately felt something on my cheeks. "Hands," I understood. "Someone's hands in rubber gloves." My eyelids were roughly pulled down. Blinding white light slashed me, it seemed, not even in the eyes but in the frontal lobe of my brain and spread as pain from temples to the very back of my head.
 

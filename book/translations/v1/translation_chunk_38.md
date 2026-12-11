@@ -154,7 +154,7 @@ With a lightning movement she grabs me by the loops. So fast I didn't have time 
 
 "Listen to me! Listen!" her tone is now icy. "You forgot about transmarginal inhibition. In the next day everyone will die!"
 
-**13**
+### 13
 
 "Quiet, quiet..." I try to unhook her hand from my tunic, but it doesn't work right away. "Calm down. You need to calm down."
 
@@ -312,7 +312,7 @@ engines along with the stabilizer. Spinning hysterically, the shuttle crashed ri
 
 The black column of oily smoke raised into the sky—the last thing we saw before our boat pierced the cloud layer.
 
-**14**
+### 14
 
 At noon by colony time, the linkor "Three Crowns of Cortez," so large it wasn't even assembled on Earth but in space, with the unhurried grace of a whale was entering the dense atmospheric layers of planet Ix-Chel. With every protrusion of its hull it drew a white contrail in the sky, and the plating had already begun to heat from friction, despite nearly minus fifty overboard. Linkors aren't designed for planetary landings about the same way a sailing galleon of that same Hernan Cortez wasn't designed to crawl belly-first onto coastal sand. But due to the colossal safety margin, the "Three Crowns" really could withstand the insane load during atmospheric descent. Or they might not withstand. Before first-class pilot Alex Pai actually performed such a landing, all these assumptions were no more than the subject of drunk arguments.
 

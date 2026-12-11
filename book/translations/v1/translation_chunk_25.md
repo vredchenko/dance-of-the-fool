@@ -10,7 +10,7 @@ I remembered! As if I opened a door on a bright sunny day.
 
 What kind of mutagen is in your thermos, Irma?
 
-**6**
+### 6
 
 We stood near the unfinished sports complex—Alex and I. The complex was already assembled, all that remained was to install the equipment. Thick twilight had fallen. There were no lights here, and only the sky diluted the darkness a bit through gaps in the low clouds. Irma was running at least twenty minutes late. We were genuinely nervous, thinking something had happened.
 
@@ -324,7 +324,7 @@ We were outside literally in a few seconds. The reaper didn't follow us. Blood r
 
 I rushed to the biostation where we planned to borrow an all-terrain vehicle. Twenty minutes remained until the first reapers would start coming out of stupor. There was a danger we wouldn't make it. But at that moment I wasn't even scared that our plan might fail. I was scared by the realization that a bloodless evacuation wouldn't work. There was no doubt left—the reapers would kill.
 
-**7**
+### 7
 
 ...A wasteland. Millions of sunspot butterflies—like the most delicate flowers swaying in the wind. To the black door in the white wall no more than ten steps remain. Up there indifferent hands lay new brick after new brick on top of the fluttering velvety black-and-orange butterfly wings. And these wings tremble and tear upward, as if trying to make the building itself take flight... And here, below, I must take ten more painful steps. Ten more times lower my foot onto the cloud of butterflies that thickly cover every blade of grass and sparkle with a yellow-hot pattern. Now from that crunch their little bodies make during death, I've also started feeling nauseous. Strongly, irresistibly nauseous, interrupting my breathing and robbing me of will. But I must reach it.
 

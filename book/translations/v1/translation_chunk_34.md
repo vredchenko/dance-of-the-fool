@@ -82,7 +82,7 @@ I quickly backed up just in case, keeping my "Shiva" at the ready. Irma's look s
 
 "The thermos. We forgot the thermos."
 
-## Page 401 (Section 5)
+### 5
 
 Vandlik doesn't open for a long time. Elza sits on my back again.
 
@@ -310,7 +310,7 @@ And in her already completely stunned eyes appeared an almost superstitious fear
 
 And left.
 
-## Page 408 (Section 6)
+### 6
 
 The cigarette's light was visible from afar. Alex was waiting for me by the unfinished complex where Irma once grew reapers. He was on controlled territory, but here, as before, was empty.
 

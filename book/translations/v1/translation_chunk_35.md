@@ -242,7 +242,9 @@ Then she straightened and with a sudden, sharp movement struck my wrist. A bit a
 
 Vision with some painful slippage fixed on the huge assault knife sticking out of the plastic cutting board. I don't know where she pulled it from... But on the other side of the black matte blade on the white plastic board... lay in a pool of blood my own hand.
 
-## Page 415 (Section 7)
+## Page 415
+
+### 7
 
 Stunned, I lower my gaze down, but it seems my eyeballs move amazingly slowly: I manage to feel that my chest is in something wet and warm, and only then—see the neat cuts of bones sticking out of my arm stump. Blood spreads across my jacket in a huge dark brown stain. From the wound beats a bright red elastic stream. I squeeze the wrist with fingers to at least somewhat stop the blood. My vision is already darkening. The knife... Need to take the knife and defend myself...
 

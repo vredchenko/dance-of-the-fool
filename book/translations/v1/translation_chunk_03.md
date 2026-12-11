@@ -79,7 +79,7 @@ He fell silent, choosing words, and I waited.
 
 "I didn't tell you why I left the conquistadors?" he asked and continued before I answered. "So listen..."
 
-#### 5
+### 5
 
 I sat, shocked by the frankness of his terrible story, and tried to comprehend it all. Djokhar was also silent, staring into space, and his fingers barely noticeably twitched, beating out an inaudible rhythm on the table.
 
@@ -233,7 +233,7 @@ Today in the cafe I decided not to let this story into my life. To mentally fenc
 
 I felt better. Somewhere over the boundless Dnipro, which stretched almost to the horizon, a seagull cried... Once it was narrow, and over there, quite nearby, towered, sparkling with residential districts, left-bank Kyiv. And now it has become a refuge for fish. Human dwellings and memories, sidewalks and squares dear to someone's heart are buried under tons of water. And for us who live today, this is now something as distant as that poppy seed in boundless emptiness...
 
-#### 6
+### 6
 
 "What is this, Gilel?"
 

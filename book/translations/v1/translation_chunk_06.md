@@ -2,9 +2,7 @@
 
 ## Page 61
 
-## Part 2
-
-## The Girl with the Rabbit on Her Lap
+# Part 2: The Girl with the Rabbit on Her Lap
 
 ### 1
 

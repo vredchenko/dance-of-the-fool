@@ -150,8 +150,6 @@ I did my best to portray surprise and disgust on my face, while a single thought
 
 And I hurried out before she remembered something else. And her gaze seemed to leave a huge burn on the back of my head.
 
-***
-
 Straight from Vandlik's I headed to the residential buildings that I'd long been mentally calling "home."
 
 I had the feeling my head was about to burst: I'd been having an almost non-stop internal dialogue with myself, trying to find at least some explanation for that damn cocoon on the wall, but there wasn't one.
@@ -222,8 +220,6 @@ The tone was as if that changed everything.
 
 I kissed Elza and started getting dressed. Vira didn't take her eyes off me. "You, my dear, haven't even gone for that damn pollen of yours yet," I thought spitefully and left.
 
-***
-
 It was about half past ten. The hospital building, like everything in the camp, was assembled from sturdy metal-polymer modules united into a whole complex. In appearance—a full three-story building of several wings connected by passages. Everything around was well lit, but a hundred meters away, where we stopped—pitch dark.
 
 Irma had brought the multivisor for some reason and was now examining the hospital through it.
@@ -273,6 +269,8 @@ Another moment I hesitated. And then I took her palm and pressed my boot against
 Suddenly the footsteps stopped. Everything inside me went cold. I clearly imagined him looking attentively at the open shutters. Now he'll take a step toward the doors, apply his card, come in and see us... I looked at the window, expecting that any second his flashlight beam would run along the window frame. Screwed... I really did get screwed...
 
 ## Page 141
+
+### 11
 
 The recognizable sound of a stream insolently watering the lawn clearly indicated the guard wasn't looking at the window. At least not at this moment. And yet it took about three seconds to realize this. And only then did I carefully release air from my lungs, breathing with relief.
 

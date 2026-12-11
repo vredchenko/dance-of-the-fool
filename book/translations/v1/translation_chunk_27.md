@@ -38,7 +38,7 @@ A lump in my throat prevented me from answering, and I just nodded. I hated him 
 
 ## Page 315
 
-**9**
+### 9
 
 How's Elza?
 
@@ -208,7 +208,7 @@ The woman flinched as if I'd spit in her face.
 
 In her eyes, as light as those of husky dogs, hatred burned.
 
-**10**
+### 10
 
 Nineteen hours until evacuation.
 
@@ -356,7 +356,7 @@ I turned in the doorway. The formidable Vandlik, veteran of the Snowbound Conqui
 
 I almost ran from her ingratiating sympathy, and the last phrase caught up with me already in the corridor. "We'll find your little daughter..." No matter how much I emphasized that my wife also disappeared, Vandlik understood that Elza was the main thing here... A deal with the devil—that's what this is. A deal with the devil...
 
-**11**
+### 11
 
 Vandlik silently examined me. Then she ran her palms over her face, as if really wiping off spit.
 

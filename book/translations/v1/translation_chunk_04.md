@@ -268,7 +268,7 @@ I looked through two more articles on Maya mythology, until I came across anothe
 
 In the image of an old woman with jaguar eyes.
 
-#### 7
+### 7
 
 The bus smoothly swayed on the magnetic cushion and started off, leaving behind the port of Tokyo, shining in the morning twilight. The largest transport hub that carries out any flights: from international within Earth to intergalactic—to any point of developed space. And if they accept me into the Conquistador Corps, then to distant Naosu, where, according to calculations, was the starting point of the main jump, and from there to the incredibly distant Large Magellanic Cloud—we'll also be launching from here. If, of course, I pass the exam...
 
