@@ -1,399 +1,459 @@
 #!/usr/bin/env python3
 """
-Generate EPUB from English translation.
+Render the English translation as an EPUB 3 book.
+
+One file per chapter, navigation by part and chapter, a cover, title page, edition
+notice, dedication and contents page, and complete package metadata with an identifier
+per version. With --include-uncertainties the translator's notes follow each chapter.
 
 Usage:
-    python3 scripts/generate-epub.py --output translation.epub
-    python3 scripts/generate-epub.py --output translation.epub --include-uncertainties
+    python3 tools/generate-epub.py --output dist/dance-of-the-fool.epub
+    python3 tools/generate-epub.py --output dist/dance-of-the-fool-annotated.epub --include-uncertainties
 """
+
+from __future__ import annotations
 
 import argparse
 import re
+import sys
 from pathlib import Path
-from typing import List, Dict, Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import book_structure as bs
 
 try:
     from ebooklib import epub
-    EBOOKLIB_AVAILABLE = True
-except ImportError:
-    EBOOKLIB_AVAILABLE = False
-    print("⚠ Warning: ebooklib not installed. Install with: pip install ebooklib")
+except ImportError:  # pragma: no cover
+    sys.exit("ebooklib is required: pip install ebooklib pillow")
 
-REPO_ROOT = Path(__file__).parent.parent
+CSS = """
+@namespace epub "http://www.idpf.org/2007/ops";
+
+body { margin: 0; padding: 0; line-height: 1.5; }
+
+p {
+  margin: 0;
+  text-indent: 1.3em;
+  text-align: justify;
+  -webkit-hyphens: auto; -epub-hyphens: auto; hyphens: auto;
+  widows: 2; orphans: 2;
+}
+p.first, p.sign, p.lines, p.break { text-indent: 0; }
+p.sign { text-align: center; margin: 0.8em 0; -webkit-hyphens: none; -epub-hyphens: none; hyphens: none; }
+p.lines { text-align: left; margin: 0.6em 0; }
+p.break { text-align: center; margin: 1em 0; letter-spacing: 0.5em; }
+.lead { font-variant: small-caps; letter-spacing: 0.03em; }
+
+.kicker {
+  text-indent: 0; text-align: center; font-size: 0.72em; font-weight: normal;
+  letter-spacing: 0.25em; text-transform: uppercase; margin: 0 0 1em;
+}
+hr.rule { border: 0; border-top: 1px solid; width: 3em; margin: 1.4em auto; opacity: 0.6; }
+
+section.part { text-align: center; padding-top: 30%; }
+h1.part-title { font-size: 1.6em; font-style: italic; font-weight: normal; margin: 0; line-height: 1.3; }
+
+header.opener { text-align: center; margin: 2.5em 0 2em; page-break-inside: avoid; }
+h2.chapter-num { font-size: 2em; font-weight: 600; margin: 0; line-height: 1.2; }
+h2.section-title { font-size: 1.5em; font-style: italic; font-weight: normal; margin: 0; }
+
+p.end { text-align: center; text-indent: 0; margin-top: 2.5em; letter-spacing: 0.35em; }
+p.end-place { text-align: center; text-indent: 0; font-style: italic; margin-top: 0.4em; }
+
+section.titlepage { text-align: center; padding-top: 18%; }
+section.titlepage h1 { font-size: 2em; font-weight: 600; margin: 0; line-height: 1.2; }
+section.titlepage p { text-indent: 0; text-align: center; }
+p.title-uk { font-style: italic; font-size: 1.1em; margin-top: 0.4em; }
+p.author { letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.5em; }
+p.author-uk { font-size: 0.85em; font-style: italic; }
+p.translation { font-size: 0.85em; font-style: italic; margin-top: 3em; }
+
+section.blurb { padding-top: 15%; }
+section.blurb p { text-indent: 0; text-align: left; margin: 0 0 0.9em; }
+
+section.colophon { padding-top: 20%; }
+section.colophon p { font-size: 0.8em; text-indent: 0; text-align: left; margin: 0 0 0.7em; line-height: 1.4; }
+section.colophon h1.kicker { text-align: left; }
+
+section.dedication { padding-top: 35%; text-align: center; }
+section.dedication p { text-indent: 0; text-align: center; font-style: italic; }
+
+section.contents p { text-indent: 0; text-align: left; }
+section.contents p.toc-kicker { font-size: 0.68em; letter-spacing: 0.22em; text-transform: uppercase; margin-top: 1.2em; }
+section.contents p.toc-part { font-style: italic; }
+section.contents p.toc-chapters { font-size: 0.85em; line-height: 1.9; }
+section.contents p.toc-chapters a { margin-right: 0.9em; }
+section.contents a { color: inherit; text-decoration: none; }
+
+section.notes { margin-top: 2.5em; padding-top: 0.6em; border-top: 1px solid; font-size: 0.85em; }
+section.notes h3 { font-size: 0.8em; font-weight: normal; letter-spacing: 0.22em; text-transform: uppercase; margin: 0.4em 0 0.8em; }
+section.notes ol { list-style: none; margin: 0; padding: 0; }
+section.notes li { margin: 0 0 0.9em; }
+section.notes p { text-indent: 0; text-align: left; margin: 0; }
+
+nav ol { list-style: none; }
+"""
+
+_CYRILLIC_RUN = re.compile(
+    r"[\u0400-\u04ff][\u0400-\u04ff\u2019'\-\s]*[\u0400-\u04ff]|[\u0400-\u04ff]"
+)
 
 
-def load_translation_chunks() -> List[Dict[str, Any]]:
-    """Load English translation from markdown files."""
-    chunks = []
-
-    for chunk_num in range(1, 40):  # 1-39
-        translation_file = REPO_ROOT / "book" / "translations" / "v1" / f"translation_chunk_{chunk_num:02d}.md"
-        uncertainty_file = REPO_ROOT / "book" / "translations" / "v1" / f"translation_chunk_{chunk_num:02d}_uncertainty.md"
-
-        if not translation_file.exists():
+def mark_ukrainian(markup: str) -> str:
+    """Tag runs of Cyrillic so reading systems pick the right language (and voice)."""
+    parts = re.split(r"(<[^>]+>)", markup)
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
             continue
-
-        with open(translation_file, 'r', encoding='utf-8') as f:
-            content = f.read()
-
-        # For reader-friendly output, get clean content without chunk/page headers
-        # Remove the main header (# Translation: Pages X-Y (Chunk N/39))
-        content = re.sub(r'^#\s+Translation:.*?\n', '', content, flags=re.MULTILINE, count=1)
-
-        # Remove page markers (## Page N)
-        content = re.sub(r'^##\s+Page\s+\d+\n', '', content, flags=re.MULTILINE)
-
-        # Clean up excess whitespace
-        content = re.sub(r'\n{3,}', '\n\n', content)
-        content = content.strip()
-
-        # Load uncertainties if file exists
-        uncertainties = []
-        if uncertainty_file.exists():
-            with open(uncertainty_file, 'r', encoding='utf-8') as f:
-                unc_content = f.read()
-
-            # Parse uncertainties by page
-            page_sections = re.split(r'## Page (\d+)', unc_content)
-            for i in range(1, len(page_sections), 2):
-                if i + 1 >= len(page_sections):
-                    break
-
-                page_num = int(page_sections[i])
-                section_content = page_sections[i + 1]
-
-                entries = re.finditer(
-                    r'\*\*Original:\*\* ["\"](.+?)["\"]\s*\n\*\*Question:\*\* (.+?)\s*\n\*\*Current translation:\*\* ["\"](.+?)["\"]',
-                    section_content,
-                    re.DOTALL
-                )
-
-                for match in entries:
-                    uncertainties.append({
-                        "page_number": page_num,
-                        "original_text": match.group(1).strip(),
-                        "question": match.group(2).strip(),
-                        "current_translation": match.group(3).strip()
-                    })
-
-        chunks.append({
-            "chunk_number": chunk_num,
-            "content": content,
-            "uncertainties": uncertainties
-        })
-
-    return chunks
+        parts[i] = _CYRILLIC_RUN.sub(
+            lambda m: f'<span lang="uk">{m.group(0)}</span>', part
+        )
+    return "".join(parts)
 
 
-def markdown_to_html(text: str) -> str:
-    """Convert simple markdown to HTML."""
-    html = text
-
-    # Headers
-    html = re.sub(r'^#### (.+)$', r'<h4>\1</h4>', html, flags=re.MULTILINE)
-    html = re.sub(r'^### (.+)$', r'<h3>\1</h3>', html, flags=re.MULTILINE)
-    html = re.sub(r'^## (.+)$', r'<h2>\1</h2>', html, flags=re.MULTILINE)
-    html = re.sub(r'^# (.+)$', r'<h1>\1</h1>', html, flags=re.MULTILINE)
-
-    # Bold and italic
-    html = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', html)
-    html = re.sub(r'\*(.+?)\*', r'<em>\1</em>', html)
-
-    # Paragraphs (double newline)
-    paragraphs = html.split('\n\n')
-    html_parts = []
-    for para in paragraphs:
-        para = para.strip()
-        if para:
-            # Check if it's already a tag
-            if para.startswith('<h') or para.startswith('<ul') or para.startswith('<ol'):
-                html_parts.append(para)
-            else:
-                html_parts.append(f'<p>{para}</p>')
-
-    return '\n'.join(html_parts)
+def md(text: str) -> str:
+    return mark_ukrainian(
+        bs.inline_markup(
+            text,
+            ("<b>", "</b>"),
+            ("<i>", "</i>"),
+            link=lambda url, label: f'<a href="{url}">{label}</a>',
+        )
+    )
 
 
-def generate_epub(output_path: Path, include_uncertainties: bool = False):
-    """Generate EPUB from English translation."""
-    if not EBOOKLIB_AVAILABLE:
-        print("❌ Error: ebooklib is required for EPUB generation")
-        print("   Install with: pip install ebooklib")
-        return
+def lead_in(markup: str) -> str:
+    m = re.match(r"^(\S+(?:\s+\S+){0,2})(\s.*)?$", markup, re.DOTALL)
+    if not m or any(ch in m.group(1) for ch in "<>&"):
+        return markup
+    return f'<span class="lead">{m.group(1)}</span>{m.group(2) or ""}'
 
-    print(f"📖 Generating EPUB: {output_path}")
-    print(f"   Include uncertainties: {include_uncertainties}")
 
-    # Load translation data
-    print("   Loading translation chunks...")
-    chunks = load_translation_chunks()
-    print(f"   Loaded {len(chunks)} chunks")
+def blocks_html(blocks: list[bs.Block], lead: bool = True) -> str:
+    out = []
+    fresh = True
+    for b in blocks:
+        if b.kind == "break":
+            out.append('<p class="break" role="separator">* * *</p>')
+            fresh = True
+        elif b.kind == "lines":
+            css = "sign" if not any(c.islower() for c in b.text) else "lines"
+            out.append(
+                f'<p class="{css}">'
+                + "<br/>".join(md(ln) for ln in b.text.split("\n"))
+                + "</p>"
+            )
+            fresh = True
+        else:
+            markup = md(b.text)
+            if lead:
+                markup, lead = lead_in(markup), False
+            out.append(
+                f'<p class="first">{markup}</p>' if fresh else f"<p>{markup}</p>"
+            )
+            fresh = False
+    return "\n".join(out)
 
-    # Create EPUB book
+
+def notes_html(notes: list[bs.Note], label: str) -> str:
+    if not notes:
+        return ""
+    items = []
+    for n in sorted(notes, key=lambda n: n.page):
+        items.append(
+            "<li>"
+            f"<p><b>p.\u00a0{n.page}</b> <i>Original:</i> {md(n.original)}</p>"
+            f"<p><i>Question:</i> {md(n.question)}</p>"
+            f"<p><i>Chosen:</i> {md(n.translation)}</p>"
+            "</li>"
+        )
+    return (
+        f'<section class="notes" role="doc-endnotes" epub:type="endnotes" aria-label="Translator\'s notes, {label}">'
+        "<h3>Translator’s notes</h3><ol>" + "".join(items) + "</ol></section>"
+    )
+
+
+def page(title: str, body: str) -> str:
+    return (
+        '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">'
+        f"<head><title>{title}</title></head><body>{body}</body></html>"
+    )
+
+
+def xhtml(
+    book: epub.EpubBook,
+    css: epub.EpubItem,
+    file_name: str,
+    title: str,
+    body: str,
+    *,
+    linear: bool = True,
+) -> epub.EpubHtml:
+    item = epub.EpubHtml(title=title, file_name=file_name, lang="en")
+    item.content = page(title, body)
+    item.add_item(css)
+    item.is_linear = linear
+    book.add_item(item)
+    return item
+
+
+def generate_epub(output_path: Path, include_uncertainties: bool = False) -> None:
+    version = bs.book_version()
+    date = bs.build_date()
+    annotated = include_uncertainties
+    print(f"Generating EPUB: {output_path} (version {version}, notes: {annotated})")
+    model = bs.load_book()
+    print("   " + bs.describe(model).replace("\n", "\n   "))
+
     book = epub.EpubBook()
+    title = bs.TITLE + (" (with translator’s notes)" if annotated else "")
 
-    # Metadata
-    book.set_identifier('dance-of-the-fool-translation')
-    book.set_title('The Dance of the Fool')
-    book.add_author('Illarion Pavlyuk')
-    book.set_language('en')
-
-    # Add description
-    if include_uncertainties:
-        description = 'English translation of "Танець недоумка" by Ілларіон Павлюк, including translator notes and uncertainties.'
-    else:
-        description = 'English translation of "Танець недоумка" by Ілларіон Павлюк.'
-
-    book.add_metadata('DC', 'description', description)
-
-    # CSS for styling - font stack with Cyrillic support
-    style = '''
-    @namespace epub "http://www.idpf.org/2007/ops";
-
-    body {
-        font-family: "DejaVu Serif", "Liberation Serif", Georgia, "Times New Roman", serif;
-        font-size: 1em;
-        line-height: 1.6;
-        margin: 1em;
-        page-break-before: always;
-    }
-
-    h1 {
-        font-size: 2em;
-        margin-top: 1em;
-        margin-bottom: 0.5em;
-        text-align: center;
-    }
-
-    h2 {
-        font-size: 1.5em;
-        margin-top: 1em;
-        margin-bottom: 0.5em;
-        color: #2563EB;
-    }
-
-    h3 {
-        font-size: 1.2em;
-        margin-top: 0.8em;
-        margin-bottom: 0.4em;
-        color: #4B5563;
-    }
-
-    h4 {
-        font-size: 1.1em;
-        margin-top: 0.6em;
-        margin-bottom: 0.3em;
-    }
-
-    p {
-        margin-bottom: 1em;
-        text-align: justify;
-    }
-
-    .uncertainty-box {
-        background-color: #FEF3C7;
-        border-left: 4px solid #F59E0B;
-        padding: 1em;
-        margin: 1em 0;
-        font-size: 0.9em;
-    }
-
-    .uncertainty-box strong {
-        color: #92400E;
-    }
-
-    .page-break {
-        page-break-after: always;
-    }
-
-    .chunk-header {
-        margin-top: 2em;
-        border-bottom: 2px solid #2563EB;
-        padding-bottom: 0.3em;
-    }
-    '''
-
-    nav_css = epub.EpubItem(
-        uid="style_nav",
-        file_name="style/nav.css",
-        media_type="text/css",
-        content=style
+    # --- Package metadata ----------------------------------------------------------
+    book.set_identifier(bs.edition_identifier(version, annotated))
+    book.set_title(title)
+    book.set_language("en")
+    book.add_metadata("DC", "creator", bs.AUTHOR, {"id": "creator"})
+    book.add_metadata(
+        None,
+        "meta",
+        "aut",
+        {"refines": "#creator", "property": "role", "scheme": "marc:relators"},
     )
-    book.add_item(nav_css)
+    book.add_metadata(
+        None, "meta", bs.AUTHOR_FILE_AS, {"refines": "#creator", "property": "file-as"}
+    )
+    book.add_metadata(
+        None,
+        "meta",
+        bs.AUTHOR_UK,
+        {
+            "refines": "#creator",
+            "property": "alternate-script",
+            "{http://www.w3.org/XML/1998/namespace}lang": "uk",
+        },
+    )
+    blurb = " ".join(bs.plain_text(b.text) for b in model.annotation)
+    book.add_metadata(
+        "DC",
+        "description",
+        blurb or f"An unofficial English translation of {bs.TITLE_UK}.",
+    )
+    for subject in bs.SUBJECTS:
+        book.add_metadata("DC", "subject", subject)
+    book.add_metadata("DC", "date", date.isoformat())
+    book.add_metadata("DC", "source", "urn:isbn:" + bs.ORIGINAL_ISBN.replace("-", ""))
+    book.add_metadata(
+        "DC",
+        "rights",
+        f"Unofficial, non-commercial fan translation. The original novel is © {bs.AUTHOR} "
+        f"and {bs.PUBLISHER}; not authorized or endorsed by them.",
+    )
+    book.add_metadata(None, "meta", version, {"property": "schema:version"})
+    for prop, value in [
+        ("schema:accessMode", "textual"),
+        ("schema:accessModeSufficient", "textual"),
+        ("schema:accessibilityFeature", "structuralNavigation"),
+        ("schema:accessibilityFeature", "tableOfContents"),
+        ("schema:accessibilityFeature", "readingOrder"),
+        ("schema:accessibilityHazard", "none"),
+        (
+            "schema:accessibilitySummary",
+            "Text-only novel with navigation by part and chapter; the reading order follows the printed book.",
+        ),
+    ]:
+        book.add_metadata(None, "meta", value, {"property": prop})
 
-    # Add cover image from webui
-    cover_path = REPO_ROOT / "webui" / "public" / "book-cover.png"
-    has_cover = False
-    if cover_path.exists():
-        with open(cover_path, 'rb') as f:
-            cover_content = f.read()
-        # Add cover image as a regular item for use in title page
-        cover_image = epub.EpubImage(
-            uid="cover_image",
-            file_name="images/cover.png",
-            media_type="image/png",
-            content=cover_content
+    css = epub.EpubItem(
+        uid="style", file_name="style/book.css", media_type="text/css", content=CSS
+    )
+    book.add_item(css)
+
+    spine: list = []
+    guide: list[dict] = []
+
+    cover = bs.compressed_cover()
+    if cover:
+        book.set_cover("images/cover.jpg", cover[0], create_page=True)
+        cover_page = book.get_item_with_id("cover")
+        cover_page.add_item(css)
+        spine.append(cover_page)
+        guide.append({"type": "cover", "href": "cover.xhtml", "title": "Cover"})
+
+    # --- Front matter --------------------------------------------------------------
+    if model.annotation:
+        body = (
+            f'<section class="blurb" aria-label="About the book"><h1 class="kicker">{bs.TITLE}</h1>'
+            + "".join(f"<p>{md(b.text)}</p>" for b in model.annotation)
+            + "</section>"
         )
-        book.add_item(cover_image)
-        has_cover = True
+        spine.append(xhtml(book, css, "blurb.xhtml", "About the book", body))
 
-    # Create title page
-    title_page = epub.EpubHtml(
-        title='Title Page',
-        file_name='title.xhtml',
-        lang='en'
+    title_body = (
+        '<section class="titlepage" epub:type="titlepage">'
+        f"<h1>{bs.TITLE}</h1>"
+        f'<p class="title-uk" lang="uk">{bs.TITLE_UK}</p>'
+        '<hr class="rule"/>'
+        f'<p class="author">{bs.AUTHOR}</p>'
+        f'<p class="author-uk" lang="uk">{bs.AUTHOR_UK}</p>'
+        '<p class="translation">An unofficial English translation'
+        + ("<br/>with translator’s notes" if annotated else "")
+        + "</p></section>"
     )
+    spine.append(xhtml(book, css, "title.xhtml", "Title page", title_body))
 
-    # Include cover image in title page if it exists
-    cover_img_html = ''
-    if has_cover:
-        cover_img_html = '<img src="images/cover.png" alt="Book Cover" style="max-width: 80%; height: auto; margin-bottom: 2em;"/>'
+    paras = bs.colophon(version, date, annotated)
+    colophon = xhtml(
+        book,
+        css,
+        "colophon.xhtml",
+        "About this edition",
+        '<section class="colophon" epub:type="colophon" aria-label="About this edition">'
+        '<h1 class="kicker">About this edition</h1>'
+        + "".join(f"<p>{md(p)}</p>" for p in paras)
+        + "</section>",
+    )
+    spine.append(colophon)
 
-    title_content = f'''
-    <html>
-    <head>
-        <title>The Dance of the Fool</title>
-        <link href="style/nav.css" rel="stylesheet" type="text/css"/>
-    </head>
-    <body>
-        <div style="text-align: center; margin-top: 3em;">
-            {cover_img_html}
-            <h1>The Dance of the Fool</h1>
-            <h1 style="font-style: italic;">Танець недоумка</h1>
-            <p style="margin-top: 2em; font-size: 1.2em;">by</p>
-            <p style="font-size: 1.5em;">Illarion Pavlyuk</p>
-            <p style="font-size: 1.2em; font-style: italic;">Ілларіон Павлюк</p>
-            <p style="margin-top: 3em; color: #666;">English Translation</p>
-            {'<p style="font-size: 0.9em; color: #666;">(with translator notes)</p>' if include_uncertainties else ''}
-        </div>
-    </body>
-    </html>
-    '''
-    title_page.content = title_content
-    book.add_item(title_page)
-
-    # Track all chapters for spine and TOC
-    all_chapters = [title_page]
-    toc = []
-
-    # Process each chunk, combining content naturally without chunk headers
-    # Group into larger chapters (every 6-7 chunks)
-    chapter_size = 7
-    chapter_num = 1
-
-    for chunk_start in range(0, len(chunks), chapter_size):
-        chunk_group = chunks[chunk_start:min(chunk_start + chapter_size, len(chunks))]
-
-        first_chunk = chunk_group[0]['chunk_number']
-        last_chunk = chunk_group[-1]['chunk_number']
-
-        print(f"   Creating chapter {chapter_num} (chunks {first_chunk:02d}-{last_chunk:02d})...")
-
-        # Create chapter
-        chapter = epub.EpubHtml(
-            title=f'Chapter {chapter_num}',
-            file_name=f'chapter_{chapter_num:02d}.xhtml',
-            lang='en'
+    if model.dedication:
+        spine.append(
+            xhtml(
+                book,
+                css,
+                "dedication.xhtml",
+                "Dedication",
+                '<section class="dedication" epub:type="dedication" aria-label="Dedication"><p>'
+                + "<br/>".join(md(d) for d in model.dedication)
+                + "</p></section>",
+            )
         )
 
-        # Build chapter content - collect all text first
-        all_content = []
+    def part_file(p: bs.Part) -> str:
+        return f"part-{p.number}.xhtml"
 
-        for chunk in chunk_group:
-            content = chunk['content']
-            uncertainties = chunk['uncertainties']
-            print(f"      Processing chunk {chunk['chunk_number']:02d}")
+    def chapter_file(c: bs.Chapter) -> str:
+        return f"part-{c.part}-chapter-{c.number or 0:02d}.xhtml"
 
-            # Skip empty chunks
-            if not content.strip():
-                continue
+    contents = [
+        '<section class="contents" aria-label="Contents"><h1 class="kicker">Contents</h1>'
+    ]
+    for p in model.parts:
+        links = "".join(
+            f'<a href="{chapter_file(c)}">{c.number}</a> '
+            for c in p.chapters
+            if c.number
+        )
+        contents.append(
+            f'<p class="toc-kicker">{p.label}</p>'
+            f'<p class="toc-part"><a href="{part_file(p)}">{md(p.title)}</a></p>'
+            f'<p class="toc-chapters">{links.strip()}</p>'
+        )
+    if model.afterword:
+        contents.append(
+            '<p class="toc-kicker">From the author</p>'
+            f'<p class="toc-part"><a href="afterword.xhtml">{md(model.afterword_title)}</a></p>'
+        )
+    contents.append("</section>")
+    spine.append(xhtml(book, css, "contents.xhtml", "Contents", "".join(contents)))
 
-            # Convert markdown to HTML
-            html_content = markdown_to_html(content)
-            if html_content.strip():
-                all_content.append(html_content)
+    # --- Parts and chapters -----------------------------------------------------------
+    toc: list = [epub.Link("colophon.xhtml", "About this edition", "toc-colophon")]
+    last_chapter = model.chapters[-1] if model.chapters else None
+    for p in model.parts:
+        opener = xhtml(
+            book,
+            css,
+            part_file(p),
+            f"{p.label}: {bs.plain_text(p.title)}",
+            f'<section class="part" epub:type="part" role="doc-part" aria-labelledby="{p.key}">'
+            f'<p class="kicker">{p.label}</p>'
+            f'<h1 class="part-title" id="{p.key}">{bs.keep_last_words(md(p.title))}</h1>'
+            '<hr class="rule"/></section>',
+        )
+        spine.append(opener)
+        if p.number == 1:
+            guide.append(
+                {"type": "text", "href": part_file(p), "title": "Start of the book"}
+            )
+        children = []
+        for c in p.chapters:
+            body = [
+                f'<section class="chapter" epub:type="chapter" role="doc-chapter" aria-label="{c.label}">',
+                f'<header class="opener"><h2 class="chapter-num">{c.number or ""}</h2></header>',
+                blocks_html(c.blocks),
+            ]
+            if c is last_chapter and model.ending:
+                body.append('<p class="end">THE END</p>')
+                body += [f'<p class="end-place">{md(b.text)}</p>' for b in model.ending]
+            body.append("</section>")
+            if annotated:
+                body.append(notes_html(c.notes, f"{p.label}, {c.label}"))
+            item = xhtml(
+                book, css, chapter_file(c), f"{p.label}, {c.label}", "".join(body)
+            )
+            spine.append(item)
+            children.append(epub.Link(chapter_file(c), c.label, f"toc-{c.key}"))
+        toc.append(
+            (
+                epub.Section(f"{p.label}: {bs.plain_text(p.title)}", href=part_file(p)),
+                children,
+            )
+        )
 
-            # Add uncertainties at end of chunk if requested
-            if include_uncertainties and uncertainties:
-                # Group uncertainties by page
-                unc_by_page = {}
-                for unc in uncertainties:
-                    page_num = unc['page_number']
-                    if page_num not in unc_by_page:
-                        unc_by_page[page_num] = []
-                    unc_by_page[page_num].append(unc)
+    if model.afterword:
+        body = (
+            '<section class="afterword" epub:type="afterword" role="doc-afterword" aria-labelledby="afterword">'
+            '<header class="opener"><p class="kicker">From the author</p>'
+            f'<h2 class="section-title" id="afterword">{md(model.afterword_title)}</h2></header>'
+            + blocks_html(model.afterword)
+            + "</section>"
+        )
+        if annotated:
+            body += notes_html(model.afterword_notes, model.afterword_title)
+        spine.append(xhtml(book, css, "afterword.xhtml", model.afterword_title, body))
+        toc.append(
+            epub.Link(
+                "afterword.xhtml",
+                f"{model.afterword_title} (from the author)",
+                "toc-afterword",
+            )
+        )
 
-                # Add all uncertainties for this chunk
-                for page_num in sorted(unc_by_page.keys()):
-                    for unc in unc_by_page[page_num]:
-                        unc_html = f'''<div class="uncertainty-box">
-<p><strong>Translator's Note (page {page_num}):</strong></p>
-<p><strong>Original:</strong> "{unc['original_text']}"</p>
-<p><strong>Question:</strong> {unc['question']}</p>
-<p><strong>Translation:</strong> "{unc['current_translation']}"</p>
-</div>'''
-                        all_content.append(unc_html)
-
-        # Build the complete HTML
-        body_content = ''.join(all_content)
-        chapter_html = f'''<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-<title>Chapter {chapter_num}</title>
-<link href="style/nav.css" rel="stylesheet" type="text/css"/>
-</head>
-<body>
-{body_content}
-</body>
-</html>'''
-
-        chapter.content = chapter_html
-        print(f"      Chapter has {len(all_content)} content sections, {len(body_content)} chars")
-        book.add_item(chapter)
-        all_chapters.append(chapter)
-
-        # Add to TOC
-        toc.append(epub.Link(f'chapter_{chapter_num:02d}.xhtml', f'Chapter {chapter_num}', f'chapter{chapter_num}'))
-
-        chapter_num += 1
-
-    # Define TOC
-    book.toc = tuple(toc)
-
-    # Add NCX and Nav files
+    book.toc = toc
+    nav = epub.EpubNav(title="Contents")
+    nav.add_item(css)
+    book.add_item(nav)
     book.add_item(epub.EpubNcx())
-    book.add_item(epub.EpubNav())
+    guide.append({"type": "toc", "href": "nav.xhtml", "title": "Contents"})
+    book.guide = guide
+    book.spine = spine + [(nav, "no")]
 
-    # Define spine (reading order)
-    book.spine = all_chapters
-
-    # Build EPUB
-    print("   Building EPUB...")
-    epub.write_epub(str(output_path), book)
-
-    print(f"✓ EPUB generated: {output_path}")
-    print(f"  File size: {output_path.stat().st_size / 1024 / 1024:.2f} MB")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    epub.write_epub(
+        str(output_path), book, {"epub3_pages": False, "landmark_title": "Landmarks"}
+    )
+    print(
+        f"   {len(spine)} files in reading order, {output_path.stat().st_size / 1024:.0f} KB"
+    )
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(
-        description='Generate EPUB from English translation'
+        description="Generate an EPUB of the English translation"
     )
     parser.add_argument(
-        '--output',
+        "--output",
         type=Path,
-        default=REPO_ROOT / 'translation_english.epub',
-        help='Output EPUB file path'
+        default=bs.REPO_ROOT / "dist" / "dance-of-the-fool.epub",
+        help="Output EPUB path",
     )
     parser.add_argument(
-        '--include-uncertainties',
-        action='store_true',
-        help='Include translator notes/uncertainties in the EPUB'
+        "--include-uncertainties",
+        action="store_true",
+        help="Add the translator's notes after each chapter",
     )
-
     args = parser.parse_args()
-
     generate_epub(args.output, args.include_uncertainties)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
