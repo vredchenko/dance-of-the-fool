@@ -61,33 +61,36 @@ const total = 39;
       <div class="flex items-center gap-4">
         {currentChunk && (
           <div class="flex items-center gap-2">
-            <a
-              href={`${base}chunk/${String(currentChunk - 1).padStart(2, '0')}`}
-              class={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
-                currentChunk > 1
-                  ? 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'
-                  : 'bg-gray-50 dark:bg-gray-900 text-gray-400 cursor-not-allowed'
-              }`}
-              aria-disabled={currentChunk <= 1}
-            >
-              ← Prev
-            </a>
+            {/* At either end, render a plain label rather than a link to a section that does not exist. */}
+            {currentChunk > 1 ? (
+              <a
+                href={`${base}chunk/${String(currentChunk - 1).padStart(2, '0')}/`}
+                class="px-3 py-1.5 rounded text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700"
+              >
+                ← Prev
+              </a>
+            ) : (
+              <span class="px-3 py-1.5 rounded text-sm font-medium bg-gray-50 dark:bg-gray-900 text-gray-400 cursor-not-allowed" aria-disabled="true">
+                ← Prev
+              </span>
+            )}
 
             <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
               Chunk {String(currentChunk).padStart(2, '0')}
             </span>
 
-            <a
-              href={`${base}chunk/${String(currentChunk + 1).padStart(2, '0')}`}
-              class={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
-                currentChunk < 39
-                  ? 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'
-                  : 'bg-gray-50 dark:bg-gray-900 text-gray-400 cursor-not-allowed'
-              }`}
-              aria-disabled={currentChunk >= 39}
-            >
-              Next →
-            </a>
+            {currentChunk < total ? (
+              <a
+                href={`${base}chunk/${String(currentChunk + 1).padStart(2, '0')}/`}
+                class="px-3 py-1.5 rounded text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700"
+              >
+                Next →
+              </a>
+            ) : (
+              <span class="px-3 py-1.5 rounded text-sm font-medium bg-gray-50 dark:bg-gray-900 text-gray-400 cursor-not-allowed" aria-disabled="true">
+                Next →
+              </span>
+            )}
           </div>
         )}
 
@@ -141,7 +144,7 @@ const total = 39;
                   📑 Chunk View
                 </a>
                 <a
-                  href={`${base}book`}
+                  href={`${base}book/`}
                   class="px-3 py-2 text-center text-sm rounded-md border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                 >
                   📖 Full Book
@@ -448,7 +451,7 @@ const total = 39;
       const siteBase = import.meta.env.BASE_URL;
       const currentPath = window.location.pathname;
       const isIndexPage = currentPath === siteBase || currentPath === siteBase + 'index.html';
-      const pageBaseUrl = isIndexPage ? siteBase + 'book' : '';
+      const pageBaseUrl = isIndexPage ? siteBase + 'book/' : '';
 
       // Search through all pages
       searchData.forEach((page: any) => {
