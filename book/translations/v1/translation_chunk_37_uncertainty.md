@@ -24,7 +24,7 @@
 
 **Original:** "той другий" vs "ти"
 **Question:** Two personalities?
-**Current translation:** "that other one" = mycelium consciousness in protagonist's body; "you" = human Hillel consciousness. They alternate control.
+**Current translation:** "that other one" = mycelium consciousness in protagonist's body; "you" = human Gilel consciousness. They alternate control.
 
 **Original:** Vandlik wants to interrogate the mycelium
 **Question:** What information is she seeking?
@@ -137,11 +137,11 @@
 ## General Notes
 
 **Dual Consciousness:** Protagonist has two personalities sharing one body:
-1. Hillel (human consciousness, dominant most of the time due to genetic disorder)
+1. Gilel (human consciousness, dominant most of the time due to genetic disorder)
 2. Mycelium consciousness (takes over during strobing light exposure, offers "immortality")
 
 **Vandlik's Plan:** She knows about the dual consciousness and wants to:
-- Use strobing light to suppress Hillel and talk to the mycelium
+- Use strobing light to suppress Gilel and talk to the mycelium
 - Learn to identify other royal chimeras
 - Possibly make a deal with the mycelium for "immortality"
 - Leave the planet with this knowledge

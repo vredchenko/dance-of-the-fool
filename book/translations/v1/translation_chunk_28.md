@@ -266,7 +266,7 @@ The chainmail coverall burned with cold when it accidentally touched the skin on
 
 I cross the wire and go further. The snow's not deep—a bit above my ankles... How I want to hear her voice now—I'd rush to her as fast as I could... Heavy cold drops began falling on my head, and I looked at the sky in surprise. Rain. Seems like rain. Not surprising, now it's approximately zero degrees. Drops drummed on the chainmail hood. A gust of wind that came out of nowhere threw a handful of prickly ice crystals in my face. I involuntarily squinted. Clouds covered the sky, hiding both moons, and it became truly dark. My house was no longer visible, though probably within arm's reach. And even the nearest building, some ten steps away, I could barely make out.
 
-I looked back. No fires from the inhabited camp visible. The wind intensified, brazenly pushing me in the chest. And a second later real hail the size of peas poured from the sky. Ish-Chel once again reminded me
+I looked back. No fires from the inhabited camp visible. The wind intensified, brazenly pushing me in the chest. And a second later real hail the size of peas poured from the sky. Ix-Chel once again reminded me
 
 ## Page 334
 

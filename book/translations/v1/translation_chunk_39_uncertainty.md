@@ -131,9 +131,9 @@
 **Question:** Pavel Novikov consultation?
 **Current translation:** Author confirms friend Pavel Novikov is real mycologist who consulted on fungal biology, giant mycelia, predatory fungi, enslaved algae in lichens
 
-**Original:** Ish-Chel Mayan goddess
+**Original:** Ix-Chel Mayan goddess
 **Question:** Two contradictory images?
-**Current translation:** Author confirms - Mayan goddess Ish-Chel has conflicting depictions (young/old, benevolent/destructive) in actual Mayan mythology
+**Current translation:** Author confirms - Mayan goddess Ix-Chel has conflicting depictions (young/old, benevolent/destructive) in actual Mayan mythology
 
 **Original:** Wife's dreams and childhood stories
 **Question:** Svitlana Tykhonova?
@@ -173,7 +173,7 @@
 - Will protagonist's disease return naturally?
 - Will protagonist and Irma become romantic?
 - Why do multiple people dream the same tattoo?
-- What happens when they report about Ish-Chel to Earth authorities?
+- What happens when they report about Ix-Chel to Earth authorities?
 - Are there other infected colonies?
 
 **Disclaimer Significance:**

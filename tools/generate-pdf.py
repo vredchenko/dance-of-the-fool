@@ -182,7 +182,9 @@ def generate_pdf(output_path: Path, include_uncertainties: bool = False):
         rightMargin=0.75*inch,
         leftMargin=0.75*inch,
         topMargin=1*inch,
-        bottomMargin=0.75*inch
+        bottomMargin=0.75*inch,
+        title="The Dance of the Fool",
+        author="Illarion Pavliuk",
     )
 
     # Styles
@@ -265,7 +267,7 @@ def generate_pdf(output_path: Path, include_uncertainties: bool = False):
     story.append(Paragraph("The Dance of the Fool", styles['BookTitle']))
     story.append(Paragraph("Танець недоумка", styles['BookTitle']))
     story.append(Spacer(1, 0.3*inch))
-    story.append(Paragraph("by Illarion Pavlyuk", styles['BookSubtitle']))
+    story.append(Paragraph("by Illarion Pavliuk", styles['BookSubtitle']))
     story.append(Paragraph("Ілларіон Павлюк", styles['BookSubtitle']))
     story.append(Spacer(1, 0.5*inch))
     story.append(Paragraph("English Translation", styles['BookSubtitle']))

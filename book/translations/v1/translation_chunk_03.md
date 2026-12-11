@@ -185,11 +185,11 @@ The only question is whether you want to live to see it, Gil...
 
 I felt a tear slide down my cheek, as if it lives its own separate life, and immediately the cool wind started to tousle with invisible fingers the wet trail left on my cheek. It's true, what can I say. Deep down I wanted to leave this world beautifully, loudly, and young. I remember when I dreamed of buying a gravicycle and almost memorized various reviews, on one site I came across this phrase: "The Statistical Forecasting Service called this extremely high-speed Japanese device the most dangerous modern gravicycle due to the large number of accidents involving it." It was about, of course, the famous "Tsunami." And it was this phrase that became the last grain that tipped the scales of choice. I bought the "Tsunami" in a week. "Because I'm a balanced person and will be able to tame it"—that's what I told myself. "Because this is my insurance against the dance of the fool"—that's how the truth sounded.
 
-And a few years later Elsa was born, becoming an uninvited thread that tied me to this world. Eventually I even sold the bike... And though I didn't agree with Vira about the bike, the truth is that Elsa was worth all the gravicycles in the world. Probably, this was the only real purpose in my life—to give her happiness.
+And a few years later Elza was born, becoming an uninvited thread that tied me to this world. Eventually I even sold the bike... And though I didn't agree with Vira about the bike, the truth is that Elza was worth all the gravicycles in the world. Probably, this was the only real purpose in my life—to give her happiness.
 
 ## Page 33
 
-And what are you doing now? Aren't you going to put your tiny Elsa's life on the same scales as yours? How can you even think about such a thing! Especially considering what you know about the Corps now.
+And what are you doing now? Aren't you going to put your tiny Elza's life on the same scales as yours? How can you even think about such a thing! Especially considering what you know about the Corps now.
 
 Djokhar left the conquistadors as a sign of protest. "As a sign of protest against cynicism"—that's what he said. Nobody noticed this protest, except himself. But he couldn't stay.
 
@@ -255,7 +255,7 @@ Back in May I was supposed to update all these certificates of income and other 
 
 "Vira..."
 
-"Tomorrow get a certificate from your new job that you were hired! Just take it to the bank right away. And do it in the morning! So the cards are unblocked by the weekend. I wanted to buy Elsa some sneakers."
+"Tomorrow get a certificate from your new job that you were hired! Just take it to the bank right away. And do it in the morning! So the cards are unblocked by the weekend. I wanted to buy Elza some sneakers."
 
 Vira turned around and went to the kitchen, apparently considering there was nothing more to discuss.
 
@@ -265,7 +265,7 @@ Vira turned around and went to the kitchen, apparently considering there was not
 
 Silence fell. Virka always turned on the soundproofing, so the silence was almost sterile. "Grave-like," I corrected myself mentally. They say "grave-like silence."
 
-I took off my shoes and put the sneakers on the shelf. Our Elsa's sandals, as if on command, fell to the floor. I tried to squeeze them into place, but because of this Vira's shoes fell out.
+I took off my shoes and put the sneakers on the shelf. Our Elza's sandals, as if on command, fell to the floor. I tried to squeeze them into place, but because of this Vira's shoes fell out.
 
 "Gil?" Virka's voice sounded. "Where did they hire you?"
 
@@ -293,6 +293,6 @@ Vira frowned, as if trying to grasp the thought with vertical wrinkles above her
 
 I stood up and approached the kitchen cabinet. I didn't want to eat at all. But probably I'd drink some tea...
 
-"And where's Elsa?" I asked.
+"And where's Elza?" I asked.
 
 Vira was still frowning, staring into space.

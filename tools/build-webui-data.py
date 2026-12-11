@@ -243,7 +243,7 @@ def main():
     # Write JSON
     output_data = {
         "book_title": "Танець недоумка / The Dance of the Fool",
-        "author": "Ілларіон Павлюк / Illarion Pavlyuk",
+        "author": "Ілларіон Павлюк / Illarion Pavliuk",
         "total_chunks": len(chunks),
         "total_pages": 468,
         "actual_pages_with_content": total_pages,

@@ -70,7 +70,7 @@ She shines the flashlight on her palm. Squints from the bright light.
 
 Vandlik clicks through the modes on the flashlight, switching until the lamp starts hysterically blinking.
 
-"And then we'll finally fly," she says. "But we won't see Lieutenant Hirshevich under any circumstances. So—thanks for the cooperation, Hillel. Time to say goodbye."
+"And then we'll finally fly," she says. "But we won't see Lieutenant Hirshevich under any circumstances. So—thanks for the cooperation, Gilel. Time to say goodbye."
 
 With these words Vandlik points the flickering flashlight at my face. Someone grabs my forehead so I can't turn away.
 
@@ -90,7 +90,7 @@ Even though I've squinted, the flickering causes a familiar nauseating effect.
 
 "Give me three hours! This is about my daughter! Please!"
 
-"She'll be fine, Hillel. Everything will be fine."
+"She'll be fine, Gilel. Everything will be fine."
 
 I try with all my strength to turn away. A few more seconds and I'll shut off. And they'll fly and take the chimera with them. Even worse—they'll take the soul of the mycelium to Earth. And Elza will have no help...
 

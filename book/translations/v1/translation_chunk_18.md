@@ -34,7 +34,7 @@ We had to leave the rifles. We carried the exosuits into the rover in parts and 
 
 pistols (and even those pulled at our belts as if they'd gotten heavier by about ten times), we went forward.
 
-"I don't understand," I couldn't stand it, "there was already a colonization project on Ix Chel and they closed it? Where's the road from? And magnetic, when everywhere it's the opposite—magnetic transport, but zero-ceramic surface. I'll never believe they tried to implement in another galaxy what they hadn't tested on Earth!"
+"I don't understand," I couldn't stand it, "there was already a colonization project on Ix-Chel and they closed it? Where's the road from? And magnetic, when everywhere it's the opposite—magnetic transport, but zero-ceramic surface. I'll never believe they tried to implement in another galaxy what they hadn't tested on Earth!"
 
 The road went uphill, and I constantly looked under my feet, focused on the climb. Only after finishing speaking did I notice Irma was looking at me, and in her eyes—either icy skepticism or even mockery.
 
@@ -114,7 +114,7 @@ She shrugged.
 
 It became noticeable the canyon on the other side wasn't steep—beyond it began what I'd call roofs of buildings carved below. They stretched into the distance as far as visible. Some high, others barely visible at the very bottom. Thousands of buildings in intricate patterns braided multi-level overpasses, bridges and interchanges (if, of course, that's what they were), and everywhere trees reached for the sun, growing seemingly right through the unknown high-tech material everything was made of. Wind swayed the leaves, and if you unfocused your vision, it would seem that at your feet was a restless green sea. A few meters from Irma stretched downward a fairly steep ramp you could descend on.
 
-It was stunningly quiet, if you don't count the noise of trees. Overall, forest sounds on Ix Chel are specific. Most animals are giant insects or arachnids. There are no birds at all. Warm-blooded are in the minority, and all of them are predators at the very top of food chains, so they make sounds infrequently. But chitinous trills of various arthropods are quite common here. And, considering the size of this local insect life, those sounds are unlike anything earthly. You can't say "death beetles chirped soothingly," because their songs (especially several at once) are hellish hell. But here for some reason it was quiet.
+It was stunningly quiet, if you don't count the noise of trees. Overall, forest sounds on Ix-Chel are specific. Most animals are giant insects or arachnids. There are no birds at all. Warm-blooded are in the minority, and all of them are predators at the very top of food chains, so they make sounds infrequently. But chitinous trills of various arthropods are quite common here. And, considering the size of this local insect life, those sounds are unlike anything earthly. You can't say "death beetles chirped soothingly," because their songs (especially several at once) are hellish hell. But here for some reason it was quiet.
 
 I thought about what this civilization was like. What were the beings that belonged to it? Are they similar to at least something we imagine? Humanoids? What size? And also interesting, how long have they been gone. After all, the taiga looked as if it had been growing here from the beginning of time, but that says nothing: the ruins could become like this in some five-six decades. And if the city was recently populated, then maybe somewhere
 
