@@ -354,12 +354,17 @@ async function smoke(profile, browser, engineLabel) {
     const r = el.getBoundingClientRect();
     return r.width > 0 && r.left >= -1 && r.right <= document.documentElement.clientWidth + 1 && r.top >= -1 && r.bottom <= innerHeight + 1;
   });
-  const anchorOnScreen = () => page.evaluate(() => {
-    const el = document.getElementById(location.hash.slice(1));
-    if (!el) return { ok: false, why: `no element for ${location.hash}` };
+  // Judge by the page the link asked for, not by location.hash: the reader
+  // rewrites the hash as pages scroll past, which can hide a wrong landing.
+  const landedOn = (href) => page.evaluate((id) => {
+    const el = id && document.getElementById(id);
+    if (!el) return { ok: false, why: `no element for #${id}` };
     const top = el.getBoundingClientRect().top;
-    return { ok: top > -40 && top < innerHeight / 2, why: `${location.hash} is at ${Math.round(top)} px` };
-  });
+    const near = [...document.querySelectorAll('[id^="page-"]')]
+      .find((p) => p.getBoundingClientRect().bottom > 100);
+    const where = near && near.id !== id ? `; the screen shows #${near.id}` : '';
+    return { ok: top > -40 && top < innerHeight / 2, why: `#${id} is at ${Math.round(top)} px${where}` };
+  }, (href.match(/#(page-\d+)/) || [])[1]);
 
   // Layout: the page fits the viewport and every header control is reachable.
   for (const [key, path] of Object.entries(PAGES)) {
@@ -387,10 +392,11 @@ async function smoke(profile, browser, engineLabel) {
     const hits = page.locator(UI.searchHit);
     await hits.first().waitFor({ state: 'visible', timeout: 5000 });
     const n = await hits.count();
+    const href = await hits.first().getAttribute('href');
     await Promise.all([page.waitForURL(/#page-\d+/, { timeout: 60000 }), hits.first().click()]);
     await page.waitForLoadState('load');
     await page.waitForTimeout(1500);
-    const a = await anchorOnScreen();
+    const a = await landedOn(href);
     return a.ok ? `${n} hits for "${SEARCH_TERM}"; first opens ${a.why}` : { status: 'FAIL', detail: `result opened, but ${a.why}` };
   });
 
@@ -455,10 +461,11 @@ async function smoke(profile, browser, engineLabel) {
     const link = page.locator(UI.resume);
     await link.waitFor({ state: 'visible', timeout: 5000 });
     const text = (await link.textContent()).trim();
+    const href = await link.getAttribute('href');
     await Promise.all([page.waitForURL(/#page-\d+/, { timeout: 60000 }), link.click()]);
     await page.waitForLoadState('load');
     await page.waitForTimeout(1500);
-    const a = await anchorOnScreen();
+    const a = await landedOn(href);
     return a.ok ? `"${text}" opens ${a.why}` : { status: 'FAIL', detail: `resume link opened, but ${a.why}` };
   });
 
