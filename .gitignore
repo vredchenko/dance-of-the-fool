@@ -53,6 +53,7 @@ htmlcov/
 
 # Web UI build artifacts
 webui/node_modules/
+tools/launch-check/node_modules/
 webui/.astro/
 webui/dist/
 

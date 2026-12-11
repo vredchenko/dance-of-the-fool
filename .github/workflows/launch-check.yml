@@ -1,0 +1,115 @@
+name: Launch check
+
+# Checks the site and the downloadable books before a launch or a release.
+# See docs/LAUNCH_CHECK.md.
+#
+# - Run from the Actions tab: checks the live site and a published release,
+#   and fails if anything fails.
+# - On pull requests that touch the site, the book or the tooling: checks a
+#   build of the branch instead, report only (see the run summary).
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Site URL to check'
+        default: 'https://vredchenko.github.io/dance-of-the-fool/'
+      tag:
+        description: 'Release tag whose files to check'
+        default: 'latest'
+  pull_request:
+    paths:
+      - 'webui/**'
+      - 'book/**'
+      - 'tools/**'
+      - '.github/workflows/launch-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Site and downloads
+    runs-on: ubuntu-latest
+    env:
+      EPUBCHECK_VERSION: '5.2.1'
+      IS_PR: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            webui/package-lock.json
+            tools/launch-check/package-lock.json
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install check tools
+        run: |
+          (cd tools/launch-check && npm ci && npx playwright install --with-deps chromium firefox webkit)
+          pip install pymupdf==1.26.6 reportlab==4.4.4 ebooklib==0.20
+          curl -sSL -o /tmp/epubcheck.zip \
+            "https://github.com/w3c/epubcheck/releases/download/v${EPUBCHECK_VERSION}/epubcheck-${EPUBCHECK_VERSION}.zip"
+          unzip -q /tmp/epubcheck.zip -d /tmp
+          java -version
+
+      - name: Build the branch (pull requests)
+        if: env.IS_PR == 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y fonts-dejavu fonts-dejavu-core
+          (cd webui && npm ci && BASE_PATH=/dance-of-the-fool/ npm run build)
+          mkdir -p candidate
+          python3 tools/generate-pdf.py --output candidate/dance-of-the-fool.pdf
+          python3 tools/generate-pdf.py --output candidate/dance-of-the-fool-annotated.pdf --include-uncertainties
+          python3 tools/generate-epub.py --output candidate/dance-of-the-fool.epub
+          python3 tools/generate-epub.py --output candidate/dance-of-the-fool-annotated.epub --include-uncertainties
+
+      - name: Check the site
+        id: site
+        working-directory: tools/launch-check
+        env:
+          SITE: ${{ inputs.site }}
+        run: |
+          if [ "$IS_PR" = "true" ]; then target=(--dist ../../webui/dist); else target=(--base "$SITE"); fi
+          set +e
+          node site.mjs "${target[@]}" --out ../../dist/launch-check
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Check the downloads
+        id: downloads
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [ "$IS_PR" = "true" ]; then source=(--dir candidate); else source=(--tag "$TAG"); fi
+          set +e
+          python3 tools/launch-check/downloads.py "${source[@]}" \
+            --epubcheck "/tmp/epubcheck-${EPUBCHECK_VERSION}/epubcheck.jar" --out dist/launch-check
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Summary
+        if: always()
+        run: cat dist/launch-check/site-report.md dist/launch-check/downloads-report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: launch-check-${{ github.run_number }}
+          path: |
+            dist/launch-check/*.md
+            dist/launch-check/screens/
+          retention-days: 30
+
+      - name: Fail on findings (manual runs)
+        if: env.IS_PR != 'true' && (steps.site.outputs.code != '0' || steps.downloads.outputs.code != '0')
+        run: |
+          echo "::error::The launch check found failures; see the run summary."
+          exit 1
