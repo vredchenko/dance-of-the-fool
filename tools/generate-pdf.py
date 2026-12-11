@@ -8,9 +8,8 @@ Usage:
 """
 
 import argparse
-import re
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import List
 
 try:
     from reportlab.lib.pagesizes import letter, A4
@@ -29,112 +28,46 @@ except ImportError:
     REPORTLAB_AVAILABLE = False
     print("⚠ Warning: reportlab not installed. Install with: pip install reportlab")
 
+import book_text
+from book_text import Note, StreamBlock, inline_markup
+
 REPO_ROOT = Path(__file__).parent.parent
 
 
-def load_translation_chunks() -> List[Dict[str, Any]]:
-    """Load English translation from markdown files."""
-    chunks = []
+def note_markup(note: Note) -> str:
+    """A translator's note as ReportLab paragraph markup."""
 
-    for chunk_num in range(1, 40):  # 1-39
-        translation_file = REPO_ROOT / "book" / "translations" / "v1" / f"translation_chunk_{chunk_num:02d}.md"
-        uncertainty_file = REPO_ROOT / "book" / "translations" / "v1" / f"translation_chunk_{chunk_num:02d}_uncertainty.md"
+    def field(label: str, text: str) -> str:
+        return f"<b>{label}:</b> {inline_markup(text, bold='b', italic='i')}"
 
-        if not translation_file.exists():
-            continue
-
-        with open(translation_file, 'r', encoding='utf-8') as f:
-            content = f.read()
-
-        # For reader-friendly output, get clean content without chunk/page headers
-        # Remove the main header (# Translation: Pages X-Y (Chunk N/39))
-        content = re.sub(r'^#\s+Translation:.*?\n', '', content, flags=re.MULTILINE, count=1)
-
-        # Remove page markers (## Page N)
-        content = re.sub(r'^##\s+Page\s+\d+\n', '', content, flags=re.MULTILINE)
-
-        # Clean up excess whitespace
-        content = re.sub(r'\n{3,}', '\n\n', content)
-        content = content.strip()
-
-        # Load uncertainties if file exists
-        uncertainties = []
-        if uncertainty_file.exists():
-            with open(uncertainty_file, 'r', encoding='utf-8') as f:
-                unc_content = f.read()
-
-            # Parse uncertainties by page
-            page_sections = re.split(r'## Page (\d+)', unc_content)
-            for i in range(1, len(page_sections), 2):
-                if i + 1 >= len(page_sections):
-                    break
-
-                page_num = int(page_sections[i])
-                section_content = page_sections[i + 1]
-
-                entries = re.finditer(
-                    r'\*\*Original:\*\* ["\"](.+?)["\"]\s*\n\*\*Question:\*\* (.+?)\s*\n\*\*Current translation:\*\* ["\"](.+?)["\"]',
-                    section_content,
-                    re.DOTALL
-                )
-
-                for match in entries:
-                    uncertainties.append({
-                        "page_number": page_num,
-                        "original_text": match.group(1).strip(),
-                        "question": match.group(2).strip(),
-                        "current_translation": match.group(3).strip()
-                    })
-
-        chunks.append({
-            "chunk_number": chunk_num,
-            "content": content,
-            "uncertainties": uncertainties
-        })
-
-    return chunks
+    lines = [
+        f"<b>Translator's Note (page {note.page}):</b>",
+        field("Original", note.original),
+        field("Question", note.question),
+        field("Translation", note.translation),
+    ]
+    lines += [field(label, text) for label, text in note.extra]
+    return "<br/>".join(lines)
 
 
-def markdown_to_flowables(text: str, styles) -> List:
-    """Convert markdown text to ReportLab flowables."""
-    flowables = []
-    lines = text.split('\n')
-    current_para = []
+def block_flowables(block: StreamBlock, styles, include_uncertainties: bool) -> List:
+    """Flowables for one block of the reading stream, then its notes if wanted."""
+    flowables: List = []
+    if block.kind == "break":
+        flowables.append(Paragraph("* * *", styles["SceneBreak"]))
+    elif block.kind.startswith("h"):
+        level = int(block.kind[1])
+        text = inline_markup(block.text, bold="b", italic="i")
+        flowables.append(Paragraph(text, styles[f"Heading{level}"]))
+    else:
+        text = inline_markup(block.text, bold="b", italic="i")
+        flowables.append(Paragraph(text, styles["BookBody"]))
+    flowables.append(Spacer(1, 0.1 * inch))
 
-    def flush_paragraph():
-        if current_para:
-            para_text = ' '.join(current_para)
-            # Simple markdown conversion
-            para_text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', para_text)
-            para_text = re.sub(r'\*(.+?)\*', r'<i>\1</i>', para_text)
-            flowables.append(Paragraph(para_text, styles['BookBody']))
-            current_para.clear()
-
-    for line in lines:
-        line = line.strip()
-
-        if not line:
-            flush_paragraph()
+    if include_uncertainties:
+        for note in block.notes:
+            flowables.append(Paragraph(note_markup(note), styles["UncertaintyNote"]))
             flowables.append(Spacer(1, 0.1 * inch))
-            continue
-
-        # Headers
-        if line.startswith('#### '):
-            flush_paragraph()
-            flowables.append(Paragraph(line[5:], styles['Heading4']))
-        elif line.startswith('### '):
-            flush_paragraph()
-            flowables.append(Paragraph(line[4:], styles['Heading3']))
-        elif line.startswith('## '):
-            flush_paragraph()
-            flowables.append(Paragraph(line[3:], styles['Heading2']))
-        elif line.startswith('# '):
-            flush_paragraph()
-            flowables.append(Paragraph(line[2:], styles['Heading1']))
-        else:
-            current_para.append(line)
-
-    flush_paragraph()
     return flowables
 
 
@@ -170,10 +103,12 @@ def generate_pdf(output_path: Path, include_uncertainties: bool = False):
     # Register Unicode fonts
     register_unicode_fonts()
 
-    # Load translation data
-    print("   Loading translation chunks...")
-    chunks = load_translation_chunks()
-    print(f"   Loaded {len(chunks)} chunks")
+    # Load translation data: continuous text, paragraphs joined across page seams
+    print("   Loading translation...")
+    stream = book_text.reading_stream(book_text.load_pages())
+    chunk_numbers = sorted({block.chunk for block in stream})
+    note_count = sum(len(block.notes) for block in stream)
+    print(f"   Loaded {len(stream)} blocks from {len(chunk_numbers)} chunks, {note_count} notes")
 
     # Create PDF
     doc = SimpleDocTemplate(
@@ -238,6 +173,16 @@ def generate_pdf(output_path: Path, include_uncertainties: bool = False):
     ))
 
     styles.add(ParagraphStyle(
+        name='SceneBreak',
+        parent=styles['Normal'],
+        fontName='DejaVuSerif',
+        fontSize=11,
+        alignment=TA_CENTER,
+        spaceBefore=6,
+        spaceAfter=6
+    ))
+
+    styles.add(ParagraphStyle(
         name='UncertaintyNote',
         parent=styles['Normal'],
         fontName='DejaVuSerif',
@@ -275,67 +220,20 @@ def generate_pdf(output_path: Path, include_uncertainties: bool = False):
         story.append(Paragraph("(with translator notes)", styles['BookSubtitle']))
     story.append(PageBreak())
 
-    # Process chunks in chapter groups - natural reading flow without chunk/page headers
-    # Group into larger chapters (every 7 chunks, same as EPUB)
+    # Group into larger chapters (every 7 chunks, same as EPUB). A paragraph that
+    # crosses a chunk boundary belongs to the chunk it starts in.
     chapter_size = 7
-    chapter_num = 1
+    groups = [chunk_numbers[i:i + chapter_size] for i in range(0, len(chunk_numbers), chapter_size)]
 
-    for chunk_start in range(0, len(chunks), chapter_size):
-        chunk_group = chunks[chunk_start:min(chunk_start + chapter_size, len(chunks))]
+    for chapter_num, group in enumerate(groups, start=1):
+        print(f"   Creating chapter {chapter_num} (chunks {group[0]:02d}-{group[-1]:02d})...")
+        for block in stream:
+            if block.chunk in group:
+                story.extend(block_flowables(block, styles, include_uncertainties))
 
-        first_chunk = chunk_group[0]['chunk_number']
-        last_chunk = chunk_group[-1]['chunk_number']
-
-        print(f"   Creating chapter {chapter_num} (chunks {first_chunk:02d}-{last_chunk:02d})...")
-
-        # Process each chunk in the chapter
-        for chunk in chunk_group:
-            chunk_num = chunk['chunk_number']
-            content = chunk['content']
-            uncertainties = chunk['uncertainties']
-
-            print(f"      Processing chunk {chunk_num:02d}...")
-
-            # Skip empty chunks
-            if not content.strip():
-                continue
-
-            # Convert markdown to flowables (continuous text)
-            flowables = markdown_to_flowables(content, styles)
-            story.extend(flowables)
-
-            # Add uncertainties at end of chunk if requested
-            if include_uncertainties and uncertainties:
-                story.append(Spacer(1, 0.2*inch))
-
-                # Group uncertainties by page
-                unc_by_page = {}
-                for unc in uncertainties:
-                    page_num = unc['page_number']
-                    if page_num not in unc_by_page:
-                        unc_by_page[page_num] = []
-                    unc_by_page[page_num].append(unc)
-
-                # Add all uncertainties for this chunk
-                for page_num in sorted(unc_by_page.keys()):
-                    for unc in unc_by_page[page_num]:
-                        unc_text = f"""
-                        <b>Translator's Note (page {page_num}):</b><br/>
-                        <b>Original:</b> "{unc['original_text']}"<br/>
-                        <b>Question:</b> {unc['question']}<br/>
-                        <b>Translation:</b> "{unc['current_translation']}"
-                        """
-                        story.append(Paragraph(unc_text, styles['UncertaintyNote']))
-                        story.append(Spacer(1, 0.1*inch))
-
-                story.append(Spacer(1, 0.2*inch))
-
-        # Add page break between chapters (but not after the last chapter)
-        if chunk_start + chapter_size < len(chunks):
+        # Page break between chapters (but not after the last one)
+        if chapter_num < len(groups):
             story.append(PageBreak())
-            print(f"      Added page break after chapter {chapter_num}")
-
-        chapter_num += 1
 
     # Build PDF
     print("   Building PDF...")
