@@ -303,7 +303,8 @@ const total = 39;
         b.classList.toggle('active', b.dataset.readingMode === mode)
       );
     };
-    applyReadingMode(localStorage.getItem('readingMode') || 'en');
+    // Start from the mode set before first paint (BaseLayout), which a feedback link can override.
+    applyReadingMode(document.documentElement.getAttribute('data-lang-mode') || 'en');
     readingModeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.readingMode || 'en';

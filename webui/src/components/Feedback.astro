@@ -1,0 +1,645 @@
+---
+// Select-to-comment: select text in the reader, press Comment, and send a
+// pre-filled GitHub issue or email, or copy the report. Nothing leaves the page
+// until the reader submits it elsewhere. Also reopens a reported passage when
+// the page is loaded from a report's deep link (?hl=…).
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+interface Props {
+  /** Source file path templates, with {nn} for the two-digit section. */
+  sources: { en: string; uk: string };
+}
+
+const { sources } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const repoUrl = import.meta.env.PUBLIC_REPO_URL || 'https://github.com/vredchenko/dance-of-the-fool';
+const commit = import.meta.env.PUBLIC_COMMIT_SHA || '';
+
+// Site build: the VERSION file (builds run from webui/) plus the commit.
+let version = '';
+try {
+  version = readFileSync(resolve(process.cwd(), '..', 'VERSION'), 'utf8').trim();
+} catch {
+  // Not fatal: the report just says "dev".
+}
+const build = [version || 'dev', commit && `(${commit.slice(0, 7)})`].filter(Boolean).join(' ');
+
+// The contact address comes from the CONTACT_EMAIL build variable, never from
+// the repository. It is written into the page reversed and in two halves and
+// assembled in the browser on use. Without it, the email option is hidden.
+const contact = (process.env.CONTACT_EMAIL || '').trim();
+const at = contact.indexOf('@');
+const reverse = (s: string) => [...s].reverse().join('');
+const mailUser = at > 0 ? reverse(contact.slice(0, at)) : '';
+const mailHost = at > 0 ? reverse(contact.slice(at + 1)) : '';
+---
+
+<div
+  id="feedback"
+  data-base={base}
+  data-repo={repoUrl}
+  data-ref={commit || 'main'}
+  data-build={build}
+  data-src-en={sources.en}
+  data-src-uk={sources.uk}
+  data-mu={mailUser || undefined}
+  data-mh={mailHost || undefined}
+>
+  <button id="fb-trigger" type="button" class="fb-trigger" hidden>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6 2.6-2.6A2 2 0 0 1 8 17h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14Z" />
+    </svg>
+    <span class="fb-trigger-label">Comment</span>
+  </button>
+
+  <dialog id="fb-dialog" class="fb-dialog" aria-labelledby="fb-title">
+    <form method="dialog" class="fb-sheet">
+      <div class="fb-head">
+        <h2 id="fb-title">Comment on this passage</h2>
+        <button value="cancel" class="fb-close" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <figure class="fb-quote">
+        <blockquote id="fb-quote"></blockquote>
+        <figcaption id="fb-where"></figcaption>
+      </figure>
+
+      <fieldset class="fb-types">
+        <legend>What kind of problem?</legend>
+        <label class="fb-type"><input type="radio" name="fb-type" value="translation" checked /><span>Translation</span></label>
+        <label class="fb-type"><input type="radio" name="fb-type" value="typo" /><span>Typo</span></label>
+        <label class="fb-type"><input type="radio" name="fb-type" value="other" /><span>Other</span></label>
+      </fieldset>
+
+      <label for="fb-comment" class="fb-label">Your comment</label>
+      <textarea id="fb-comment" rows="4" maxlength="4000" placeholder="What reads wrong, and how would you put it?"></textarea>
+
+      <div class="fb-actions">
+        <a id="fb-github" class="fb-action fb-primary" target="_blank" rel="noopener" href="#">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub<span class="hidden sm:inline"> issue</span></span>
+        </a>
+        <a id="fb-email" class="fb-action" href="#" hidden>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z" />
+          </svg>
+          Email
+        </a>
+        <button id="fb-copy" type="button" class="fb-action">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2Z" />
+          </svg>
+          <span id="fb-copy-label">Copy</span>
+        </button>
+      </div>
+      <p id="fb-routes" class="fb-small"></p>
+      <p id="fb-trimmed" class="fb-note" hidden></p>
+      <p id="fb-status" class="fb-status" aria-live="polite"></p>
+      <textarea id="fb-fallback" class="fb-fallback" readonly hidden aria-label="Report text"></textarea>
+
+      <p class="fb-small">
+        Sent along: the passage, where it is in the book, a link back to it, and your reading
+        settings and screen size. Nothing is sent until you submit it on GitHub or in your mail app.
+      </p>
+    </form>
+  </dialog>
+
+  <div id="fb-toast" class="fb-toast" role="status" hidden></div>
+</div>
+
+<script>
+  import {
+    TYPES,
+    deepLink,
+    githubIssueUrl,
+    locate,
+    mailtoUrl,
+    normaliseQuote,
+    reportText,
+    trimMiddle,
+  } from '../lib/feedback.js';
+
+  type Lang = 'en' | 'uk';
+  type Type = keyof typeof TYPES;
+
+  interface Capture {
+    range: Range;
+    quote: string;
+    lang: Lang;
+    column: HTMLElement;
+    first: HTMLElement; // .page-spread where the selection starts
+    last: HTMLElement; //  …and ends
+  }
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const root = $('feedback');
+  const cfg = root.dataset;
+  const trigger = $<HTMLButtonElement>('fb-trigger');
+  const triggerLabel = trigger.querySelector('.fb-trigger-label') as HTMLElement;
+  const dialog = $<HTMLDialogElement>('fb-dialog');
+  const quoteEl = $('fb-quote');
+  const whereEl = $('fb-where');
+  const commentEl = $<HTMLTextAreaElement>('fb-comment');
+  const githubEl = $<HTMLAnchorElement>('fb-github');
+  const emailEl = $<HTMLAnchorElement>('fb-email');
+  const copyEl = $<HTMLButtonElement>('fb-copy');
+  const copyLabel = $('fb-copy-label');
+  const routesEl = $('fb-routes');
+  const trimmedEl = $('fb-trimmed');
+  const statusEl = $('fb-status');
+  const fallbackEl = $<HTMLTextAreaElement>('fb-fallback');
+  const toastEl = $('fb-toast');
+
+  const spreads = Array.from(document.querySelectorAll<HTMLElement>('.page-spread'));
+  const COLUMN: Record<Lang, string> = { en: '.english-text', uk: '.ukrainian-text' };
+  const BLOCK = 'p, h1, h2, h3, h4, li, blockquote, .ukrainian-text-line';
+  const email = cfg.mu && cfg.mh ? `${[...cfg.mu].reverse().join('')}@${[...cfg.mh].reverse().join('')}` : '';
+
+  const PLACEHOLDER: Record<Type, string> = {
+    translation: 'What reads wrong, and how would you put it?',
+    typo: 'The correction, if it is not obvious (optional)',
+    other: 'What would you like to say about this passage or the site?',
+  };
+
+  // ------------------------------------------------------------------
+  // Reading the selection
+  // ------------------------------------------------------------------
+
+  function columnOf(node: Node | null): HTMLElement | null {
+    const el = node && (node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement);
+    return (el?.closest(`${COLUMN.en}, ${COLUMN.uk}`) as HTMLElement | null) ?? null;
+  }
+
+  function spreadOf(node: Node | null): HTMLElement | null {
+    const el = node && (node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement);
+    return (el?.closest('.page-spread') as HTMLElement | null) ?? null;
+  }
+
+  /** The part of `range` inside `column`, with line breaks between blocks. */
+  function textIn(range: Range, column: HTMLElement): string {
+    const sub = document.createRange();
+    sub.selectNodeContents(column);
+    if (range.compareBoundaryPoints(Range.START_TO_START, sub) > 0) sub.setStart(range.startContainer, range.startOffset);
+    if (range.compareBoundaryPoints(Range.END_TO_END, sub) < 0) sub.setEnd(range.endContainer, range.endOffset);
+    if (sub.collapsed) return '';
+
+    let out = '';
+    let lastBlock: Element | null = null;
+    const walker = document.createTreeWalker(column, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+      if (!sub.intersectsNode(node)) continue;
+      const from = node === sub.startContainer ? sub.startOffset : 0;
+      const to = node === sub.endContainer ? sub.endOffset : node.data.length;
+      const piece = node.data.slice(from, to);
+      const block = node.parentElement?.closest(BLOCK) ?? null;
+      if (!piece.trim()) {
+        if (block && block === lastBlock) out += ' ';
+        continue;
+      }
+      if (lastBlock && block !== lastBlock) {
+        out += block?.classList.contains('ukrainian-text-line') ? '\n' : '\n\n';
+      }
+      out += piece;
+      lastBlock = block;
+    }
+    return out;
+  }
+
+  /** What is selected in the reading text, or null if nothing useful is. */
+  function capture(): Capture | null {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return null;
+    const range = sel.getRangeAt(0).cloneRange();
+
+    const column =
+      columnOf(range.startContainer) ??
+      columnOf(range.endContainer) ??
+      (Array.from(document.querySelectorAll<HTMLElement>(`${COLUMN.en}, ${COLUMN.uk}`)).find((c) =>
+        range.intersectsNode(c)
+      ) || null);
+    if (!column) return null;
+    const lang: Lang = column.matches(COLUMN.uk) ? 'uk' : 'en';
+    const first = spreadOf(column);
+    if (!first) return null;
+    const last = spreadOf(range.endContainer) ?? first;
+
+    // Only the selected language's text: no page labels, notes or the other column.
+    const i = spreads.indexOf(first);
+    const j = Math.max(i, spreads.indexOf(last));
+    const parts: string[] = [];
+    for (const spread of spreads.slice(i, j + 1)) {
+      const col = spread.querySelector<HTMLElement>(COLUMN[lang]);
+      if (col && range.intersectsNode(col)) {
+        const text = textIn(range, col);
+        if (text.trim()) parts.push(text);
+      }
+    }
+    const quote = normaliseQuote(parts.join('\n\n'));
+    if (!quote) return null;
+    return { range, quote, lang, column, first, last };
+  }
+
+  /** Chapter at the start of the selection, from the labels the build put on each page. */
+  function chapterOf(c: Capture): string {
+    let labels: string[] = [];
+    try {
+      labels = JSON.parse(c.first.dataset.chapters || '[]');
+    } catch {
+      return '';
+    }
+    if (labels.length <= 1) return labels[0] || '';
+    if (c.lang === 'uk') return labels.filter(Boolean).join(' → ');
+    // The page holds part or chapter headings: count those before the selection.
+    const MARKER = /^(Part \d+|\d{1,2})$/;
+    const isMarker = (el: Element) => {
+      const text = el.textContent?.trim() || '';
+      if (!MARKER.test(text)) return false;
+      if (/^H[1-4]$/.test(el.tagName)) return true;
+      const only = el.firstElementChild;
+      return el.tagName === 'P' && el.children.length === 1 && only?.tagName === 'STRONG' && only.textContent?.trim() === text;
+    };
+    const before = Array.from(c.column.querySelectorAll('h1, h2, h3, h4, p'))
+      .filter(isMarker)
+      .filter((m) => m.compareDocumentPosition(c.range.startContainer) & Node.DOCUMENT_POSITION_FOLLOWING).length;
+    return labels[Math.min(before, labels.length - 1)];
+  }
+
+  function sourceOf(c: Capture) {
+    const section = c.first.dataset.section;
+    const template = c.lang === 'uk' ? cfg.srcUk : cfg.srcEn;
+    if (!section || !template) return null;
+    const path = template.replace('{nn}', section);
+    const key = c.lang === 'uk' ? 'linesUk' : 'linesEn';
+    const a = c.first.dataset[key];
+    const b = c.last.dataset.section === section ? c.last.dataset[key] : a;
+    const lines = a && b ? `${a.split('-')[0]}-${b.split('-')[1]}` : '';
+    const anchor = lines ? `#L${lines.replace('-', '-L')}` : '';
+    return { path, lines, url: `${cfg.repo}/blob/${cfg.ref}/${path}?plain=1${anchor}` };
+  }
+
+  // ------------------------------------------------------------------
+  // The report
+  // ------------------------------------------------------------------
+
+  let pointer: string = matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse';
+
+  function readerSettings(): string {
+    const html = document.documentElement;
+    const mode = html.getAttribute('data-lang-mode') === 'parallel' ? 'side by side' : 'English only';
+    const theme = html.classList.contains('dark') ? 'dark' : 'light';
+    const size = (html.getAttribute('data-font-scale') || 'm').toUpperCase();
+    const dpr = Math.round(window.devicePixelRatio * 100) / 100;
+    // What the reader sees; when the page is wider than the screen, say so too.
+    const vv = window.visualViewport;
+    const w = Math.round(vv?.width ?? window.innerWidth);
+    const h = Math.round(vv?.height ?? window.innerHeight);
+    const wide = document.documentElement.scrollWidth > w + 1 ? ` (page ${document.documentElement.scrollWidth} px wide)` : '';
+    const viewport = `${w}×${h} @${dpr}x${wide}, ${pointer}`;
+    return `${mode} · ${theme} theme · text ${size} · ${viewport}`;
+  }
+
+  function utcNow(): string {
+    return new Date().toISOString().replace('T', ' ').replace(/:\d\d\.\d+Z$/, ' UTC');
+  }
+
+  let current: Capture | null = null;
+  let report: any = null; // everything but type and comment, fixed when the form opens
+  let lastQuote = '';
+
+  function selectedType(): Type {
+    const checked = dialog.querySelector<HTMLInputElement>('input[name="fb-type"]:checked');
+    return (checked?.value as Type) || 'translation';
+  }
+
+  function fullReport() {
+    return { ...report, type: selectedType(), comment: commentEl.value };
+  }
+
+  /** Rebuild the GitHub and email addresses after any change in the form. */
+  function refresh() {
+    if (!report) return;
+    const r = fullReport();
+    commentEl.placeholder = PLACEHOLDER[r.type as Type];
+    const gh = githubIssueUrl(cfg.repo!, r);
+    githubEl.href = gh.url;
+    const mail = email ? mailtoUrl(email, r) : null;
+    if (mail) emailEl.href = mail.url;
+
+    let note = '';
+    if (gh.commentTrimmed) {
+      note = 'Your comment is too long for a pre-filled GitHub issue and will be cut there. Copy keeps all of it.';
+    } else if (mail?.commentTrimmed) {
+      note = 'Your comment is too long for a pre-filled email and will be cut there. GitHub and Copy keep all of it.';
+    } else if (gh.quoteTrimmed || mail?.quoteTrimmed) {
+      note = 'Long selection: the middle of the quote is left out of the pre-filled text. The link back to the passage still covers all of it.';
+    }
+    trimmedEl.textContent = note;
+    trimmedEl.hidden = !note;
+  }
+
+  function openForm() {
+    const c = current;
+    hideTrigger();
+    if (!c) return;
+    const page = Number(c.first.dataset.page);
+    const lastPage = Number(c.last.dataset.page) || page;
+    const section = c.first.dataset.section || '';
+    const chapter = chapterOf(c);
+
+    report = {
+      quote: c.quote,
+      lang: c.lang,
+      pages: [page, lastPage],
+      section,
+      chapter,
+      link: deepLink({ origin: location.origin, base: cfg.base!, section, page, lang: c.lang, quote: c.quote }),
+      source: sourceOf(c),
+      reader: readerSettings(),
+      build: cfg.build,
+      time: utcNow(),
+    };
+
+    quoteEl.textContent = trimMiddle(c.quote, 360);
+    quoteEl.lang = c.lang === 'uk' ? 'uk' : 'en';
+    const pages = lastPage !== page ? `pp. ${page}–${lastPage}` : `p. ${page}`;
+    whereEl.textContent = [chapter, pages, c.lang === 'uk' ? 'Ukrainian original' : 'English'].filter(Boolean).join(' · ');
+
+    if (c.quote !== lastQuote) {
+      commentEl.value = '';
+      lastQuote = c.quote;
+    }
+    statusEl.textContent = '';
+    fallbackEl.hidden = true;
+    routesEl.textContent = email
+      ? 'GitHub needs a free account; Email opens your mail app; Copy works anywhere.'
+      : 'GitHub needs a free account. No account? Copy the report and send it however suits you.';
+    emailEl.hidden = !email;
+    refresh();
+
+    // On touch screens the selection handles and menu would sit over the form.
+    if (pointer === 'touch') window.getSelection()?.removeAllRanges();
+    dialog.showModal();
+    fitDialog();
+    if (pointer !== 'touch') commentEl.focus();
+  }
+
+  async function copy(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Older browsers, or no permission: fall back to a hidden textarea.
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    dialog.appendChild(ta); // inside the dialog: everything else is inert
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    ta.remove();
+    return ok;
+  }
+
+  dialog.addEventListener('input', refresh);
+  dialog.addEventListener('change', refresh);
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close(); // backdrop
+  });
+  dialog.addEventListener('close', () => {
+    statusEl.textContent = '';
+  });
+
+  githubEl.addEventListener('click', () => {
+    statusEl.textContent = 'GitHub opened in a new tab. Check the text there, then submit it.';
+  });
+  emailEl.addEventListener('click', () => {
+    statusEl.textContent = 'Your mail app should open with the report ready to send. If nothing happened, use Copy.';
+  });
+  copyEl.addEventListener('click', async () => {
+    const text = reportText(fullReport());
+    if (await copy(text)) {
+      statusEl.textContent = 'Copied. Paste it into a GitHub issue, a discussion or an email.';
+      copyLabel.textContent = 'Copied';
+      setTimeout(() => (copyLabel.textContent = 'Copy'), 2000);
+    } else {
+      statusEl.textContent = 'Your browser would not copy it. Select the text below and copy it by hand.';
+      fallbackEl.value = text;
+      fallbackEl.hidden = false;
+      fallbackEl.select();
+    }
+  });
+
+  // ------------------------------------------------------------------
+  // The Comment button
+  // ------------------------------------------------------------------
+
+  let timer = 0;
+  let dragging = false; // mouse or pen held down: wait until the selection is finished
+  let engaged = false; //  finger or mouse down on the button itself
+
+  /**
+   * Centre a fixed element at the bottom of what is actually on screen. On a
+   * page wider than the phone, or when zoomed, the visual viewport is smaller
+   * than the layout viewport that position: fixed measures from.
+   */
+  function pinToScreen(el: HTMLElement) {
+    const vv = window.visualViewport;
+    if (!vv) return; // the CSS default (centred at the bottom) applies
+    // Measured from the top: innerHeight does not always report the layout
+    // viewport's height, the visual viewport's offset is reliable.
+    const top = vv.offsetTop + vv.height - el.offsetHeight - 16;
+    el.style.left = `${vv.offsetLeft + vv.width / 2}px`;
+    el.style.top = `calc(${top}px - env(safe-area-inset-bottom, 0px))`;
+    el.style.bottom = 'auto';
+  }
+  /**
+   * On phones the form is a sheet along the bottom of the visible screen: it
+   * follows the visual viewport, so it stays in view on pages wider than the
+   * screen and moves up when the on-screen keyboard opens.
+   */
+  function fitDialog() {
+    const vv = window.visualViewport;
+    const s = dialog.style;
+    if (!vv || vv.width > 640) {
+      s.cssText = '';
+      return;
+    }
+    s.margin = '0';
+    s.maxWidth = 'none';
+    s.width = `${vv.width}px`;
+    s.maxHeight = `${Math.round(vv.height * 0.92)}px`;
+    s.left = `${vv.offsetLeft}px`;
+    s.right = 'auto';
+    s.bottom = 'auto';
+    s.top = `${vv.offsetTop + vv.height - dialog.offsetHeight}px`;
+  }
+
+  const repin = () => {
+    if (!trigger.hidden && trigger.classList.contains('is-docked')) pinToScreen(trigger);
+    if (!toastEl.hidden) pinToScreen(toastEl);
+    if (dialog.open) fitDialog();
+  };
+  window.visualViewport?.addEventListener('resize', repin);
+  window.visualViewport?.addEventListener('scroll', repin);
+
+  function hideTrigger() {
+    trigger.hidden = true;
+  }
+
+  function showTrigger(c: Capture) {
+    const docked = pointer === 'touch';
+    trigger.classList.toggle('is-docked', docked);
+    triggerLabel.textContent = docked ? 'Comment on selection' : 'Comment';
+    trigger.style.cssText = '';
+    trigger.hidden = false;
+    if (docked) {
+      // At the bottom of the screen, clear of the selection handles and the system menu.
+      pinToScreen(trigger);
+      return;
+    }
+
+    // Next to the end of the selection, kept on screen.
+    const rects = Array.from(c.range.getClientRects()).filter((r) => r.width > 0 && r.height > 0);
+    const end = rects[rects.length - 1] ?? c.range.getBoundingClientRect();
+    const w = trigger.offsetWidth;
+    const h = trigger.offsetHeight;
+    let top = end.bottom + 8;
+    if (top + h > window.innerHeight - 8) top = end.top - h - 8;
+    const maxLeft = document.documentElement.clientWidth - w - 8;
+    const left = Math.max(8, Math.min(end.right - w / 2, maxLeft));
+    trigger.style.top = `${top + window.scrollY}px`;
+    trigger.style.left = `${left + window.scrollX}px`;
+  }
+
+  function update() {
+    if (dialog.open) return;
+    const c = capture();
+    if (c) {
+      current = c;
+      showTrigger(c);
+    } else if (!engaged) {
+      hideTrigger();
+    }
+  }
+
+  function schedule(ms: number) {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(update, ms);
+  }
+
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (e.pointerType) pointer = e.pointerType;
+      if (trigger.contains(e.target as Node)) {
+        engaged = true;
+        return;
+      }
+      if (e.pointerType !== 'touch' && !dialog.open) {
+        dragging = true;
+        hideTrigger();
+      }
+    },
+    true
+  );
+  const release = () => {
+    if (dragging) {
+      dragging = false;
+      schedule(10);
+    }
+    window.setTimeout(() => (engaged = false), 600);
+  };
+  document.addEventListener('pointerup', release, true);
+  document.addEventListener('pointercancel', release, true);
+  document.addEventListener('selectionchange', () => {
+    if (!dragging) schedule(pointer === 'touch' ? 350 : 150);
+  });
+
+  // Keep the selection when the button is pressed with a mouse.
+  trigger.addEventListener('mousedown', (e) => e.preventDefault());
+  trigger.addEventListener('click', () => {
+    engaged = false;
+    openForm();
+  });
+  window.addEventListener('resize', () => {
+    if (!trigger.classList.contains('is-docked')) hideTrigger();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !trigger.hidden) hideTrigger();
+  });
+
+  // ------------------------------------------------------------------
+  // Arriving from a report: ?hl=…[&hl_end=…][&lang=uk]#page-N
+  // ------------------------------------------------------------------
+
+  function toast(message: string) {
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    pinToScreen(toastEl);
+    window.setTimeout(() => (toastEl.hidden = true), 8000);
+  }
+
+  function highlightFromUrl() {
+    const params = new URLSearchParams(location.search);
+    const start = params.get('hl');
+    if (!start) return;
+    const lang: Lang = params.get('lang') === 'uk' ? 'uk' : 'en';
+    const page = /^#page-(\d+)/.exec(location.hash)?.[1];
+    let i = page ? spreads.findIndex((s) => s.dataset.page === page) : 0;
+    if (i < 0) i = 0;
+    // The passage starts on the linked page and may run onto the next few.
+    const scope = page ? spreads.slice(i, i + 4) : spreads;
+
+    const nodes: Text[] = [];
+    for (const spread of scope) {
+      const col = spread.querySelector(COLUMN[lang]);
+      if (!col) continue;
+      const walker = document.createTreeWalker(col, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n as Text);
+    }
+    const hit = locate(nodes.map((n) => n.data), start, params.get('hl_end') ?? undefined);
+    if (!hit) {
+      toast(`The reported text is no longer on ${page ? `page ${page}` : 'this page'}. It may have been corrected since.`);
+      return;
+    }
+
+    const marks: HTMLElement[] = [];
+    for (let s = hit.start.segment; s <= hit.end.segment; s++) {
+      let node = nodes[s];
+      const from = s === hit.start.segment ? hit.start.offset : 0;
+      const to = s === hit.end.segment ? hit.end.offset : node.data.length;
+      if (from >= to || !node.data.slice(from, to).trim()) continue;
+      if (to < node.data.length) node.splitText(to);
+      if (from > 0) node = node.splitText(from);
+      const mark = document.createElement('mark');
+      mark.className = 'fb-mark';
+      node.parentNode!.insertBefore(mark, node);
+      mark.appendChild(node);
+      marks.push(mark);
+    }
+    if (!marks.length) return;
+    const reveal = () => marks[0].scrollIntoView({ block: 'center' });
+    reveal();
+    // Fonts and images can shift the layout after this runs.
+    let moved = false;
+    window.addEventListener('wheel', () => (moved = true), { once: true, passive: true });
+    window.addEventListener('touchmove', () => (moved = true), { once: true, passive: true });
+    window.addEventListener('load', () => !moved && reveal(), { once: true });
+    if (!hit.complete) toast('Only the start of the reported passage was found; the rest may have changed since.');
+  }
+
+  highlightFromUrl();
+</script>

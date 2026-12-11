@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import PageSpread from '../components/PageSpread.astro';
+import Feedback from '../components/Feedback.astro';
 import translationData from '../data/translation-data.json';
 
 // Flatten all pages from all chunks into a single array in reading order
@@ -66,6 +67,8 @@ const maxPage = lastPage ? lastPage.page_number : translationData.total_pages;
       </button>
     </div>
   </main>
+
+  <Feedback sources={translationData.sources} />
 
   <script define:vars={{ maxPage }}>
     // Track the currently-visible page in the URL hash (for resume + deep links)

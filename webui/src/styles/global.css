@@ -343,3 +343,176 @@
     pointer-events: none;
   }
 }
+
+/* ============================================================
+   Reader feedback (Feedback.astro): the Comment button, the form,
+   and the highlight shown when a report's link is opened.
+   ============================================================ */
+@layer components {
+  .fb-trigger:not([hidden]) {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium shadow-lg;
+    @apply bg-gray-900 text-white hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white;
+    position: absolute;
+    z-index: 55;
+    font-family: 'Inter', sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* Touch: a large button at the bottom of the screen, away from the
+     selection handles and the system's copy menu. */
+  .fb-trigger.is-docked:not([hidden]) {
+    @apply px-5 py-3 text-base;
+    position: fixed;
+    left: 50%;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+  }
+
+  .fb-dialog {
+    @apply rounded-xl border border-gray-200 bg-white p-0 text-gray-900 shadow-2xl;
+    @apply dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100;
+    width: min(34rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    font-family: 'Inter', sans-serif;
+  }
+  .fb-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+  }
+  /* Phones: a bottom sheet */
+  @media (max-width: 640px) {
+    .fb-dialog {
+      width: 100%;
+      max-width: 100%;
+      margin: auto 0 0;
+      border-radius: 1rem 1rem 0 0;
+      max-height: 92dvh;
+    }
+  }
+
+  .fb-sheet {
+    @apply flex flex-col gap-3 p-5;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  .fb-head {
+    @apply flex items-center justify-between gap-3;
+  }
+  .fb-head h2 {
+    @apply text-base font-semibold;
+  }
+  .fb-close {
+    @apply -mr-2 rounded-lg p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800;
+  }
+
+  .fb-quote {
+    @apply m-0 rounded-lg border-l-4 border-yellow-400 bg-gray-50 px-3 py-2 dark:bg-gray-800;
+  }
+  .fb-quote blockquote {
+    @apply m-0 text-sm leading-relaxed;
+    font-family: var(--reading-font, 'Noto Serif'), Georgia, serif;
+    white-space: pre-line;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .fb-quote figcaption {
+    @apply mt-1 text-xs text-gray-500 dark:text-gray-400;
+  }
+
+  .fb-types {
+    @apply m-0 grid grid-cols-3 gap-2 border-0 p-0;
+  }
+  .fb-types legend,
+  .fb-label {
+    @apply mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-300;
+  }
+  .fb-type input {
+    @apply sr-only;
+  }
+  .fb-type span {
+    @apply block cursor-pointer rounded-md border border-gray-300 px-2 py-2 text-center text-sm transition-colors;
+    @apply hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-800;
+  }
+  .fb-type input:checked + span {
+    @apply border-blue-600 bg-blue-600 text-white;
+  }
+  .fb-type input:focus-visible + span {
+    @apply ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-gray-900;
+  }
+
+  .fb-sheet textarea {
+    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base;
+    @apply focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500;
+    @apply dark:border-gray-600 dark:bg-gray-800;
+    min-height: 6rem;
+    resize: vertical;
+  }
+  .fb-label {
+    margin-bottom: -0.375rem;
+  }
+
+  .fb-actions {
+    @apply flex gap-2;
+  }
+  .fb-action:not([hidden]) {
+    @apply inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2.5 text-sm font-medium transition-colors;
+    @apply hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-800;
+  }
+  .fb-action.fb-primary {
+    @apply border-blue-600 bg-blue-600 text-white hover:bg-blue-700 dark:hover:bg-blue-500;
+  }
+
+  .fb-small {
+    @apply m-0 text-xs leading-relaxed text-gray-500 dark:text-gray-400;
+  }
+  .fb-note {
+    @apply m-0 rounded-md bg-yellow-50 px-3 py-2 text-xs text-yellow-900 dark:bg-yellow-900/40 dark:text-yellow-100;
+  }
+  .fb-status:empty {
+    display: none;
+  }
+  .fb-status {
+    @apply m-0 text-sm font-medium text-green-700 dark:text-green-400;
+  }
+  .fb-sheet .fb-fallback {
+    @apply font-mono text-xs;
+    min-height: 8rem;
+  }
+
+  .fb-toast:not([hidden]) {
+    @apply rounded-lg bg-gray-900 px-4 py-3 text-sm text-white shadow-xl dark:bg-gray-100 dark:text-gray-900;
+    position: fixed;
+    left: 50%;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 60;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .fb-mark {
+    background: rgba(250, 204, 21, 0.45);
+    color: inherit;
+    border-radius: 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: fb-flash 1.4s ease-out 2;
+  }
+  .dark .fb-mark {
+    background: rgba(234, 179, 8, 0.35);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fb-mark {
+      animation: none;
+    }
+  }
+  @keyframes fb-flash {
+    from {
+      box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.6);
+    }
+    to {
+      box-shadow: 0 0 0 0 rgba(250, 204, 21, 0);
+    }
+  }
+}

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import PageSpread from '../../components/PageSpread.astro';
+import Feedback from '../../components/Feedback.astro';
 import translationData from '../../data/translation-data.json';
 
 export function getStaticPaths() {
@@ -92,6 +93,8 @@ const total = translationData.total_chunks;
       </div>
     </div>
   </main>
+
+  <Feedback sources={translationData.sources} />
 
   <script define:vars={{ total, base }}>
     // Arrow-key navigation between sections
