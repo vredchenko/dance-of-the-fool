@@ -20,7 +20,12 @@ const coverUrl = `${site.replace(/\/$/, '')}${base}book-cover.png`;
 ---
 
 <!DOCTYPE html>
-<html lang="en" style={`--book-cover-url: url("${base}book-cover.png")`}>
+<html
+  lang="en"
+  data-lang-mode="en"
+  data-notes="off"
+  style={`--book-cover-url: url("${base}book-cover.png")`}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -58,6 +63,8 @@ const coverUrl = `${site.replace(/\/$/, '')}${base}book-cover.png`;
       }
       root.setAttribute('data-lang-mode', localStorage.getItem('readingMode') || 'en');
       root.setAttribute('data-font-scale', localStorage.getItem('fontScale') || 'm');
+      // Translator's notes are hidden unless the reader has chosen to show them.
+      root.setAttribute('data-notes', localStorage.getItem('showUncertainties') === 'true' ? 'on' : 'off');
       const savedFont = localStorage.getItem('readingFont');
       if (savedFont) root.style.setProperty('--reading-font', savedFont);
     </script>

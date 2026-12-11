@@ -5,7 +5,7 @@ Static website for proofreading the Ukrainian-to-English translation of "Тан�
 ## Features
 
 - **Side-by-side view**: Ukrainian source and English translation in parallel columns
-- **Translation notes**: Highlighted uncertainties and translation questions
+- **Translator's notes**: Off by default; when turned on (settings), each note follows the paragraph it refers to
 - **Dark mode**: Toggle with 'D' key or the moon/sun icon
 - **Keyboard navigation**: Use arrow keys to move between chunks
 - **Responsive design**: Works on desktop, tablet, and mobile
@@ -62,7 +62,7 @@ webui/
 ├── src/
 │   ├── components/      # Reusable components
 │   │   ├── Header.astro
-│   │   └── UncertaintyPanel.astro
+│   │   └── TranslatorNotes.astro
 │   ├── layouts/
 │   │   └── BaseLayout.astro
 │   ├── pages/
