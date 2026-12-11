@@ -8,9 +8,7 @@ Usage:
 """
 
 import argparse
-import re
 from pathlib import Path
-from typing import List, Dict, Any
 
 try:
     from ebooklib import epub
@@ -19,99 +17,39 @@ except ImportError:
     EBOOKLIB_AVAILABLE = False
     print("⚠ Warning: ebooklib not installed. Install with: pip install ebooklib")
 
+import book_text
+from book_text import Note, StreamBlock, inline_markup
+
 REPO_ROOT = Path(__file__).parent.parent
 
 
-def load_translation_chunks() -> List[Dict[str, Any]]:
-    """Load English translation from markdown files."""
-    chunks = []
+def note_html(note: Note) -> str:
+    """A translator's note as an XHTML box."""
 
-    for chunk_num in range(1, 40):  # 1-39
-        translation_file = REPO_ROOT / "book" / "translations" / "v1" / f"translation_chunk_{chunk_num:02d}.md"
-        uncertainty_file = REPO_ROOT / "book" / "translations" / "v1" / f"translation_chunk_{chunk_num:02d}_uncertainty.md"
+    def field(label: str, text: str) -> str:
+        return f"<p><strong>{label}:</strong> {inline_markup(text)}</p>"
 
-        if not translation_file.exists():
-            continue
-
-        with open(translation_file, 'r', encoding='utf-8') as f:
-            content = f.read()
-
-        # For reader-friendly output, get clean content without chunk/page headers
-        # Remove the main header (# Translation: Pages X-Y (Chunk N/39))
-        content = re.sub(r'^#\s+Translation:.*?\n', '', content, flags=re.MULTILINE, count=1)
-
-        # Remove page markers (## Page N)
-        content = re.sub(r'^##\s+Page\s+\d+\n', '', content, flags=re.MULTILINE)
-
-        # Clean up excess whitespace
-        content = re.sub(r'\n{3,}', '\n\n', content)
-        content = content.strip()
-
-        # Load uncertainties if file exists
-        uncertainties = []
-        if uncertainty_file.exists():
-            with open(uncertainty_file, 'r', encoding='utf-8') as f:
-                unc_content = f.read()
-
-            # Parse uncertainties by page
-            page_sections = re.split(r'## Page (\d+)', unc_content)
-            for i in range(1, len(page_sections), 2):
-                if i + 1 >= len(page_sections):
-                    break
-
-                page_num = int(page_sections[i])
-                section_content = page_sections[i + 1]
-
-                entries = re.finditer(
-                    r'\*\*Original:\*\* ["\"](.+?)["\"]\s*\n\*\*Question:\*\* (.+?)\s*\n\*\*Current translation:\*\* ["\"](.+?)["\"]',
-                    section_content,
-                    re.DOTALL
-                )
-
-                for match in entries:
-                    uncertainties.append({
-                        "page_number": page_num,
-                        "original_text": match.group(1).strip(),
-                        "question": match.group(2).strip(),
-                        "current_translation": match.group(3).strip()
-                    })
-
-        chunks.append({
-            "chunk_number": chunk_num,
-            "content": content,
-            "uncertainties": uncertainties
-        })
-
-    return chunks
+    parts = [
+        f"<p><strong>Translator's Note (page {note.page}):</strong></p>",
+        field("Original", note.original),
+        field("Question", note.question),
+        field("Translation", note.translation),
+    ]
+    parts += [field(label, text) for label, text in note.extra]
+    return '<div class="uncertainty-box">\n' + "\n".join(parts) + "\n</div>"
 
 
-def markdown_to_html(text: str) -> str:
-    """Convert simple markdown to HTML."""
-    html = text
-
-    # Headers
-    html = re.sub(r'^#### (.+)$', r'<h4>\1</h4>', html, flags=re.MULTILINE)
-    html = re.sub(r'^### (.+)$', r'<h3>\1</h3>', html, flags=re.MULTILINE)
-    html = re.sub(r'^## (.+)$', r'<h2>\1</h2>', html, flags=re.MULTILINE)
-    html = re.sub(r'^# (.+)$', r'<h1>\1</h1>', html, flags=re.MULTILINE)
-
-    # Bold and italic
-    html = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', html)
-    html = re.sub(r'\*(.+?)\*', r'<em>\1</em>', html)
-
-    # Paragraphs (double newline)
-    paragraphs = html.split('\n\n')
-    html_parts = []
-    for para in paragraphs:
-        para = para.strip()
-        if para:
-            # Check if it's already a tag
-            if para.startswith('<h') or para.startswith('<ul') or para.startswith('<ol'):
-                html_parts.append(para)
-            else:
-                html_parts.append(f'<p>{para}</p>')
-
-    return '\n'.join(html_parts)
+def block_html(block: StreamBlock, include_uncertainties: bool) -> str:
+    """XHTML for one block of the reading stream, then its notes if wanted."""
+    if block.kind == "break":
+        html = '<p class="scene-break">* * *</p>'
+    elif block.kind.startswith("h"):
+        html = f"<{block.kind}>{inline_markup(block.text)}</{block.kind}>"
+    else:
+        html = f"<p>{inline_markup(block.text)}</p>"
+    if include_uncertainties:
+        html += "".join("\n" + note_html(note) for note in block.notes)
+    return html
 
 
 def generate_epub(output_path: Path, include_uncertainties: bool = False):
@@ -124,10 +62,12 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False):
     print(f"📖 Generating EPUB: {output_path}")
     print(f"   Include uncertainties: {include_uncertainties}")
 
-    # Load translation data
-    print("   Loading translation chunks...")
-    chunks = load_translation_chunks()
-    print(f"   Loaded {len(chunks)} chunks")
+    # Load translation data: continuous text, paragraphs joined across page seams
+    print("   Loading translation...")
+    stream = book_text.reading_stream(book_text.load_pages())
+    chunk_numbers = sorted({block.chunk for block in stream})
+    note_count = sum(len(block.notes) for block in stream)
+    print(f"   Loaded {len(stream)} blocks from {len(chunk_numbers)} chunks, {note_count} notes")
 
     # Create EPUB book
     book = epub.EpubBook()
@@ -200,6 +140,11 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False):
 
     .uncertainty-box strong {
         color: #92400E;
+    }
+
+    .scene-break {
+        text-align: center;
+        letter-spacing: 0.5em;
     }
 
     .page-break {
@@ -276,18 +221,13 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False):
     all_chapters = [title_page]
     toc = []
 
-    # Process each chunk, combining content naturally without chunk headers
-    # Group into larger chapters (every 6-7 chunks)
+    # Group into larger chapters (every 7 chunks). A paragraph that crosses a
+    # chunk boundary belongs to the chunk it starts in.
     chapter_size = 7
-    chapter_num = 1
+    groups = [chunk_numbers[i:i + chapter_size] for i in range(0, len(chunk_numbers), chapter_size)]
 
-    for chunk_start in range(0, len(chunks), chapter_size):
-        chunk_group = chunks[chunk_start:min(chunk_start + chapter_size, len(chunks))]
-
-        first_chunk = chunk_group[0]['chunk_number']
-        last_chunk = chunk_group[-1]['chunk_number']
-
-        print(f"   Creating chapter {chapter_num} (chunks {first_chunk:02d}-{last_chunk:02d})...")
+    for chapter_num, group in enumerate(groups, start=1):
+        print(f"   Creating chapter {chapter_num} (chunks {group[0]:02d}-{group[-1]:02d})...")
 
         # Create chapter
         chapter = epub.EpubHtml(
@@ -296,46 +236,12 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False):
             lang='en'
         )
 
-        # Build chapter content - collect all text first
-        all_content = []
-
-        for chunk in chunk_group:
-            content = chunk['content']
-            uncertainties = chunk['uncertainties']
-            print(f"      Processing chunk {chunk['chunk_number']:02d}")
-
-            # Skip empty chunks
-            if not content.strip():
-                continue
-
-            # Convert markdown to HTML
-            html_content = markdown_to_html(content)
-            if html_content.strip():
-                all_content.append(html_content)
-
-            # Add uncertainties at end of chunk if requested
-            if include_uncertainties and uncertainties:
-                # Group uncertainties by page
-                unc_by_page = {}
-                for unc in uncertainties:
-                    page_num = unc['page_number']
-                    if page_num not in unc_by_page:
-                        unc_by_page[page_num] = []
-                    unc_by_page[page_num].append(unc)
-
-                # Add all uncertainties for this chunk
-                for page_num in sorted(unc_by_page.keys()):
-                    for unc in unc_by_page[page_num]:
-                        unc_html = f'''<div class="uncertainty-box">
-<p><strong>Translator's Note (page {page_num}):</strong></p>
-<p><strong>Original:</strong> "{unc['original_text']}"</p>
-<p><strong>Question:</strong> {unc['question']}</p>
-<p><strong>Translation:</strong> "{unc['current_translation']}"</p>
-</div>'''
-                        all_content.append(unc_html)
+        all_content = [
+            block_html(block, include_uncertainties) for block in stream if block.chunk in group
+        ]
 
         # Build the complete HTML
-        body_content = ''.join(all_content)
+        body_content = '\n'.join(all_content)
         chapter_html = f'''<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <title>Chapter {chapter_num}</title>
@@ -353,8 +259,6 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False):
 
         # Add to TOC
         toc.append(epub.Link(f'chapter_{chapter_num:02d}.xhtml', f'Chapter {chapter_num}', f'chapter{chapter_num}'))
-
-        chapter_num += 1
 
     # Define TOC
     book.toc = tuple(toc)
