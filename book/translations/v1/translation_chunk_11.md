@@ -387,5 +387,3 @@ And she looked at me with a nasty smile.
 "Data on exits beyond the camp. My guys from internal security keep them," she said this sharply, and because of the cigarette it came out through her teeth too. "And by the way, Captain Irma Salvatierro, who so values sharp-minded..."
 
 ## Page 124
-
-*End of Chunk 11 (Pages 121-132)*

@@ -359,5 +359,3 @@ I took three deep and slow breaths. Held my breath "on half-exhale." Aimed in th
 Let's hope there's only one spider here... And I smoothly pressed the trigger. Flash!
 
 There were six spiders.
-
-*End of Chunk 05*

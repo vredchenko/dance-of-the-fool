@@ -2,6 +2,22 @@
 
 ## Page 193
 
+Irma drove the rover herself. I sat on the armor. It was around ten.
+
+The quadrant where Okamura had set up the video traps was long left behind, and now we were driving through a relatively narrow strip of forest between a ridge of hills and a swamp. By logic, this was the only direction the corporal could have driven.
+
+But as soon as the rover climbed a low hill, Irma hit the brakes. Ahead stood a tall wire fence.
+
+Nickel-plated metal gleamed through the branches of some climbing plant that had braided the fence so densely it turned into a solid green barrier. Irma leaned out of the hatch. Holding the rifle, I jumped off the rover and approached the fence.
+
+"Careful," Irma warned. "This vine is a predator."
+
+Keeping my distance, I tried to make out at least something on the other side in the gap between branches. But I saw nothing except taiga.
+
+"Interesting, why they put a fence here... Any ideas?"
+
+Irma shook her head. I noticed something through the vine's leaves: two steps from me on the fence hung a bright yellow-hot sign.
+
 I carefully moved apart the branches with the rifle barrel.
 
 "Irma..."

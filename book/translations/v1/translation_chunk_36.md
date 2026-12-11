@@ -1,4 +1,4 @@
-# Translation - Chunk 36 (Pages 421-432)
+# Translation: Pages 421-432 (Chunk 36/39)
 
 ## Page 421
 

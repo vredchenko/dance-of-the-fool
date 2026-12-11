@@ -296,5 +296,3 @@ I stood up and approached the kitchen cabinet. I didn't want to eat at all. But 
 "And where's Elsa?" I asked.
 
 Vira was still frowning, staring into space.
-
-*End of Chunk 03*

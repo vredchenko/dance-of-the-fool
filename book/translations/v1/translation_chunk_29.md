@@ -1,4 +1,4 @@
-# Translation: Chunk 29 (Pages 337-348)
+# Translation: Pages 337-348 (Chunk 29/39)
 
 ## Page 337
 

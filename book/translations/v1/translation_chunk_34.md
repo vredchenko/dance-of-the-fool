@@ -1,4 +1,4 @@
-# Translation - Chunk 34 (Pages 397-408)
+# Translation: Pages 397-408 (Chunk 34/39)
 
 ## Page 397
 

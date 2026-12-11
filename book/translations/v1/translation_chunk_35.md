@@ -1,4 +1,4 @@
-# Translation - Chunk 35 (Pages 409-420)
+# Translation: Pages 409-420 (Chunk 35/39)
 
 ## Page 409
 

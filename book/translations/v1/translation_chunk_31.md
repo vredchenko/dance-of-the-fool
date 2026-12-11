@@ -1,4 +1,4 @@
-# Translation - Chunk 31 (Pages 361-372)
+# Translation: Pages 361-372 (Chunk 31/39)
 
 ## Page 361
 
@@ -41,8 +41,6 @@ The mechanism squealed, and a bright beam tore through the thick darkness of the
 Right above my head, prayerfully folding their half-meter claws, dozens of these creatures had clustered. Like giant meat flies, they densely covered the ceiling and walls. Only the floor was empty, if you don't count the mutilated corpses of those four who never became my executioners.
 
 It all lasted less than a second. I managed to notice the burly one's body and immediately threw away the flashlight and jumped back myself. Several carcasses plopped in the darkness where I'd been standing half a second ago, and, grinding chitin, rushed for the flashlight. Another reaper suddenly poked me from behind, pushed me aside and rushed there too. I lost my balance and fell. From the realization that right above my head there's a pack of monsters, I felt sick.
-
-## Page 364 (continued)
 
 The burly one is over there—three or four steps away. And since I'm still alive, it means the battery in my implant is too weak for them. So my only enemy is panic. If I don't give in to it—I can get out of this hell alive. I really want to believe that...
 

@@ -1,4 +1,4 @@
-# Translation - Chunk 33 (Pages 385-396)
+# Translation: Pages 385-396 (Chunk 33/39)
 
 ## Page 385
 

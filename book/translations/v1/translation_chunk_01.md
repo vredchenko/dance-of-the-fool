@@ -1,7 +1,6 @@
 # Translation: Pages 1-12 (Chunk 01/39)
 
 ## Page 1
-*(Cover page - no text)*
 
 ## Page 2
 
@@ -10,15 +9,6 @@
 Space biologist Gil, who has many military operations behind him, is going through tough times: unemployment, poverty, a family on the brink of divorce, plus a high probability that a hereditary genetic disease will manifest—one in which a quick death is perhaps the best outcome.
 
 And suddenly an unexpected job offer appears that seems to solve all problems at once: a scientific expedition to a distant planet. Good money, medical insurance, minimal risks. Will the decision to fly, driven by fear, turn out to be the right one? And are the risks really so minimal on the distant and bizarre planet Ix-Chel?
-
-**The Dance of the Fool**
-
-Part 1
-Part 2
-Part 3
-Part 4
-
-**DISCLAIMER**
 
 ## Page 3
 
@@ -206,5 +196,3 @@ Be that as it may, I'm made of different stuff and prefer to entrust such a task
 The coffee maker beeped briefly, and I commanded to turn off the news. I put the milk jug in front of me and in eager anticipation took the cup. This was a kind of ritual—taking the first sips of espresso without adding cream yet, enjoying the acidity of the coffee foam and letting my thoughts wander where they please. Where associations can carry them, invariably starting with the chocolate-nutty aftertaste of coffee and ending anywhere...
 
 Now it seems to me that I had a premonition that morning. Though reason says: hardly. It's just that an unexpected sharp turn happened in my life... And over the years it began to seem that some premonition should have existed. But there wasn't one. The tone of the doorbell sounded sharp and unexpected.
-
-*End of Chunk 01*
