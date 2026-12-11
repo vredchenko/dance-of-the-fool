@@ -143,9 +143,130 @@ def parse_uncertainty_md(chunk_num: int) -> List[Dict[str, Any]]:
 
     return uncertainties
 
+SOURCE_DIR = "book/translations/v1"
+EN_SOURCE = SOURCE_DIR + "/translation_chunk_{nn}.md"
+UK_SOURCE = SOURCE_DIR + "/original_chunk_{nn}.md"
+
+# A part or chapter marker on a line of its own: "**Part 1**", "## Part 2",
+# "#### 1", "### 1", "**26**". The reader's feedback script counts the same
+# markers in the rendered English text, so the two rules must stay in step.
+MARKER_RE = re.compile(
+    r"^(?:#{1,4}[ \t]*(?P<h>Part[ \t]+\d+|\d{1,2})|\*\*(?P<b>Part[ \t]+\d+|\d{1,2})\*\*)[ \t]*$"
+)
+
+
+def page_line_ranges(path: Path, header: str) -> Dict[int, List[int]]:
+    """Map page number -> [first line, last line] (1-based) of its section in a source file.
+
+    The range starts at the page's own header line and ends at the last
+    non-blank line before the next page header.
+    """
+    if not path.exists():
+        return {}
+    lines = path.read_text(encoding="utf-8").splitlines()
+    # Same prefix match as the page parsers above, so "## Page 364 (continued)"
+    # and "## Page 263 - Part 3: …" count as headers for their page.
+    header_re = re.compile(rf"^##\s+{header}\s+(\d+)")
+    starts = [
+        (i + 1, int(m.group(1)))
+        for i, line in enumerate(lines)
+        if (m := header_re.match(line))
+    ]
+    ranges: Dict[int, List[int]] = {}
+    for idx, (start, page_num) in enumerate(starts):
+        end = starts[idx + 1][0] - 1 if idx + 1 < len(starts) else len(lines)
+        while end > start and not lines[end - 1].strip():
+            end -= 1
+        if page_num in ranges:  # a page split by a "(continued)" header
+            ranges[page_num] = [ranges[page_num][0], end]
+        else:
+            ranges[page_num] = [start, end]
+    return ranges
+
+
+def chapter_labels() -> Dict[int, List[str]]:
+    """Map page number -> chapter labels in effect on that page.
+
+    The first label applies from the top of the page; each later one applies
+    after the next part or chapter marker on the page. A label of "" means the
+    position is not inside a known chapter (front matter, or a stretch whose
+    chapter headings are missing from the markup).
+    """
+    markers = []  # (page, kind, value) in reading order
+    page_start = set()  # indexes of markers that sit in a page header
+    for chunk_num in range(1, 40):
+        path = REPO_ROOT / EN_SOURCE.format(nn=f"{chunk_num:02d}")
+        if not path.exists():
+            continue
+        page = None
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if m := re.match(r"^##\s+Page\s+(\d+)", line):
+                if int(m.group(1)) == page:
+                    # A repeated header ("## Page 371 (Section 1)" after
+                    # "## Page 371"): the reader shows only the last block, so
+                    # markers in the earlier one take effect from the top.
+                    page_start.update(
+                        i for i, mk in enumerate(markers) if mk[0] == page
+                    )
+                page = int(m.group(1))
+                # Some chapters are marked only in the page header:
+                # "## Page 371 (Section 1)". Those apply from the top of the page.
+                if s := re.search(r"\(Section (\d+)\)", line):
+                    page_start.add(len(markers))
+                    markers.append((page, "chapter", int(s.group(1))))
+                continue
+            m = MARKER_RE.match(line)
+            if m and page is not None:
+                value = m.group("h") or m.group("b")
+                if value.startswith("Part"):
+                    markers.append((page, "part", int(value.split()[-1])))
+                else:
+                    markers.append((page, "chapter", int(value)))
+
+    # Label after each marker, and whether that label carries on past the
+    # marker's own page. A chapter heading followed by a jump in numbering
+    # (e.g. 10 -> 26) means the headings in between are missing, so the
+    # chapter is only known on the page where its heading appears.
+    after = []
+    part = None
+    for i, (page, kind, value) in enumerate(markers):
+        if kind == "part":
+            part = value
+            after.append((f"Part {part}", True))
+            continue
+        nxt = markers[i + 1] if i + 1 < len(markers) else None
+        carries = nxt is None or nxt[1] == "part" or nxt[2] == value + 1
+        prefix = f"Part {part}, " if part else ""
+        after.append((f"{prefix}chapter {value}", carries))
+
+    def carried(label: str) -> str:
+        m = re.match(r"Part \d+", label)
+        return m.group(0) if m else ""
+
+    by_page: Dict[int, List[int]] = {}
+    for i, (page, _kind, _value) in enumerate(markers):
+        by_page.setdefault(page, []).append(i)
+
+    labels: Dict[int, List[str]] = {}
+    current = ""
+    for page in range(1, 469):
+        in_text = []  # markers the reader can see in the rendered text
+        for i in by_page.get(page, []):
+            if i in page_start:
+                current = after[i][0]
+            else:
+                in_text.append(i)
+        labels[page] = [current] + [after[i][0] for i in in_text]
+        if page in by_page:
+            label, carries = after[by_page[page][-1]]
+            current = label if carries else carried(label)
+    return labels
+
+
 def build_complete_data() -> List[Dict[str, Any]]:
     """Build complete translation dataset"""
     chunks = []
+    chapters = chapter_labels()
 
     for chunk_num in range(1, 40):  # 1-39
         print(f"Processing chunk {chunk_num:02d}...")
@@ -200,6 +321,19 @@ def build_complete_data() -> List[Dict[str, Any]]:
                     "translation": unc["current_translation"]
                 })
 
+        # Where each page lives in the source files, and which chapter it is in
+        # (used by the reader's feedback reports).
+        nn = f"{chunk_num:02d}"
+        en_lines = page_line_ranges(REPO_ROOT / EN_SOURCE.format(nn=nn), "Page")
+        uk_lines = page_line_ranges(REPO_ROOT / UK_SOURCE.format(nn=nn), "Сторінка")
+        for page_num, page in page_map.items():
+            page["chunk_number"] = chunk_num
+            page["source_lines"] = {
+                "en": en_lines.get(page_num),
+                "uk": uk_lines.get(page_num),
+            }
+            page["chapters"] = chapters.get(page_num, [""])
+
         # Calculate page range
         page_numbers = sorted(page_map.keys())
         start_page = page_numbers[0] if page_numbers else 0
@@ -243,6 +377,7 @@ def main():
         "total_pages": 468,
         "actual_pages_with_content": total_pages,
         "total_uncertainties": total_uncertainties,
+        "sources": {"en": EN_SOURCE, "uk": UK_SOURCE},
         "chunks": chunks
     }
 
