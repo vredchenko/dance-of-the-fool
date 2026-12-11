@@ -1,0 +1,12 @@
+{
+  "name": "dance-of-the-fool-launch-check",
+  "private": true,
+  "description": "Pre-release check of the live web reader: links, downloads, share card, 404, page weight, device smoke test. See docs/LAUNCH_CHECK.md.",
+  "type": "module",
+  "scripts": {
+    "site": "node site.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
