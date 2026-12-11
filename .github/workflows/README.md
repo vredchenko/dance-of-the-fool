@@ -23,6 +23,16 @@ Because the asset names are stable, `releases/latest/download/<name>` always
 resolves to the newest build. See [`docs/VERSIONING.md`](../../docs/VERSIONING.md)
 for the version scheme and how to cut a release.
 
+Before publishing, it runs EPUBCheck on both EPUBs and stops on any error.
+
+### `build-downloads.yml` — Build downloads (pull requests)
+
+**Trigger:** a pull request that touches `book/translations/`, `tools/` or `VERSION`
+(or manual dispatch).
+
+Builds the two PDFs and two EPUBs, runs EPUBCheck, and attaches the four files to
+the workflow run for 30 days so they can be opened before merging. Nothing is published.
+
 ### `deploy-pages.yml` — Deploy web reader to GitHub Pages
 
 **Trigger:** push to `main` (or manual dispatch).
@@ -58,6 +68,6 @@ python3 tools/generate-epub.py --output dist/test-notes.epub --include-uncertain
 
 ## Dependencies (installed automatically in CI)
 
-- Python 3.11 · ReportLab (PDF) · ebooklib (EPUB)
+- Python 3.11 · ReportLab, pyphen, Pillow (PDF) · ebooklib (EPUB) · EPUBCheck (Java)
 - Node.js 20 (webui build)
-- DejaVu fonts (Cyrillic support in PDFs)
+- Literata is vendored in `tools/fonts/`; DejaVu covers the few glyphs it lacks
