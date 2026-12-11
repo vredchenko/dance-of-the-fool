@@ -64,7 +64,7 @@ as soon as I looked further than at my feet, the horror became stronger than me.
 
 I returned to shore and didn't swim anymore that night. And even now I would hardly be cheered by a proposal to dive in the darkness...
 
-Perhaps part of my current fear I brought from there—from the shore of the Black Sea thirty years ago. Be that as it may, looking into the thick, tangible darkness in the basement of the hospital on planet Ish-Chel, I felt the same thing as in childhood. The difference was only that in the Black Sea there are no dangerous sharks or any other monsters that my childish imagination drew for me. Now, though, I stood surrounded by the most real monsters. My consciousness remained above the clacking stream of despair only because I clung with all my might to a single fact: the monsters still haven't attacked.
+Perhaps part of my current fear I brought from there—from the shore of the Black Sea thirty years ago. Be that as it may, looking into the thick, tangible darkness in the basement of the hospital on planet Ix-Chel, I felt the same thing as in childhood. The difference was only that in the Black Sea there are no dangerous sharks or any other monsters that my childish imagination drew for me. Now, though, I stood surrounded by the most real monsters. My consciousness remained above the clacking stream of despair only because I clung with all my might to a single fact: the monsters still haven't attacked.
 
 "So they won't attack!" I mentally shouted, afraid of losing control of the situation.
 
@@ -158,7 +158,7 @@ So there, in the ward, I wasn't happy. Didn't think "finally." I only thought ab
 
 Obviously, all my life since then I've lived with a subconscious conviction that everything is bad. After all, the episode in the booth, crossed out from the list of memories, actually didn't go anywhere. On the contrary: it sank deeper, to the bottom of the subconscious, and became the main and most terrible experience of my life. And this experience confidently said: no one will save you and no one will help, no matter how strongly you wait. Everything will end badly, even if you refuse to believe it to the last. Half a centimeter from freedom the window frame will crush you. And you'll die alone, even if you don't yet know the meaning of the word "death." Because rescue never came to the three-year-old boy in the booth.
 
-I understood all this as clearly as I understood that I'd come to in the dark basement of the hospital on planet Ish-Chel. So I know exactly where I am and what I'm doing here, even without opening my eyes. No disorientation or fear. I'm in a corridor full of reapers. And I intend to get out of it very soon. Because I won't be that boy who died anymore.
+I understood all this as clearly as I understood that I'd come to in the dark basement of the hospital on planet Ix-Chel. So I know exactly where I am and what I'm doing here, even without opening my eyes. No disorientation or fear. I'm in a corridor full of reapers. And I intend to get out of it very soon. Because I won't be that boy who died anymore.
 
 Now I'm the one who waited long enough.
 

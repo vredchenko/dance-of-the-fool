@@ -131,7 +131,7 @@
 **Biblical References:** Gil attempts to use Ecclesiastes quotes like the doctor in his anecdote, showing his desperation and attempt to delay execution.
 
 **Character Development:**
-- Vandlyk shows genuine emotion about Irma's betrayal
+- Vandlik shows genuine emotion about Irma's betrayal
 - Gil realizes he's been manipulated by Irma
 - The execution squad shows some humanity (offering a cigar)
 

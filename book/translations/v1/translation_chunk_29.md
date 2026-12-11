@@ -40,7 +40,7 @@ I threw up right there on the floor.
 
 ---
 
-It had been day for a long time. I have no idea what time it is, since I dumped all the electronics... But judging by the sun, around noon... So eight hours until evacuation. Maximum—eight... Around me, the lost sector sparkled carelessly with fresh snow. This part of the camp was completely empty, as it should be. Dead. I walked among the abandoned cottages with grim determination to do what Vandlyk had hinted at.
+It had been day for a long time. I have no idea what time it is, since I dumped all the electronics... But judging by the sun, around noon... So eight hours until evacuation. Maximum—eight... Around me, the lost sector sparkled carelessly with fresh snow. This part of the camp was completely empty, as it should be. Dead. I walked among the abandoned cottages with grim determination to do what Vandlik had hinted at.
 
 ## Page 339
 
@@ -230,7 +230,7 @@ And then I pressed my nose to her head, inhaling the smell of her hair. I didn't
 
 In my thoughts I was still embracing Elza. The warmth of her little body was stronger than anything in the world. Gradually it displaced even despair, shame, and awareness of the mistake I had made. She's alive! I blinked, emerging from memories. She's alive. This gave me strength. And seemed to sharpen the surrounding world. Added meaning.
 
-Vandlyk was silent. Obviously, giving me time to reconsider. Her faded eyes were as impenetrable as the mask she had been sitting in earlier.
+Vandlik was silent. Obviously, giving me time to reconsider. Her faded eyes were as impenetrable as the mask she had been sitting in earlier.
 
 "And what will happen?" I finally asked.
 
@@ -270,11 +270,11 @@ She smiled indulgently:
 
 "And what should be the reasons to kill a detainee? Do you realize that's a crime?"
 
-Vandlyk spoke convincingly. Weightily. As if she were an adult and I was a boy gaining life experience from movies based on comics. I don't know what stopped me. Perhaps the memory of the tall guy in the "Party or Die" T-shirt who lay in this same room and shrank like a punctured air mattress while his clothes melted, as if drawn... Or—about the enormous spider, elephant-sized, composed of the intertwined bodies of Rosalyn Dilan, killed half a century ago. They were like from comics. Dark, bloody comics marked "18+". And at the same time, they existed in reality.
+Vandlik spoke convincingly. Weightily. As if she were an adult and I was a boy gaining life experience from movies based on comics. I don't know what stopped me. Perhaps the memory of the tall guy in the "Party or Die" T-shirt who lay in this same room and shrank like a punctured air mattress while his clothes melted, as if drawn... Or—about the enormous spider, elephant-sized, composed of the intertwined bodies of Rosalyn Dilan, killed half a century ago. They were like from comics. Dark, bloody comics marked "18+". And at the same time, they existed in reality.
 
 "I don't know, Nicole," I answered, deciding it was time to acknowledge we're on familiar terms. "Probably, the reasons to kill must be as weighty as those for which you betrayed fifty people with whom you ate in the same cafeteria. And fled, stealing their last hope of salvation. Oh, I almost forgot—you left your best friend to be torn apart by chimeras!"
 
-"No!" bright red spots appeared on Vandlyk's cheeks.
+"No!" bright red spots appeared on Vandlik's cheeks.
 
 "It was she who persuaded me to flee! I would never have been offered such a thing, I didn't even have the required access level! They needed a biologist, and Rosalyn had died. And they offered it to Irma. That I flew and not her, they realized when I was already on board!"
 

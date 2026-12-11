@@ -135,7 +135,7 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False):
     # Metadata
     book.set_identifier('dance-of-the-fool-translation')
     book.set_title('The Dance of the Fool')
-    book.add_author('Illarion Pavlyuk')
+    book.add_author('Illarion Pavliuk')
     book.set_language('en')
 
     # Add description
@@ -261,7 +261,7 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False):
             <h1>The Dance of the Fool</h1>
             <h1 style="font-style: italic;">Танець недоумка</h1>
             <p style="margin-top: 2em; font-size: 1.2em;">by</p>
-            <p style="font-size: 1.5em;">Illarion Pavlyuk</p>
+            <p style="font-size: 1.5em;">Illarion Pavliuk</p>
             <p style="font-size: 1.2em; font-style: italic;">Ілларіон Павлюк</p>
             <p style="margin-top: 3em; color: #666;">English Translation</p>
             {'<p style="font-size: 0.9em; color: #666;">(with translator notes)</p>' if include_uncertainties else ''}

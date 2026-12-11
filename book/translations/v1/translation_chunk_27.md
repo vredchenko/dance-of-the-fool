@@ -54,7 +54,7 @@ Suddenly the light went out completely, plunging us into darkness. In a few seco
 
 "Here's what we'll do," the interrogator said anxiously. "These damn chairs are bolted to the floor—if the reapers break through, I won't even have time to get you out. So I'll unfasten the handcuffs from the chair. And you won't do anything stupid. Agreed?"
 
-"Planet Ish-Chel," I said slowly. "That's where we are."
+"Planet Ix-Chel," I said slowly. "That's where we are."
 
 "Bravo," she said, still not taking her eyes off the lamp. "Welcome back to reality."
 
@@ -94,7 +94,7 @@ I thought about whether I should tell her. What's more dangerous—revealing my 
 
 "I'll finish by morning. And then with him in any case—that's it."
 
-It was the same inner voice that so insistently urged me not to fly to Ish-Chel. "Then—the end!—it screamed like mad. "Then—the end!"
+It was the same inner voice that so insistently urged me not to fly to Ix-Chel. "Then—the end!—it screamed like mad. "Then—the end!"
 
 "So what about the arsenal, Lieutenant?" she insisted.
 

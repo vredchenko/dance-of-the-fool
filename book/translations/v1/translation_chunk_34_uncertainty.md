@@ -66,7 +66,7 @@
 
 ## Page 406
 **Original:** The fungal network revelation
-**Question:** Is this the true cosmology of Ish-Chel?
+**Question:** Is this the true cosmology of Ix-Chel?
 **Current translation:** Vandlik and Abu's explanation - the entire ecosystem is one fungal super-organism that copies and replaces native life
 
 **Original:** "женці" as fungal weapons
@@ -118,7 +118,7 @@
 - The flower "cure" was likely transformation
 - Can't remember protagonist's name properly (needs to check)
 
-**Cosmological Revelation:** Ish-Chel is a "conquered world" - the fungal network arrived ~100 years ago and replaced the entire biosphere with fungal copies. It's one distributed intelligence.
+**Cosmological Revelation:** Ix-Chel is a "conquered world" - the fungal network arrived ~100 years ago and replaced the entire biosphere with fungal copies. It's one distributed intelligence.
 
 **Royal Chimeras:** The fungus has created perfect human mimics. Their weaknesses:
 - Can't process "why" questions (lack causal reasoning?)

@@ -194,7 +194,7 @@ Now she looks me over from head to toe.
 
 "What's your name? Tell me, now I'll remember."
 
-"Hillel."
+"Gilel."
 
 "And your daughter?"
 
@@ -240,7 +240,7 @@ The cocoon is very tiny. Impatiently I tear it with my fingers and even my teeth
 
 I want to say "Elza," but I can't, because I'll burst into tears and scare her. And I just kiss her cheeks, forehead, eyes, cheeks again...
 
-"Five minutes, Hillel," says Irma. "I can't give more. And explain to her that I'm not a monster anymore."
+"Five minutes, Gilel," says Irma. "I can't give more. And explain to her that I'm not a monster anymore."
 
 ...The boat was landing with jeweler's precision—exactly on the narrow platform in front of the entrance to the research complex. I was still with the fire extinguisher. Irma held Elza by the hand, in her other hand she held an old radio—we'd dug it up in Gog's former room. I kept looking around, nervously expecting some next monster from children's nightmares to crawl out. The boat lightly touched the ground and just settled on its supports, we rushed to the cabin.
 
@@ -314,7 +314,7 @@ The black column of oily smoke raised into the sky—the last thing we saw befor
 
 **14**
 
-At noon by colony time, the linkor "Three Crowns of Cortez," so large it wasn't even assembled on Earth but in space, with the unhurried grace of a whale was entering the dense atmospheric layers of planet Ish-Chel. With every protrusion of its hull it drew a white contrail in the sky, and the plating had already begun to heat from friction, despite nearly minus fifty overboard. Linkors aren't designed for planetary landings about the same way a sailing galleon of that same Hernan Cortez wasn't designed to crawl belly-first onto coastal sand. But due to the colossal safety margin, the "Three Crowns" really could withstand the insane load during atmospheric descent. Or they might not withstand. Before first-class pilot Alex Pai actually performed such a landing, all these assumptions were no more than the subject of drunk arguments.
+At noon by colony time, the linkor "Three Crowns of Cortez," so large it wasn't even assembled on Earth but in space, with the unhurried grace of a whale was entering the dense atmospheric layers of planet Ix-Chel. With every protrusion of its hull it drew a white contrail in the sky, and the plating had already begun to heat from friction, despite nearly minus fifty overboard. Linkors aren't designed for planetary landings about the same way a sailing galleon of that same Hernan Cortez wasn't designed to crawl belly-first onto coastal sand. But due to the colossal safety margin, the "Three Crowns" really could withstand the insane load during atmospheric descent. Or they might not withstand. Before first-class pilot Alex Pai actually performed such a landing, all these assumptions were no more than the subject of drunk arguments.
 
 "I did this high! High!" Alex declared, though his movements were completely confident. "My God, I'm saying this to a dude who shot himself in the head, and a girl who hatched from a cocoon today..."
 

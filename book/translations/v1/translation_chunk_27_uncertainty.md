@@ -15,8 +15,8 @@
 
 ## Page 315
 **Original:** "Іш-Чель"
-**Question:** Planet name - Ish-Chel
-**Current translation:** "Ish-Chel" (consistent planet naming)
+**Question:** Planet name - Ix-Chel
+**Current translation:** "Ix-Chel" (consistent planet naming)
 
 **Original:** "як у крота в сраці"
 **Question:** Vulgar idiom - "like in a mole's ass" (completely dark)
