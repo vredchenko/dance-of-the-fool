@@ -262,7 +262,7 @@ The cups fell to the floor, making a double plastic "pock-pock." I saw with peri
 
 Above our bed with Vira in the corner under the very ceiling lurked a huge fat cocoon that pulsed barely noticeably.
 
-**2**
+### 2
 
 My first reaction—to rush to it. Tear it open to pull my Virka out, save her. But having taken two steps, I stopped. And then what? Who will be there, inside? Vira? What will she do—say "thank you"? Or attack me? Or maybe transform into another woman with an axe? No, first I must take care of my daughter...
 

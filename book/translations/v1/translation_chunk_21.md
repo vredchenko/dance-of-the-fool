@@ -132,7 +132,7 @@ She straightened, looking into my face. So close, as if she was going to kiss me
 
 "Nicole Angela Vandlik," she pronounced separately.
 
-**31**
+### 31
 
 For some time I stood, digesting what I'd heard, and on my lips involuntarily played that same confused or foolish smile that appears from nowhere in life's most difficult and unexpected moments. When they tell you your friend died, and you called him half an hour ago. As if your conversation should have given him immunity for at least a few days... But then you learn he was hit by a gravity express. And on your lips appears this same smile, as the last, futile, but only way to not let this event into your life. Or when they say you're fired. And you just took out a loan and seemed to have planned your whole life for years ahead... And again this smile as if tells you—don't believe it, or it will all become true!
 
@@ -318,7 +318,7 @@ Irma leaned right to my ear, touching it with her lips, and whispered as quietly
 
 "Chimera."
 
-**32**
+### 32
 
 ## Page 251
 

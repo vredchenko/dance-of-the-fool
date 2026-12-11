@@ -4,7 +4,7 @@
 
 ## Page 2
 
-**Annotation**
+# Annotation
 
 Space biologist Gil, who has many military operations behind him, is going through tough times: unemployment, poverty, a family on the brink of divorce, plus a high probability that a hereditary genetic disease will manifest—one in which a quick death is perhaps the best outcome.
 
@@ -12,18 +12,16 @@ And suddenly an unexpected job offer appears that seems to solve all problems at
 
 ## Page 3
 
-**The Dance of the Fool**
+# The Dance of the Fool
 
 *To my father.*
 *You inspired me.*
 
 ## Page 4
 
-**Part 1**
+# Part 1: Thirty-Five to Forty-Four
 
-**Thirty-Five to Forty-Four**
-
-#### 1
+### 1
 
 The heat hung like sticky, sickeningly sweet marmalade. It seemed that the air, moving back and forth in the trachea, didn't reach the lungs.
 
@@ -125,7 +123,7 @@ And then I'll become a fool.
 
 In the literal sense of the word. I might jump out a window, like my father. Or do something even worse... Like my great-grandfather.
 
-#### 2
+### 2
 
 That morning everything went a bit wrong. Starting with the alarm clock. Its signal seemed painfully loud. I jerked, sharply lifting my head from the pillow. I spent three seconds realizing what exactly woke me up. It can't be that morning came so quickly... Or can it? I hastily (and therefore clumsily and for a long time) felt for my phone. And only on the second try managed to press the right button and turn off the signal. This time it rang far too suddenly... Not that I had a habit of waking up ahead of time, but now it turned out completely... The word "tactless" was spinning in my head. A tactless alarm clock—isn't that funny?
 

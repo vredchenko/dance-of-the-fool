@@ -48,6 +48,8 @@ I looked attentively at Alex's photo on the display, as if this could clarify so
 
 ## Page 183
 
+### 19
+
 Alex was smoking under the blue light of lamps on the concrete pad by the back entrance. I waved to him from afar. He barely noticeably nodded and took a drag. Judging by the three cigarette butts, the guy was nervous.
 
 "Sorry I took long. What happened?" I smiled widely and extended my hand to him. "Good night, by the way!"
@@ -224,9 +226,9 @@ He shrugged.
 
 "Nobody has access except command. But considering all this secrecy, there's at minimum the Spear of Destiny. Well, or whatever they killed Christ with..."
 
-***
-
 ## Page 188
+
+### 20
 
 I stuffed the cocoon remains deeper into a trash container on the other end of the camp, then wandered the territory for about half an hour, maybe more—went home only when I could finally calm down and quiet the whirlpool in my head. Alex and I did everything right. Now the problem with the new one hatched from the cocoon will be solved one way or another. And the cause, I hope, Irma and I will know already tonight. And then I'll decide what to do with this.
 

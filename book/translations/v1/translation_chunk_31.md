@@ -36,7 +36,9 @@ This thought came very inopportunely. The image of a huge reaper immediately app
 
 The mechanism squealed, and a bright beam tore through the thick darkness of the basement. I almost screamed with horror. They were everywhere.
 
-## Page 364 (Section 17)
+## Page 364
+
+### 17
 
 Right above my head, prayerfully folding their half-meter claws, dozens of these creatures had clustered. Like giant meat flies, they densely covered the ceiling and walls. Only the floor was empty, if you don't count the mutilated corpses of those four who never became my executioners.
 
@@ -110,7 +112,7 @@ I know. And now I want to remember too.
 
 And I resolutely pressed the latch.
 
-## Page 367 (Section 18)
+### 18
 
 Flowering meadows swayed under gusts of hot wind like a lazy morning sea, and insects swarmed over them in large splashes. I looked out the window, which was strangely very close, right by my face. The glass was covered with dirty streaks. The loosely closed plastic frame, softly knocking, moved back and forth from the draft.
 
@@ -164,10 +166,9 @@ Now I'm the one who waited long enough.
 
 ## Page 371
 
-# Part 4
-## Time to Be Born
+# Part 4: Time to Be Born
 
-## Page 371 (Section 1)
+### 1
 
 The darkness was no longer solid.
 

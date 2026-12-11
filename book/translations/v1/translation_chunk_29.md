@@ -22,7 +22,7 @@ I hit my back so hard that it knocks the wind out of me. For a moment I unclench
 
 Impact.
 
-**13**
+### 13
 
 I came to... In the same place where the female forest devil slammed me against the floor for the last time... She's gone. By some miracle, she didn't finish me off. Maybe she decided to get the hell out of there... Or went to work up an appetite... But I'm not going to check... I get up. My head is a bit dizzy, but it seems I got really lucky...
 
@@ -37,8 +37,6 @@ I raise the machete. Slowly and very carefully, I cut the cocoon lengthwise. It 
 It was... Like Siamese twins... Large, but smaller than an adult human. I don't even know what they were fused by, but I saw two heads and four legs... The creature twitched convulsively, gaping with mouths on both heads under the stretched film. As if mesmerized, I reached out my hand and tore the film on one of them. From there, gasping convulsively, emerged... The face of my Vira! Only smaller... As if underdeveloped. One of the chimera's heads stared at me with a wild empty gaze of the whites. And suddenly spoke in a disgusting high voice: "How's Elza?"
 
 I threw up right there on the floor.
-
----
 
 It had been day for a long time. I have no idea what time it is, since I dumped all the electronics... But judging by the sun, around noon... So eight hours until evacuation. Maximum—eight... Around me, the lost sector sparkled carelessly with fresh snow. This part of the camp was completely empty, as it should be. Dead. I walked among the abandoned cottages with grim determination to do what Vandlik had hinted at.
 
@@ -69,8 +67,6 @@ But I have to do something! What? Maybe arrange an "accident"? Though that's eve
 Think, Gil, think... Run him over with an armored personnel carrier? Where would I get one? How to calculate everything? This is something from the realm of fantasy. He said something about an artificial heart—maybe it can be stopped somehow? How? I didn't even notice how I reached the populated part of the camp. I only came to when my way was blocked by a wire with yellow signs "Danger. Do not cross." And I was about to step over it when a solution flashed in my head like a match.
 
 And without letting myself doubt, I resolutely turned back.
-
----
 
 "One Mississippi, two Mississippi, three Mississippi," I count out loud and flip the reaper back to normal position.
 
@@ -194,7 +190,7 @@ I see how afraid he is of not catching it and with what relief he catches it. Th
 
 ...As if in a trance, I watch the disgusting picture. After a few seconds I come to and turn back to the door. Elza, my little Elza! I'll forget this horror when I can bury my face in your fragrant hair...
 
-**14**
+### 14
 
 Irma flung open the door. Like you open your eyes after a nightmare, when you can't free yourself from the suffocating embrace of sleep for a long time, and then finally you break free: jerkily sit up in bed and stare into emptiness, still not believing that reality is here, and not in the wild images that filled it just a second ago.
 
@@ -226,7 +222,7 @@ And then I pressed my nose to her head, inhaling the smell of her hair. I didn't
 
 "I ruined everything, Irma," I said. "I ruined everything."
 
-**15**
+### 15
 
 In my thoughts I was still embracing Elza. The warmth of her little body was stronger than anything in the world. Gradually it displaced even despair, shame, and awareness of the mistake I had made. She's alive! I blinked, emerging from memories. She's alive. This gave me strength. And seemed to sharpen the surrounding world. Added meaning.
 

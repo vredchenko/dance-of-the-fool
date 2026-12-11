@@ -118,7 +118,7 @@ And time to be born.
 
 ...It often seems to me that I managed to hear the shot. But that's obviously not true.
 
-**11**
+### 11
 
 I barely open my eyelids, and the bright light cuts my eyes, instantly responding with an attack of nausea. I try to swallow. It doesn't work... Like trying to swallow a lump of paper. I want to scream, but it comes out as a groan—low, as if someone else's, and very quiet.
 
@@ -332,7 +332,7 @@ I jump up, and the chair falls loudly to the floor. A dream! Damn dream, and I'm
 
 And I wake up. Reality crashes down on me with smells and sensations, so clear and obvious that there's no more doubt. Woke up.
 
-**12**
+### 12
 
 Darkness. I have something on my face. No, I'm lying face-down on something... I want to remove it, but I can't move my hands. Like I'm stuck in a narrow tube with my arms pressed to my body. Horror grips me instantly, like dry needles flare up in a fire. I try to scream, but this thing on my face is so tight it's hard to breathe. I writhe frantically with my whole body, like a fish on a hook. Finally I push a hoarse scream from my chest, and it, strange as it seems, gives me strength. I can scream, therefore I can breathe... Gradually comes a sense of space: I'm hanging head down. My arms are pressed to my torso by something—as if I've been rolled up in a roll.
 

@@ -85,7 +85,7 @@ My hand hung for a moment a centimeter from the holographic buttons... Goodbye, 
 
 It's Vira.
 
-#### 3
+### 3
 
 I turned around, not having had time to press anything. Virka was squeamishly sniffing the package. I desperately wanted to yell at her. To scram back to bed with such a mood and not nag here! But I restrained myself.
 
@@ -149,7 +149,7 @@ I quickly went to the bathroom, continuing to be angry at her and at myself. Ete
 
 ...Walking away, I returned to our bedroom and furiously hurled her slippers that still lay in the middle of the room.
 
-#### 4
+### 4
 
 It was only two o'clock in the afternoon when I dryly said goodbye to the pimply HR manager of the Bioengineering Institute and stood confused in front of their main building, not knowing how to kill the rest of the day. I had failed the two previous interviews with exactly the same crash, and the thought of going home now and listening to Vira's whining seemed unbearable. Better to delay that moment. Ideally—let her already be asleep when I arrive. And, by the way, I really want a beer...
 

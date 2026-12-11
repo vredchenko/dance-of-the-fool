@@ -196,7 +196,7 @@ Two took me under the arms and put me on my feet.
 
 And they dragged me to the door.
 
-**16**
+### 16
 
 We found ourselves in a long bright corridor, and I realized with surprise that all this time I'd been in our hospital building.
 

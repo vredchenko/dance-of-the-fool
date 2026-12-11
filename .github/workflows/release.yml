@@ -67,6 +67,9 @@ jobs:
           cache: npm
           cache-dependency-path: webui/package-lock.json
 
+      - name: Check book structure
+        run: python3 tools/check-structure.py
+
       - name: Build PDF exports
         run: |
           mkdir -p release

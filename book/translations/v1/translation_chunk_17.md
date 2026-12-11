@@ -2,6 +2,8 @@
 
 ## Page 193
 
+### 21
+
 Irma drove the rover herself. I sat on the armor. It was around ten.
 
 The quadrant where Okamura had set up the video traps was long left behind, and now we were driving through a relatively narrow strip of forest between a ridge of hills and a swamp. By logic, this was the only direction the corporal could have driven.
@@ -146,6 +148,8 @@ the smell of some unbearable evening perfume and tobacco. "Cheer up, soldier!" V
 
 ## Page 198
 
+### 22
+
 "Fear is cocaine," Vandlik once told me in training.
 
 "I understand," I nodded. "Adrenaline junkies and all that..."
@@ -242,8 +246,6 @@ Now Vandlik smiled, satisfied with such an apt comparison.
 
 At that second I saw before me Father's face when he took a step into the open window. One of his legs still stood on the windowsill, and his hands reflexively tried to grab at least something, but his body had already tilted too strongly over the abyss... On his lips still played the remnants of a foolish smile... But in his eyes were already pleading and horror. This imaginary picture surfaced in my consciousness often. More often than many real memories. But then, reasoning with Vandlik about the similarity of fear and cocaine, I first understood that actually Father's face I imagined had always been my own...
 
-***
-
 ## Page 203
 
 "Hey!"
@@ -289,6 +291,8 @@ Irma leaned back in her seat and closed her eyes.
 "Go crazy..." I muttered and climbed out of the rover.
 
 ## Page 204
+
+### 23
 
 We stood in the center of some valley or... Maybe once it was the bed of a wide river: trees grew on both sides of a passage overgrown with low shrubs that resembled a clearing. Just in case I closed my helmet visor and jumped off the rover.
 

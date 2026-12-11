@@ -2,7 +2,52 @@
 
 Utility scripts for processing and exporting translation data.
 
+## Markup convention
+
+The translation lives in `book/translations/v1/translation_chunk_NN.md`, one file
+per 12 source pages. Every file follows the same markup, so each output can find
+the book's structure. `tools/book_markup.py` holds the patterns;
+`tools/check-structure.py` enforces them.
+
+| Element | Markup | Example |
+|---|---|---|
+| File header | First line only | `# Translation: Pages 61-72 (Chunk 06/39)` |
+| Page marker | One per source page, in order, never repeated, nothing after the number | `## Page 61` |
+| Annotation | Page 2 only: heading, then the publisher's blurb up to the next page marker | `# Annotation` |
+| Title and dedication | Page 3 only: the title, then the dedication in italics | `# The Dance of the Fool` |
+| Part | Number and title on one line, where the part opens | `# Part 2: The Girl with the Rabbit on Her Lap` |
+| Chapter | Bare number; numbering restarts in each part | `### 1` |
+| Disclaimer | The author's afterword, page 466 | `# DISCLAIMER` |
+
+- Headings sit on their own line with a blank line before and after. A chapter
+  that opens on a new page goes after that page's marker.
+- No other heading forms: not `**1**`, not `#### 1`, not a chapter number inside a
+  page marker. No section breaks (`***`, `---`): the source has none.
+- No production notes in the text (placeholders, "End of chunk", "continued").
+  Notes about the translation go in `translation_chunk_NN_uncertainty.md`.
+- The annotation is book metadata, not reading text: the web build moves it out of
+  the reader into `annotation` in the data file; the PDF and EPUB put it on the page
+  after the title page, and the EPUB also uses it as the book description.
+- Names and recurring terms: [`book/GLOSSARY.md`](../book/GLOSSARY.md).
+
+The book has 4 parts with 9, 33, 18 and 15 chapters. Check before committing:
+
+```bash
+python3 tools/check-structure.py          # summary; exit 1 on any problem
+python3 tools/check-structure.py --toc    # every chapter with its page
+```
+
 ## Available Tools
+
+### Structure
+
+**`check-structure.py`**
+- Checks the markup convention above and compares parts and chapters with the
+  source EPUB (`book/originals/`)
+- Standard library only; runs in CI before the web, PDF and EPUB builds
+
+**`book_markup.py`**
+- The convention's patterns and helpers, shared by the checks and the builds
 
 ### Data Aggregation
 

@@ -20,6 +20,8 @@ He was eating her or trying to eat her—I saw only the gaping mouth reaching fo
 
 ## Page 146
 
+### 12
+
 I'm aiming and holding my finger on the trigger. But something stops me. Miss—and the charge could blow them both to pieces!
 
 I roll over my back and aim again. No, still the wrong angle!
@@ -172,6 +174,8 @@ Virka suddenly approached me so rapidly, as if she was going to hit me, and, sta
 
 ## Page 151
 
+### 13
+
 "You scum! Scum!!!" she beat me with her palms on the shoulders and cried.
 
 I'd always wondered how in movies heroes can't just explain in two words that they're not guilty. But now I couldn't even open my mouth. I tried to hug her, but she wriggled out, running away from me three meters like from some maniac.
@@ -307,8 +311,6 @@ She raised her hand as if trying to block the flow of words from my mouth with h
 I drew breath again to object, but didn't have time.
 
 "You won't let me leave, then you leave. If you stay, I'll lock myself away from you in the toilet," she headed toward our bed with an exhausted gait.
-
-***
 
 ...The night was quiet. The sky would soon start turning gray. The first pre-dawn chill was getting under my jacket. Sleep, after the fight with Vira, was gone as if by magic, but the fatigue hadn't gone anywhere. I walked along the path with my eyes half-closed, and it felt good. Yes, you could probably wander like this till morning. I'd even say, for my own comfort, sorting everything out in my head one more time... Ah, to hell with it! Nothing to sort out—just walk. Like in childhood, when you could wander around without any purpose.
 

@@ -72,7 +72,7 @@ If only I knew for what...
 
 "Follow my instructions, please. Let's go."
 
-#### 8
+### 8
 
 The elevator rapidly carried us somewhere down. Much lower than the first floor, as far as I could imagine. Max became focused. He was silent and didn't look at me. I tried not to think about testing. Even good if I don't pass. I'll try my luck at the dolphinarium... Now, of course, it'll be hard. I'll have to borrow money from someone. And the bank will take the apartment, so... But eventually everything will work out!
 
@@ -320,7 +320,7 @@ Max looked at me expectantly.
 
 With these words he pressed his hand on the door, and it, instead of sliding aside like all normal doors, turned around its axis. A revolving door. But the point isn't that, but that Max simply—bam!—and found himself on the other side, and the door, having turned, was closed again. I didn't understand, is this test—over? Or were the words about weapons needed on the other side—not just like that? Should I take the pistol or not? And no one to ask. But the trick with guessing pictograms taught me a lot. I took the inductor, checked the coil charge level and ammunition, stuck it behind my belt and approached the door. Locked. I hesitantly stopped, but literally in a few seconds something clicked and the door lightly jerked. Open. Waiting another moment, I entered through the revolving door.
 
-#### 9
+### 9
 
 Darkness. Something unbearably clearly reminded me of Proxima. Jungle. Eternal, endless rain... I seemed to even smell the scents... Rain, withered leaves and tropical herbs... And the painfully familiar sour smell with notes of smoke... The memory was very vivid. My heart started pounding like crazy. I myself didn't understand why all this suddenly surfaced in my memory now. Apparently, I just haven't held weapons in my hands for a long time...
 

@@ -72,7 +72,7 @@
 ## Page 396
 **Original:** Dream sequence introduction
 **Question:** Is this flashback or current?
-**Current translation:** Clearly marked as Section 4 and past tense - this is Irma's recurring dream from before, explaining her knowledge of the dead city
+**Current translation:** Clearly marked as chapter 4 and past tense - this is Irma's recurring dream from before, explaining her knowledge of the dead city
 
 **Original:** Dream details and realism
 **Question:** Is this prophetic or memory?

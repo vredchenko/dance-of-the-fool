@@ -94,7 +94,7 @@ She looked at me attentively. I squeezed out another smile. Elza nodded and ran 
 
 "Exactly!" Irma approached me closely. "Exactly, there's a child here! And what's your greatest fear, do you think? The very greatest? You understand the mycelium will arm your tame chimera precisely with it?"
 
-**3**
+### 3
 
 The cold tiles seemed to be the only thread connecting me to reality. I touched them with my forehead, and if not for this sensation, probably would have dissolved in the shaky images that spilled from somewhere in the back alleys of my consciousness.
 
@@ -146,7 +146,7 @@ The floor was pulled from under my feet. I didn't fall only because I embraced h
 
 Couldn't... And no one could. For a long time I stood like that—breathed in her scent and cried.
 
-**4**
+### 4
 
 I carefully sorted through the restored memories. It seemed they might dissolve like dreams do... The woman was silent.
 
@@ -252,7 +252,7 @@ A large warm drop rolled down my forehead. I mechanically wiped it and stared at
 
 I shuddered. She tilted her head dog-like as if expecting an answer. A piece of tunic, caught on a tooth, absurdly dangled in the corner of her mouth.
 
-**5**
+### 5
 
 "COME ON, COME ON, COME ON!!!" someone's frenzied scream burst into my consciousness, displacing unclear images that a second ago seemed real.
 

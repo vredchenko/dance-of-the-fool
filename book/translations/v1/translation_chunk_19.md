@@ -156,7 +156,7 @@ And I resolutely stuck the spray nozzle into my nostril.
 
 "Svits—sh-sh-sh."
 
-**26**
+### 26
 
 ## Page 222
 
@@ -246,7 +246,7 @@ A white sign with writing faded by time announced:
 
 OBJECT № 00"
 
-**27**
+### 27
 
 "So you lied to me?" I looked at Irma closely so as not to miss even the slightest movement of her eyes.
 
