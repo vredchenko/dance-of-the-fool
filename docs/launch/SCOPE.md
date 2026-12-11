@@ -247,7 +247,7 @@ settings and can run alongside. T8 to T10 make it memorable.
 |------|-------------|--------|------|---------|
 | T12 | Dependencies and CI: Astro and Tailwind upgrade, current Node, Dependabot | Item 16. | other | patch |
 | T13 | Search-engine basics: sitemap, canonical URLs, book metadata, titles | Item 17. | website | minor |
-| T14 | Docs refresh: `CLAUDE.md`, README; remove `docs/launch/` | Item 18. | other | patch |
+| T14 | Docs refresh: `CLAUDE.md`, README | Item 18. | other | patch |
 
 ### Needs the maintainer
 
@@ -256,9 +256,10 @@ settings and can run alongside. T8 to T10 make it memorable.
 | T15 | Cookie-less visit counter | Item 15. | Choice of provider and an account there. |
 | T16 | Custom domain | Item 19. | A DNS record; only worth doing before the video. |
 
-**This pull request.** Merge it; do not close it. The issues link to the screenshots
-in `docs/launch/img/`, which exist only on this branch until it is merged. T14
-removes the folder once the launch is over.
+**This pull request.** Once the issues exist it can be closed without merging.
+Each issue carries its own scope and links to this document and its screenshots
+at a pinned commit, which GitHub keeps available for closed pull requests. That
+also keeps the audit off `main`.
 
 ---
 
