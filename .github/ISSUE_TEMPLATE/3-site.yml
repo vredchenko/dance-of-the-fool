@@ -1,0 +1,23 @@
+name: Website
+description: Something on the reading site is broken, slow, or hard to use.
+title: "Site: "
+labels: ["site"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got. Drag a screenshot in if it helps.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address you were on.
+      placeholder: https://vredchenko.github.io/dance-of-the-fool/...
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Pixel 8, Chrome / MacBook, Safari

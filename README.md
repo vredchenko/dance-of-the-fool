@@ -78,6 +78,15 @@ automatically from a `vX.Y.Z` tag — see [`docs/VERSIONING.md`](docs/VERSIONING
 
 See [Building the outputs](#building-the-outputs) to generate them locally.
 
+## Talk about it
+
+- **Spotted a mistake?** [Open an issue](https://github.com/vredchenko/dance-of-the-fool/issues/new/choose)
+  and pick a form: *Translation*, *Typo* or *Website*. Quote the passage and say where it is.
+- **Want to talk about the story?** Use [Discussions](https://github.com/vredchenko/dance-of-the-fool/discussions),
+  under *The story (spoilers)*. Spoilers live there and nowhere else.
+- **Curious how it was made?** Discussions, under *The translation method*.
+- **Not sure it's a mistake?** Discussions, under *Corrections*.
+
 ## Repository layout
 
 ```
@@ -93,7 +102,9 @@ dance-of-the-fool/
 ├── src/spastics_dance/             # PDF/EPUB toolkit (pdf-info/split/chunk, epub-*)
 ├── tools/                          # Build pipeline: PDF/EPUB/webui generators
 ├── webui/                          # Astro web reader (proofreading UI)
+├── docs/                           # Project notes and research (index: docs/README.md)
 ├── .github/workflows/              # CI to build outputs
+├── .github/ISSUE_TEMPLATE/         # Feedback forms: translation, typo, website
 ├── dist/                           # Generated PDFs/EPUBs (gitignored)
 └── pyproject.toml                  # uv-managed Python project
 ```

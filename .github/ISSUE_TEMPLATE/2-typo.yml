@@ -1,0 +1,25 @@
+name: Typo
+description: A misspelling, a missing or doubled word, a broken line, stray markup.
+title: "Typo: "
+labels: ["typo"]
+body:
+  - type: textarea
+    id: passage
+    attributes:
+      label: Passage
+      description: Copy the text around the slip so it can be found.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where
+      description: The address of the reader page you were on, or the part and chapter. Say if it was in the PDF or EPUB instead.
+      placeholder: https://vredchenko.github.io/dance-of-the-fool/...
+    validations:
+      required: true
+  - type: input
+    id: fix
+    attributes:
+      label: What it should say
+      description: Optional.

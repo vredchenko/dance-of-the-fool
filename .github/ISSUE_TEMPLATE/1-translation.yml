@@ -1,0 +1,47 @@
+name: Translation
+description: A passage that misses the meaning, reads wrong, or loses something from the Ukrainian.
+title: "Translation: "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reading closely. Quote the passage and say what feels off; you don't need to read Ukrainian to report one.
+
+        Issues are public and the issue list is spoiler-free. If the passage gives something away, start the title with **[spoiler]**.
+  - type: textarea
+    id: passage
+    attributes:
+      label: Passage
+      description: Copy the English text. A sentence or two is enough.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where
+      description: The address of the reader page you were on, or the part and chapter.
+      placeholder: https://vredchenko.github.io/dance-of-the-fool/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: What it should convey, or why it jars.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording
+      description: Optional.
+  - type: dropdown
+    id: checked-original
+    attributes:
+      label: Did you compare it with the Ukrainian?
+      options:
+        - "Yes, against the original"
+        - "No, it reads wrong in English"
+    validations:
+      required: false
