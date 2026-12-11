@@ -48,11 +48,33 @@ python3 tools/check-structure.py --toc    # every chapter with its page
 **`book_markup.py`**
 - The convention's patterns and helpers, shared by the checks and the builds
 
+### Reading model (shared)
+
+**`book_text.py`**
+- Imported by `build-webui-data.py`, `generate-pdf.py` and `generate-epub.py`; not run directly
+- Parses `translation_chunk_NN.md` into pages in reading order. Sections that repeat a page
+  number are merged, so no text is dropped
+- **Joins paragraphs across page seams at build time.** The Markdown stays page-structured
+  (side-by-side reading needs it); the outputs read straight through. A page's last paragraph
+  runs on into the next page's first paragraph when it stops without ending a sentence, or
+  trails off with an ellipsis before a lower-case continuation. It does not join after a
+  colon that introduces a quotation or a capital, or across headings, scene breaks
+  (`***`) and fully emphasised lines (`*End of Chunk 04*`, `**27**`)
+- Reads every `**Original:**` entry of the uncertainty files (all 619), with any extra fields
+  such as `**Note:**`, and places each note after the paragraph that contains a phrase it
+  quotes from the translation (own page first, then up to three pages either side); a note
+  that quotes nothing findable follows the last paragraph of its page
+- Tests: `uv run pytest tests/test_book_text.py`
+
 ### Data Aggregation
 
 **`build-webui-data.py`**
 - Aggregates translation chunks into structured JSON for the web UI
-- Reads: `book/originals/chunks/chunk_*.json`, `book/translations/v1/translation_chunk_*.md`, `book/translations/v1/translation_chunk_*_uncertainty.md`
+- Reads: `book/translations/v1/original_chunk_*.md` (Ukrainian), and through `book_text.py` the
+  English `translation_chunk_*.md` and `translation_chunk_*_uncertainty.md`
+- Each page gets `blocks` for the reader, each marked for English mode, side-by-side mode or
+  both: a paragraph that crosses a seam appears whole in English mode (on the page where it
+  ends, with a margin reference where each page begins) and split as written side by side
 - Outputs: `webui/src/data/translation-data.json`
 - Usage: `python3 tools/build-webui-data.py`
 - Called automatically by `npm run dev` and `npm run build` in webui/
@@ -61,7 +83,8 @@ python3 tools/check-structure.py --toc    # every chapter with its page
 
 **`generate-pdf.py`**
 - Generates reader-friendly PDF from English translation
-- Removes chunk/page structure for natural book flow
+- Continuous text from `book_text.py`: no chunk/page structure, paragraphs joined across page seams;
+  with notes, each note follows the paragraph it refers to
 - Options:
   - `--output <path>` - Output file path (default: `dist/translation.pdf`)
   - `--include-uncertainties` - Include translator notes
@@ -77,7 +100,7 @@ python3 tools/check-structure.py --toc    # every chapter with its page
 
 **`generate-epub.py`**
 - Generates reader-friendly EPUB e-book from English translation
-- Organizes 39 chunks into 6 natural chapters
+- Organizes 39 chunks into 6 files; same continuous text and note placement as the PDF
 - Options:
   - `--output <path>` - Output file path (default: `dist/translation.epub`)
   - `--include-uncertainties` - Include translator notes
