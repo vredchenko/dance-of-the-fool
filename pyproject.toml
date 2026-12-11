@@ -30,6 +30,8 @@ epub-tools = [
 export-tools = [
     "reportlab>=4.0.0",      # PDF generation
     "ebooklib>=0.18",        # EPUB generation
+    "pyphen>=0.14",          # Hyphenation for justified PDF text
+    "pillow>=10.0.0",        # Cover compression (also a reportlab dependency)
 ]
 
 # Development tools
