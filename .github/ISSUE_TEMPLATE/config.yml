@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The story (spoilers)
+    url: https://github.com/vredchenko/dance-of-the-fool/discussions
+    about: Plot, characters, the ending. Spoilers are welcome in Discussions and kept out of the issue list.
+  - name: The translation method
+    url: https://github.com/vredchenko/dance-of-the-fool/discussions
+    about: How it was translated, the tools, the role of AI, why a word was chosen.
+  - name: Not sure it's a mistake?
+    url: https://github.com/vredchenko/dance-of-the-fool/discussions
+    about: Raise it under Corrections in Discussions and it can be worked out there.
+  - name: Rights and licensing
+    url: https://github.com/vredchenko/dance-of-the-fool#copyright--attribution
+    about: This translation is unofficial and not the author's or the publisher's. Rights questions start here.
