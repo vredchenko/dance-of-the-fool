@@ -409,5 +409,3 @@ I clenched my hand and rubbed my palm with my fingertips. The numbness in my fin
 "You're sick in the head, Irma. In case no one's told you that yet."
 
 ## Page 100
-
-*End of Chunk 09 (Pages 97-108)*

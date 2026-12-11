@@ -26,7 +26,7 @@ def format_ukrainian_text(text: str) -> str:
     We'll convert these to paragraph breaks and clean up spacing.
     """
     if not text or text.strip() == "":
-        return "*(Cover page - no text)*"
+        return ""  # blank page (e.g. the cover image): no placeholder text
 
     # Replace non-breaking spaces with regular spaces for processing
     text = text.replace('\xa0', ' ')
@@ -110,8 +110,9 @@ def generate_ukrainian_markdown(chunk_num: int) -> str:
 
         # Format the text with paragraphs
         formatted_text = format_ukrainian_text(text)
-        lines.append(formatted_text)
-        lines.append("")
+        if formatted_text:
+            lines.append(formatted_text)
+            lines.append("")
 
     return '\n'.join(lines)
 

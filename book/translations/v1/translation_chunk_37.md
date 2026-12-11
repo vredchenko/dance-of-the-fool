@@ -1,4 +1,4 @@
-# Translation - Chunk 37 (Pages 433-444)
+# Translation: Pages 433-444 (Chunk 37/39)
 
 ## Page 433
 

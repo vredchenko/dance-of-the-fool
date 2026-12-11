@@ -1,4 +1,4 @@
-# Translation - Chunk 39 (Pages 457-468, FINAL)
+# Translation: Pages 457-468 (Chunk 39/39)
 
 ## Page 457
 

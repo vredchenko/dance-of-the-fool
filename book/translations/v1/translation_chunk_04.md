@@ -321,5 +321,3 @@ The Tokyo headquarters of the Conquistador Corps was located in a separate build
 I kept repeating to myself that nothing was decided yet. That they won't take me a hundred times and all that. And that it'll be for the better. But in my soul I couldn't get rid of the thought that now is my only chance to solve everything in one fell swoop: the loan, lack of work, protein mutation... and also the absence of sex with Vira for six months, her whining about loneliness, my depression...—Ix-Chel could become our El Dorado.
 
 ...The heavy doors of thick transparent macromolecular slid aside, and I found myself in the reception area. One of the reception areas... Where they met people like me. A familiar feeling gripped me... I call
-
-*End of Chunk 04*

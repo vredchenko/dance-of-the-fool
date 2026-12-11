@@ -290,5 +290,3 @@ I wanted to answer quickly, but realized it wouldn't work. Djokhar noticed what 
 "What does your 'almost' mean?"
 
 "Did they already tell you where the planet is?"
-
-*End of Chunk 02*

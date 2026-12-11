@@ -379,5 +379,3 @@ Okamura easily jumped onto the all-terrain vehicle. I don't know about a world h
 "It grows neurons," Irma answered for him, "millions of neurons per hour! Restores muscle and bone tissue, increases reaction time. Lots of things."
 
 ## Page 89
-
-*End of Chunk 08 (Pages 85-96)*

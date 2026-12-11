@@ -200,8 +200,13 @@ def build_complete_data() -> List[Dict[str, Any]]:
                     "translation": unc["current_translation"]
                 })
 
+        # Pages with no text in either language (the cover) are not part of the reading flow
+        page_numbers = sorted(
+            pn for pn, pg in page_map.items()
+            if pg["english_text"].strip() or pg["ukrainian_text"].strip()
+        )
+
         # Calculate page range
-        page_numbers = sorted(page_map.keys())
         start_page = page_numbers[0] if page_numbers else 0
         end_page = page_numbers[-1] if page_numbers else 0
 

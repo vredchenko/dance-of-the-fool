@@ -343,5 +343,3 @@ The nightmare happened the morning of the next day.
 It was around eight. Seems I was just standing in the middle of the kitchen and for the hundredth time rubbing my fingers, convincing myself everything would pass. Though actually that morning the "glove" on my hand had become noticeably longer. Now it evenly covered my whole wrist. Vira sat with her nose buried in a cup. We'd hardly talked for the second day. The radio chattered. I even remember that morning the announcer was reading the emergency forecast and promising some ridiculous fractions of a percent calculated per colony resident... And then gunshots rang out. So unexpectedly that I didn't believe my ears.
 
 ## Page 113
-
-*End of Chunk 10 (Pages 109-120)*

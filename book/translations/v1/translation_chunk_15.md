@@ -194,8 +194,6 @@ And here she rapidly walked somewhere. I even had to run to keep up—so decisiv
 
 I ran around Elza a few meters and stood in front of her. I'd read somewhere that you just need to gently hug a little sleepwalker, and she'll immediately go soft, falling asleep already, so to speak, normally. But three steps from me Elza, without slowing down, turned off the path and
 
-## Page 176
-
 went on the lawn. And suddenly stopped and dropped to her knees, as if examining something on the ground.
 
 I came closer and quietly stood nearby. I got curious—I peered into the grass, trying to understand what she was looking for. Then I realized her eyes were still closed and she couldn't be looking for anything. What is she doing? And here I noticed with surprise that my daughter's nostrils were barely noticeably flaring with each breath. She's... Smelling something? As if confirming this thought, Elza bent her head completely to the ground and crawled forward. It was a creepy sight. Then she froze... And suddenly started digging the earth like a dog, throwing clumps of grass and earth between her legs, with a dull thudding driving her little fingers into the soil. Thud-thud-thud-thud... Very fast and somehow... Somehow very creepy. Thud-thud-thud-thud...
