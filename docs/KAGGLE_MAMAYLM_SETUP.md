@@ -1,5 +1,7 @@
 # Running MamayLM on Kaggle (Free GPU)
 
+> Research note from November 2025, first proposed in [pull request 19](https://github.com/vredchenko/dance-of-the-fool/pull/19). Prices, model versions and quotas are as they were then. The published translation was made in Claude Code sessions; this explored an alternative. Index of all notes: [`docs/README.md`](README.md).
+
 ## Overview
 
 Kaggle provides free GPU access through their notebook environment - a better alternative to Google Colab for running MamayLM. This guide shows you how to set up and run MamayLM 9B (4-bit quantized) on Kaggle's free tier.

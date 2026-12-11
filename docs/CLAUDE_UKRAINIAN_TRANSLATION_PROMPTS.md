@@ -1,5 +1,7 @@
 # Optimized Claude Prompts for Ukrainian→English Translation
 
+> Research note from November 2025, first proposed in [pull request 19](https://github.com/vredchenko/dance-of-the-fool/pull/19). Prices, model versions and quotas are as they were then. The published translation was made in Claude Code sessions; this explored an alternative. Index of all notes: [`docs/README.md`](README.md).
+
 ## Overview
 
 This guide provides optimized prompts for using Claude (or other LLM APIs) to translate Ukrainian literature to English, specifically for literary/narrative works like your book "Танець недоумка" (Dance of the Fool).

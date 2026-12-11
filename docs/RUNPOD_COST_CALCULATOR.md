@@ -1,5 +1,7 @@
 # RunPod Cost Calculator for MamayLM
 
+> Research note from November 2025, first proposed in [pull request 19](https://github.com/vredchenko/dance-of-the-fool/pull/19). Prices, model versions and quotas are as they were then. The published translation was made in Claude Code sessions; this explored an alternative. Index of all notes: [`docs/README.md`](README.md).
+
 ## Overview
 
 RunPod is a cloud GPU rental platform that's ideal for running MamayLM at full precision. This guide provides cost estimates specifically for translating your 468-page Ukrainian book (39 chunks).
