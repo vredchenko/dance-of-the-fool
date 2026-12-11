@@ -1,0 +1,44 @@
+---
+// Translator's notes that follow one paragraph. Hidden unless the reader turns
+// notes on (html[data-notes="on"]). `mode` matches the paragraph's reading mode
+// so a note shows in the same mode as the paragraph it follows.
+interface Note {
+  page: number;
+  original: string;
+  question: string;
+  translation: string;
+  extra: { label: string; text: string }[];
+}
+
+interface Props {
+  notes: Note[];
+  mode: 'both' | 'en' | 'parallel';
+}
+
+const { notes, mode } = Astro.props;
+const modeClass = mode === 'en' ? 'en-only' : mode === 'parallel' ? 'par-only' : '';
+---
+
+{notes.length > 0 && (
+  <aside class:list={['translator-notes', modeClass]} aria-label="Translator's notes">
+    {notes.map((note) => (
+      <div class="translator-note">
+        <p class="tn-head">Translator's note <span class="tn-page">p.&nbsp;{note.page}</span></p>
+        <dl>
+          <dt>Original</dt>
+          <dd set:html={note.original} />
+          <dt>Question</dt>
+          <dd set:html={note.question} />
+          <dt>Translation</dt>
+          <dd set:html={note.translation} />
+          {note.extra.map((field) => (
+            <Fragment>
+              <dt>{field.label}</dt>
+              <dd set:html={field.text} />
+            </Fragment>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </aside>
+)}

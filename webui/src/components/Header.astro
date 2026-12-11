@@ -222,18 +222,18 @@ const total = 39;
               </p>
             </div>
 
-            <!-- Uncertainties Toggle -->
+            <!-- Translator's notes toggle (off by default) -->
             <div class="px-4 py-3">
               <label class="flex items-center justify-between cursor-pointer">
-                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Translation Notes</span>
+                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Translator's Notes</span>
                 <div class="relative">
-                  <input type="checkbox" id="uncertaintiesToggle" class="sr-only peer" checked />
+                  <input type="checkbox" id="uncertaintiesToggle" class="sr-only peer" />
                   <div class="w-11 h-6 bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-blue-600 transition-colors"></div>
                   <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
                 </div>
               </label>
               <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Display translation uncertainties and notes
+                Show notes on hard choices after the passages they concern
               </p>
             </div>
           </div>
@@ -293,7 +293,6 @@ const total = 39;
     // Initialize settings from localStorage
     const savedFont = localStorage.getItem('readingFont') || 'Noto Serif';
     const savedLineNumbers = localStorage.getItem('lineNumbers') === 'true';
-    const savedUncertainties = localStorage.getItem('showUncertainties') !== 'false'; // default true
 
     // Reading mode (English only / Parallel) — applied to <html data-lang-mode>
     const readingModeBtns = document.querySelectorAll<HTMLButtonElement>('.reading-mode-btn');
@@ -361,21 +360,17 @@ const total = 39;
       });
     }
 
-    // Uncertainties toggle (hides both the note panels and the small count badges)
+    // Translator's notes toggle. Notes and their count badges are hidden by CSS
+    // unless <html data-notes="on">, which BaseLayout sets before first paint
+    // from the saved choice. Off unless the reader has turned them on.
     const uncertaintiesToggle = document.getElementById('uncertaintiesToggle') as HTMLInputElement;
     if (uncertaintiesToggle) {
-      const applyNotes = (enabled: boolean) => {
-        document.querySelectorAll('.uncertainty-panel, .note-only').forEach((el) => {
-          (el as HTMLElement).style.display = enabled ? '' : 'none';
-        });
-      };
-      uncertaintiesToggle.checked = savedUncertainties;
-      applyNotes(savedUncertainties);
+      uncertaintiesToggle.checked = document.documentElement.getAttribute('data-notes') === 'on';
 
       uncertaintiesToggle.addEventListener('change', () => {
         const enabled = uncertaintiesToggle.checked;
         localStorage.setItem('showUncertainties', String(enabled));
-        applyNotes(enabled);
+        document.documentElement.setAttribute('data-notes', enabled ? 'on' : 'off');
       });
     }
   });

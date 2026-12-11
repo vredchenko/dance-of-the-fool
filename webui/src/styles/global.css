@@ -173,9 +173,21 @@
        parallel → Ukrainian + English side by side (stacked on mobile)
      ============================================================ */
 
+  /* Pages follow each other directly in English mode, so prose reads on
+     across source-page seams; side by side they stay separate spreads. */
+  .page-flow > * + * {
+    margin-top: 2.5rem;
+  }
+  html[data-lang-mode='en'] .page-flow > * + * {
+    margin-top: 0;
+  }
+
   .page-spread {
-    margin: 0 auto;
+    margin-inline: auto;
     padding-top: 0.5rem;
+  }
+  html[data-lang-mode='en'] .page-spread {
+    padding-top: 0;
   }
 
   .page-marker {
@@ -256,8 +268,87 @@
     );
   }
 
+  /* ---- Blocks that belong to one reading mode ----
+     A paragraph that crosses a page seam is rendered twice: whole (en-only,
+     on the page where it ends) and split as written (par-only). */
+  html:not([data-lang-mode='parallel']) .par-only,
+  html[data-lang-mode='parallel'] .en-only {
+    display: none;
+  }
+
+  /* ---- Translator's notes: hidden unless the reader turns them on ---- */
+  html:not([data-notes='on']) .translator-notes,
+  html:not([data-notes='on']) .note-only {
+    display: none;
+  }
+
+  .translator-notes {
+    margin: -0.25rem 0 1.25rem;
+    padding: 0.15rem 0 0.15rem 0.9rem;
+    border-left: 2px solid rgba(180, 120, 20, 0.45);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: rgba(0, 0, 0, 0.62);
+  }
+  .dark .translator-notes {
+    border-left-color: rgba(230, 170, 60, 0.45);
+    color: rgba(255, 255, 255, 0.62);
+  }
+  .translator-note + .translator-note {
+    margin-top: 0.75rem;
+  }
+  .translator-notes .tn-head {
+    margin: 0 0 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(150, 95, 10, 0.9);
+  }
+  .dark .translator-notes .tn-head {
+    color: rgba(235, 180, 80, 0.9);
+  }
+  .translator-notes .tn-page {
+    margin-left: 0.35rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  .translator-notes dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.1rem 0.75rem;
+    margin: 0;
+  }
+  .translator-notes dt {
+    font-weight: 600;
+  }
+  .translator-notes dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Scene breaks (*** in the Markdown) */
+  .english-text hr {
+    border: 0;
+    margin: 1.75rem auto;
+    text-align: center;
+    height: auto;
+  }
+  .english-text hr::after {
+    content: '* * *';
+    letter-spacing: 0.5em;
+    color: rgba(0, 0, 0, 0.4);
+  }
+  .dark .english-text hr::after {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
   /* ---- English-only mode (default) ---- */
-  html[data-lang-mode='en'] .lang-uk {
+  html[data-lang-mode='en'] .lang-uk,
+  html[data-lang-mode='en'] .page-marker,
+  html[data-lang-mode='en'] .page-divider {
     display: none;
   }
   html[data-lang-mode='en'] .spread-grid {
@@ -267,8 +358,7 @@
     display: none; /* no need to label the single column */
   }
   /* Comfortable single reading measure, centered */
-  html[data-lang-mode='en'] .page-spread,
-  html[data-lang-mode='en'] .page-marker {
+  html[data-lang-mode='en'] .page-spread {
     max-width: 40rem;
   }
 
@@ -341,5 +431,52 @@
     z-index: 60;
     transition: width 120ms linear;
     pointer-events: none;
+  }
+}
+
+/* ---- Page references ----
+   Outside @layer on purpose: the .page-ref spans are written by
+   tools/build-webui-data.py into the JSON data, which Tailwind does not scan,
+   so rules inside a layer would be purged from the build.
+   Each source page's start is marked by an empty span; English mode shows
+   its number faintly in the left margin, level with the line where the page
+   begins (an absolutely positioned box keeps its in-line vertical spot).
+   The number is generated content, so it is never copied with the text. */
+.page-ref {
+  display: none;
+}
+html[data-lang-mode='en'] .english-text {
+  position: relative;
+  margin-left: var(--ref-gutter, 0);
+}
+html[data-lang-mode='en'] .page-ref {
+  display: inline;
+  position: absolute;
+  right: calc(100% + var(--ref-gap, 1.25rem));
+  font-family: 'Inter', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: calc(1.0625rem * var(--reading-scale, 1) * 1.75);
+  color: rgba(0, 0, 0, 0.28);
+  user-select: none;
+  pointer-events: none;
+}
+.dark .page-ref {
+  color: rgba(255, 255, 255, 0.28);
+}
+html[data-lang-mode='en'] .page-ref::before {
+  content: attr(data-page);
+}
+html[data-lang-mode='en'] .english-text :is(h1, h2, h3, h4) .page-ref {
+  line-height: inherit;
+}
+/* Phones: no outer margin to speak of, so make a narrow gutter. */
+@media (max-width: 47.99rem) {
+  html[data-lang-mode='en'] {
+    --ref-gutter: 0.85rem;
+    --ref-gap: 0.4rem;
   }
 }
