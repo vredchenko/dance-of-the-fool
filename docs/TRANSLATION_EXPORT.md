@@ -1,248 +1,76 @@
-# Translation Export Tools
+# Translation export: PDF and EPUB
 
-Scripts for exporting the English translation to PDF and EPUB formats.
+`tools/generate-pdf.py` and `tools/generate-epub.py` turn the Markdown translation in
+`book/translations/v1/` into the downloadable books. Both read the text through
+`tools/book_structure.py`, so the PDF bookmarks and the EPUB navigation always agree.
 
-## Prerequisites
-
-Install the required dependencies:
-
-```bash
-# For PDF generation
-pip install reportlab
-
-# For EPUB generation
-pip install ebooklib
-
-# Or install the export-tools group from pyproject.toml
-pip install -e ".[export-tools]"
-```
-
-## PDF Generation
-
-Generate a PDF of the English translation:
+## Build
 
 ```bash
-# Basic PDF (without translator notes)
-python3 scripts/generate-pdf.py
+uv sync --extra export-tools
 
-# With translator notes/uncertainties
-python3 scripts/generate-pdf.py --include-uncertainties
+uv run python3 tools/generate-pdf.py  --output dist/dance-of-the-fool.pdf
+uv run python3 tools/generate-pdf.py  --output dist/dance-of-the-fool-annotated.pdf  --include-uncertainties
+uv run python3 tools/generate-epub.py --output dist/dance-of-the-fool.epub
+uv run python3 tools/generate-epub.py --output dist/dance-of-the-fool-annotated.epub --include-uncertainties
 
-# Custom output path
-python3 scripts/generate-pdf.py --output my_translation.pdf
+# Print the structure the generators will use, with any warnings
+uv run python3 tools/book_structure.py
 ```
 
-### PDF Features
+Dependencies: ReportLab, pyphen (hyphenation), Pillow (cover), ebooklib. Each build takes a
+few seconds. The version printed in the books comes from the root `VERSION` file; set
+`SOURCE_DATE_EPOCH` to fix the build date.
 
-- **Title page** with book title in English and Ukrainian
-- **Formatted text** with proper paragraph spacing
-- **Page breaks** after each chunk for easier navigation
-- **Headers** for chunks and pages
-- **Translator notes** (optional) highlighted in yellow boxes
-- **Letter size** (8.5" x 11") pages
+## What goes in
 
-### PDF Output
+| | PDF | EPUB |
+|---|---|---|
+| Page | A5, Literata 10/14.6 pt, justified and hyphenated | Reader's choice; book CSS with no colours, so reader themes work |
+| Front matter | Cover, blurb, title page, edition notice, dedication, clickable contents | Same, plus a declared cover image |
+| Navigation | Bookmarks by part and chapter; the outline opens with the file | `nav.xhtml` and `toc.ncx` by part and chapter; landmarks |
+| Structure | Part openers on their own page; each chapter starts a page | One file per part opener and per chapter |
+| Metadata | Title, author, subject, keywords, language | Title, author (with file-as and Ukrainian spelling), description, subjects, date, source ISBN, rights, accessibility; identifier per version and variant |
+| Notes (annotated) | After each chapter | After each chapter, as an endnotes section |
 
-- **Without uncertainties**: ~140KB, clean reading experience
-- **With uncertainties**: ~150KB, includes all translation notes and questions
+The edition notice carries the fan-translation disclaimer, the version and build date,
+and links to the site and the repository. Its wording lives in `book_structure.colophon()`.
 
-## EPUB Generation
+## How the structure is read
 
-Generate an EPUB e-book of the English translation:
+`book_structure.load_book()` walks the chunks in order and:
+
+- drops production scaffolding: chunk headers, `## Page N` markers, the cover
+  placeholder, the flattened contents list and `End of Chunk` lines;
+- recognises parts (`### Part N: Title`, and the older `**Part N**`, `## Part N`,
+  `# Part N` with the title on the next line) and chapters (`#### N`, and the older
+  `### N`, `**N**`, `## Page N (Section N)`);
+- joins paragraphs that a source-page seam cut in two;
+- keeps the annotation (blurb), the dedication, the closing *The End* and the author's
+  afterword;
+- reads every translator's note (`**Original:** / **Question:** / **Current translation:**`)
+  and attaches it to the chapter its page belongs to.
+
+It warns when a part has gaps in its chapter numbers, which shows up as a missing entry
+in the contents.
+
+Quotes, apostrophes and `...` are set typographically at build time; the Markdown is
+not changed.
+
+## Fonts
+
+The PDF embeds Literata (SIL Open Font License, `tools/fonts/OFL.txt`), which covers
+Latin and Cyrillic. Characters it lacks fall back to DejaVu Serif when that is installed.
+The EPUB embeds no fonts and leaves the choice to the reading system.
+
+## Validation
+
+The release workflow runs [EPUBCheck](https://www.w3.org/publishing/epubcheck/) on both
+EPUBs and stops if it reports an error. Pull requests that touch the text or the tools
+build all four files and attach them to the workflow run
+(`.github/workflows/build-downloads.yml`). To check locally:
 
 ```bash
-# Basic EPUB (without translator notes)
-python3 scripts/generate-epub.py
-
-# With translator notes/uncertainties
-python3 scripts/generate-epub.py --include-uncertainties
-
-# Custom output path
-python3 scripts/generate-epub.py --output my_translation.epub
+pip install epubcheck   # bundles the EPUBCheck jar; needs Java 11+
+epubcheck dist/dance-of-the-fool.epub
 ```
-
-### EPUB Features
-
-- **Proper metadata** (title, author, language, description)
-- **Table of contents** with chapter navigation
-- **Styled content** using embedded CSS
-- **Responsive** formatting for e-readers
-- **Translator notes** (optional) in highlighted boxes
-- **EPUB 3** compatible
-
-### EPUB Output
-
-- **Without uncertainties**: ~70KB, clean reading version
-- **With uncertainties**: ~70KB, includes all translation notes
-
-## Usage Examples
-
-### Generate all formats at once
-
-```bash
-# Clean versions (no uncertainties)
-python3 scripts/generate-pdf.py --output translation_english.pdf
-python3 scripts/generate-epub.py --output translation_english.epub
-
-# Versions with translator notes
-python3 scripts/generate-pdf.py --output translation_with_notes.pdf --include-uncertainties
-python3 scripts/generate-epub.py --output translation_with_notes.epub --include-uncertainties
-```
-
-### Quick generation script
-
-Create a script `generate-all.sh`:
-
-```bash
-#!/bin/bash
-echo "Generating English translation exports..."
-
-python3 scripts/generate-pdf.py --output translation_english.pdf
-echo "✓ PDF (clean) generated"
-
-python3 scripts/generate-pdf.py --output translation_english_with_notes.pdf --include-uncertainties
-echo "✓ PDF (with notes) generated"
-
-python3 scripts/generate-epub.py --output translation_english.epub
-echo "✓ EPUB (clean) generated"
-
-python3 scripts/generate-epub.py --output translation_english_with_notes.epub --include-uncertainties
-echo "✓ EPUB (with notes) generated"
-
-echo "Done!"
-```
-
-Then run:
-
-```bash
-chmod +x generate-all.sh
-./generate-all.sh
-```
-
-## File Structure
-
-The scripts read from:
-- `translation_chunk_01.md` through `translation_chunk_39.md` - English translations
-- `translation_chunk_01_uncertainty.md` through `translation_chunk_39_uncertainty.md` - Translation notes
-
-## Translator Notes Format
-
-When `--include-uncertainties` is used, each note includes:
-
-- **Original:** The Ukrainian phrase in question
-- **Question:** The translator's question or context
-- **Translation:** The chosen English translation
-
-These appear as:
-- **PDF:** Yellow-highlighted boxes with clear formatting
-- **EPUB:** Styled div elements with border and background
-
-## Output Quality
-
-### PDF Quality
-- Professional typography using standard fonts
-- Justified text alignment for readability
-- Proper page margins (0.75" - 1")
-- Clear visual hierarchy with headers
-- Print-ready format
-
-### EPUB Quality
-- Clean HTML structure
-- Embedded CSS for consistent styling
-- Proper semantic markup
-- E-reader compatible
-- Works on Kindle, Nook, Apple Books, etc.
-
-## Troubleshooting
-
-### "reportlab not installed"
-
-```bash
-pip install reportlab
-```
-
-### "ebooklib not installed"
-
-```bash
-pip install ebooklib
-```
-
-### Encoding errors with Ukrainian text
-
-The scripts use UTF-8 encoding. Make sure your terminal and Python environment support UTF-8:
-
-```bash
-export PYTHONIOENCODING=utf-8
-```
-
-### Missing translation files
-
-Make sure you're running the scripts from the repository root:
-
-```bash
-cd /path/to/dance-of-the-fool
-python3 scripts/generate-pdf.py
-```
-
-## Customization
-
-### Modify PDF styling
-
-Edit `scripts/generate-pdf.py` and adjust the ParagraphStyle definitions:
-
-```python
-styles.add(ParagraphStyle(
-    name='BookBody',
-    fontSize=11,        # Change font size
-    alignment=TA_JUSTIFY,  # Or TA_LEFT, TA_CENTER, TA_RIGHT
-    spaceAfter=8
-))
-```
-
-### Modify EPUB styling
-
-Edit `scripts/generate-epub.py` and update the CSS:
-
-```python
-style = '''
-body {
-    font-family: Georgia, serif;  /* Change font */
-    line-height: 1.6;              /* Adjust line spacing */
-}
-'''
-```
-
-## Advanced Options
-
-### Custom page size for PDF
-
-Edit `generate-pdf.py`:
-
-```python
-from reportlab.lib.pagesizes import A4, letter
-
-# Change to A4 (international standard)
-doc = SimpleDocTemplate(
-    str(output_path),
-    pagesize=A4,  # Instead of letter
-    ...
-)
-```
-
-### Add cover image to EPUB
-
-The EPUB script can be extended to include cover images. See ebooklib documentation:
-https://github.com/aerkalov/ebooklib
-
-## Notes
-
-- Generated files are gitignored by default
-- Each script processes all 39 chunks (468 pages)
-- Processing time: ~5-10 seconds per format
-- Scripts are idempotent (safe to run multiple times)
-
-## See Also
-
-- `WEBUI_DEVPLAN.md` - Web-based proofreading interface
-- `WEBUI_SETUP.md` - Web UI setup instructions
-- `CLAUDE.md` - Overall project documentation

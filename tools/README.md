@@ -13,37 +13,28 @@ Utility scripts for processing and exporting translation data.
 - Usage: `python3 tools/build-webui-data.py`
 - Called automatically by `npm run dev` and `npm run build` in webui/
 
-### PDF Export
+### PDF and EPUB Export
 
-**`generate-pdf.py`**
-- Generates reader-friendly PDF from English translation
-- Removes chunk/page structure for natural book flow
+**`generate-pdf.py`** and **`generate-epub.py`**
+- Render the translation as books: cover, title page, edition notice, contents, part and
+  chapter openers, the author's afterword; the PDF has bookmarks, the EPUB has navigation
+  by part and chapter and one file per chapter
 - Options:
-  - `--output <path>` - Output file path (default: `dist/translation.pdf`)
-  - `--include-uncertainties` - Include translator notes
+  - `--output <path>` - Output file path (default: `dist/dance-of-the-fool.pdf` / `.epub`)
+  - `--include-uncertainties` - Add the translator's notes after each chapter
 - Usage:
   ```bash
-  python3 tools/generate-pdf.py --output dist/translation.pdf
-  python3 tools/generate-pdf.py --output dist/translation-with-notes.pdf --include-uncertainties
+  python3 tools/generate-pdf.py --output dist/dance-of-the-fool.pdf
+  python3 tools/generate-epub.py --output dist/dance-of-the-fool-annotated.epub --include-uncertainties
   ```
-- Requires: `reportlab>=4.0.0`
-- Output: Letter-size PDF (1.1 MB clean, 1.2 MB with notes)
+- Requires: `reportlab`, `pyphen`, `pillow` (PDF); `ebooklib`, `pillow` (EPUB)
+- Output: A5 PDF set in Literata (`fonts/`, OFL); EPUB 3 that passes EPUBCheck
 
-### EPUB Export
-
-**`generate-epub.py`**
-- Generates reader-friendly EPUB e-book from English translation
-- Organizes 39 chunks into 6 natural chapters
-- Options:
-  - `--output <path>` - Output file path (default: `dist/translation.epub`)
-  - `--include-uncertainties` - Include translator notes
-- Usage:
-  ```bash
-  python3 tools/generate-epub.py --output dist/translation.epub
-  python3 tools/generate-epub.py --output dist/translation-with-notes.epub --include-uncertainties
-  ```
-- Requires: `ebooklib>=0.18`
-- Output: EPUB 3 format (369K clean, 397K with notes)
+**`book_structure.py`**
+- Shared by both generators: reads the chunks as front matter, parts, chapters and back
+  matter, drops scaffolding, joins paragraphs split by page seams, attaches notes to chapters
+- Run it on its own to print the structure and any warnings: `python3 tools/book_structure.py`
+- Details: [`docs/TRANSLATION_EXPORT.md`](../docs/TRANSLATION_EXPORT.md)
 
 ## Quick Start
 
@@ -54,7 +45,7 @@ Install dependencies:
 pip install -e ".[export-tools]"
 
 # Or individually
-pip install reportlab ebooklib
+pip install reportlab ebooklib pyphen pillow
 ```
 
 Generate all formats:
