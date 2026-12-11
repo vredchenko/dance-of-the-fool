@@ -1,367 +1,826 @@
 #!/usr/bin/env python3
 """
-Generate PDF from English translation.
+Render the English translation as a book-sized PDF.
+
+A5 pages, Literata body text, part and chapter openers, a clickable contents page,
+PDF bookmarks by part and chapter, document metadata, a title page and an edition
+notice. With --include-uncertainties the translator's notes follow each chapter.
 
 Usage:
-    python3 scripts/generate-pdf.py --output translation.pdf
-    python3 scripts/generate-pdf.py --output translation.pdf --include-uncertainties
+    python3 tools/generate-pdf.py --output dist/dance-of-the-fool.pdf
+    python3 tools/generate-pdf.py --output dist/dance-of-the-fool-annotated.pdf --include-uncertainties
 """
 
+from __future__ import annotations
+
 import argparse
+import io
 import re
+import sys
+import time
 from pathlib import Path
-from typing import List, Dict, Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import book_structure as bs
 
 try:
-    from reportlab.lib.pagesizes import letter, A4
-    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-    from reportlab.lib.units import inch
-    from reportlab.platypus import (
-        SimpleDocTemplate, Paragraph, Spacer, PageBreak,
-        Table, TableStyle, KeepTogether, Image
-    )
-    from reportlab.lib.enums import TA_LEFT, TA_CENTER, TA_JUSTIFY
+    from reportlab import rl_config
     from reportlab.lib import colors
+    from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT, TA_RIGHT
+    from reportlab.lib.fonts import addMapping
+    from reportlab.lib.pagesizes import A5
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.lib.utils import ImageReader
     from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-    REPORTLAB_AVAILABLE = True
-except ImportError:
-    REPORTLAB_AVAILABLE = False
-    print("⚠ Warning: reportlab not installed. Install with: pip install reportlab")
+    from reportlab.pdfbase.ttfonts import TTFError, TTFont
+    from reportlab.platypus import (
+        BaseDocTemplate,
+        CondPageBreak,
+        Flowable,
+        Frame,
+        KeepTogether,
+        NextPageTemplate,
+        PageBreak,
+        PageTemplate,
+        Paragraph,
+        Spacer,
+        Table,
+        TableStyle,
+    )
+    from reportlab.platypus.flowables import HRFlowable
+except ImportError:  # pragma: no cover
+    sys.exit("reportlab is required: pip install reportlab pyphen pillow")
 
-REPO_ROOT = Path(__file__).parent.parent
+rl_config.useA85 = 0  # binary streams: ASCII85 would add a quarter to the file size
 
+PAGE_W, PAGE_H = A5
+MARGIN_X = 17 * mm
+MARGIN_TOP = 19 * mm
+MARGIN_BOTTOM = 21 * mm
 
-def load_translation_chunks() -> List[Dict[str, Any]]:
-    """Load English translation from markdown files."""
-    chunks = []
+INK = colors.HexColor("#1c1a18")
+MUTED = colors.HexColor("#6f6862")
+ACCENT = colors.HexColor("#a33f1c")  # ember, from the cover
 
-    for chunk_num in range(1, 40):  # 1-39
-        translation_file = REPO_ROOT / "book" / "translations" / "v1" / f"translation_chunk_{chunk_num:02d}.md"
-        uncertainty_file = REPO_ROOT / "book" / "translations" / "v1" / f"translation_chunk_{chunk_num:02d}_uncertainty.md"
-
-        if not translation_file.exists():
-            continue
-
-        with open(translation_file, 'r', encoding='utf-8') as f:
-            content = f.read()
-
-        # For reader-friendly output, get clean content without chunk/page headers
-        # Remove the main header (# Translation: Pages X-Y (Chunk N/39))
-        content = re.sub(r'^#\s+Translation:.*?\n', '', content, flags=re.MULTILINE, count=1)
-
-        # Remove page markers (## Page N)
-        content = re.sub(r'^##\s+Page\s+\d+\n', '', content, flags=re.MULTILINE)
-
-        # Clean up excess whitespace
-        content = re.sub(r'\n{3,}', '\n\n', content)
-        content = content.strip()
-
-        # Load uncertainties if file exists
-        uncertainties = []
-        if uncertainty_file.exists():
-            with open(uncertainty_file, 'r', encoding='utf-8') as f:
-                unc_content = f.read()
-
-            # Parse uncertainties by page
-            page_sections = re.split(r'## Page (\d+)', unc_content)
-            for i in range(1, len(page_sections), 2):
-                if i + 1 >= len(page_sections):
-                    break
-
-                page_num = int(page_sections[i])
-                section_content = page_sections[i + 1]
-
-                entries = re.finditer(
-                    r'\*\*Original:\*\* ["\"](.+?)["\"]\s*\n\*\*Question:\*\* (.+?)\s*\n\*\*Current translation:\*\* ["\"](.+?)["\"]',
-                    section_content,
-                    re.DOTALL
-                )
-
-                for match in entries:
-                    uncertainties.append({
-                        "page_number": page_num,
-                        "original_text": match.group(1).strip(),
-                        "question": match.group(2).strip(),
-                        "current_translation": match.group(3).strip()
-                    })
-
-        chunks.append({
-            "chunk_number": chunk_num,
-            "content": content,
-            "uncertainties": uncertainties
-        })
-
-    return chunks
+BODY_FONT = "Literata"
+TYPEFACE_NAME = "Literata"
+FALLBACK_FONT = (
+    None  # set when DejaVu Serif is available, for the odd glyph Literata lacks
+)
 
 
-def markdown_to_flowables(text: str, styles) -> List:
-    """Convert markdown text to ReportLab flowables."""
-    flowables = []
-    lines = text.split('\n')
-    current_para = []
-
-    def flush_paragraph():
-        if current_para:
-            para_text = ' '.join(current_para)
-            # Simple markdown conversion
-            para_text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', para_text)
-            para_text = re.sub(r'\*(.+?)\*', r'<i>\1</i>', para_text)
-            flowables.append(Paragraph(para_text, styles['BookBody']))
-            current_para.clear()
-
-    for line in lines:
-        line = line.strip()
-
-        if not line:
-            flush_paragraph()
-            flowables.append(Spacer(1, 0.1 * inch))
-            continue
-
-        # Headers
-        if line.startswith('#### '):
-            flush_paragraph()
-            flowables.append(Paragraph(line[5:], styles['Heading4']))
-        elif line.startswith('### '):
-            flush_paragraph()
-            flowables.append(Paragraph(line[4:], styles['Heading3']))
-        elif line.startswith('## '):
-            flush_paragraph()
-            flowables.append(Paragraph(line[3:], styles['Heading2']))
-        elif line.startswith('# '):
-            flush_paragraph()
-            flowables.append(Paragraph(line[2:], styles['Heading1']))
-        else:
-            current_para.append(line)
-
-    flush_paragraph()
-    return flowables
+# --- Fonts ---------------------------------------------------------------------------
 
 
-def register_unicode_fonts():
-    """Register TrueType fonts with Unicode (Cyrillic) support."""
+def register_fonts() -> None:
+    global TYPEFACE_NAME, FALLBACK_FONT
+    faces = {
+        "Literata": "Literata-Regular.ttf",
+        "Literata-Italic": "Literata-Italic.ttf",
+        "Literata-Bold": "Literata-Bold.ttf",
+        "Literata-BoldItalic": "Literata-BoldItalic.ttf",
+        "Literata-SemiBold": "Literata-SemiBold.ttf",
+    }
     try:
-        # Register DejaVu Serif fonts (excellent Unicode support including Cyrillic)
-        pdfmetrics.registerFont(TTFont('DejaVuSerif', '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'))
-        pdfmetrics.registerFont(TTFont('DejaVuSerif-Bold', '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'))
-
-        # Register DejaVu Sans for headers
-        pdfmetrics.registerFont(TTFont('DejaVuSans', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
-        pdfmetrics.registerFont(TTFont('DejaVuSans-Bold', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'))
-
-        print("   ✓ Registered Unicode fonts (DejaVu) with Cyrillic support")
-        return True
-    except Exception as e:
-        print(f"   ⚠ Warning: Could not register Unicode fonts: {e}")
-        print("   Ukrainian characters may not display correctly")
-        return False
-
-
-def generate_pdf(output_path: Path, include_uncertainties: bool = False):
-    """Generate PDF from English translation."""
-    if not REPORTLAB_AVAILABLE:
-        print("❌ Error: reportlab is required for PDF generation")
-        print("   Install with: pip install reportlab")
+        for name, file in faces.items():
+            pdfmetrics.registerFont(TTFont(name, str(bs.FONT_DIR / file)))
+        addMapping("Literata", 0, 0, "Literata")
+        addMapping("Literata", 0, 1, "Literata-Italic")
+        addMapping("Literata", 1, 0, "Literata-Bold")
+        addMapping("Literata", 1, 1, "Literata-BoldItalic")
+    except (
+        OSError,
+        TTFError,
+    ) as exc:  # fall back to DejaVu so a build never fails on fonts
+        print(
+            f"   warning: Literata not available ({exc}); falling back to DejaVu Serif"
+        )
+        _register_dejavu("Literata")
+        TYPEFACE_NAME = "DejaVu Serif"
         return
+    try:
+        pdfmetrics.registerFont(
+            TTFont("Fallback", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf")
+        )
+        FALLBACK_FONT = "Fallback"
+    except (OSError, TTFError):
+        FALLBACK_FONT = None
 
-    print(f"📄 Generating PDF: {output_path}")
-    print(f"   Include uncertainties: {include_uncertainties}")
 
-    # Register Unicode fonts
-    register_unicode_fonts()
+def _register_dejavu(alias: str) -> None:
+    base = "/usr/share/fonts/truetype/dejavu/"
+    files = {
+        alias: "DejaVuSerif.ttf",
+        f"{alias}-Italic": "DejaVuSerif-Italic.ttf",
+        f"{alias}-Bold": "DejaVuSerif-Bold.ttf",
+        f"{alias}-BoldItalic": "DejaVuSerif-BoldItalic.ttf",
+        f"{alias}-SemiBold": "DejaVuSerif-Bold.ttf",
+    }
+    for name, file in files.items():
+        pdfmetrics.registerFont(TTFont(name, base + file))
+    addMapping(alias, 0, 0, alias)
+    addMapping(alias, 0, 1, f"{alias}-Italic")
+    addMapping(alias, 1, 0, f"{alias}-Bold")
+    addMapping(alias, 1, 1, f"{alias}-BoldItalic")
 
-    # Load translation data
-    print("   Loading translation chunks...")
-    chunks = load_translation_chunks()
-    print(f"   Loaded {len(chunks)} chunks")
 
-    # Create PDF
-    doc = SimpleDocTemplate(
-        str(output_path),
-        pagesize=letter,
-        rightMargin=0.75*inch,
-        leftMargin=0.75*inch,
-        topMargin=1*inch,
-        bottomMargin=0.75*inch
+def cover_glyphs(markup: str) -> str:
+    """Route characters the body font lacks (an arrow, a macron) to the fallback font."""
+    face = pdfmetrics.getFont(BODY_FONT).face
+    cmap = getattr(face, "charToGlyph", None)
+    if not cmap:
+        return markup
+    out, in_tag = [], False
+    for ch in markup:
+        if ch == "<":
+            in_tag = True
+        if in_tag or ch in "\n" or ord(ch) in cmap or ch == " ":
+            out.append(ch)
+        elif FALLBACK_FONT:
+            out.append(f'<font name="{FALLBACK_FONT}">{ch}</font>')
+        else:
+            out.append({"→": "->"}.get(ch, ch))
+        if ch == ">":
+            in_tag = False
+    return "".join(out)
+
+
+# --- Styles --------------------------------------------------------------------------
+
+
+def tracked(text: str) -> str:
+    """Letter-spaced capitals (ReportLab has no tracking, so use thin spaces)."""
+    words = ["\u2009".join(w) for w in text.upper().split()]
+    return "\u00a0\u2009\u00a0".join(words)
+
+
+def make_styles() -> dict[str, ParagraphStyle]:
+    f = BODY_FONT
+    hy = {
+        "hyphenationLang": "en_US",
+        "embeddedHyphenation": 1,
+        "uriWasteReduce": 0.3,
+        "hyphenationMinWordLength": 7,
+    }
+    body = ParagraphStyle(
+        "Body",
+        fontName=f,
+        fontSize=10,
+        leading=14.6,
+        alignment=TA_JUSTIFY,
+        firstLineIndent=12,
+        textColor=INK,
+        allowWidows=0,
+        allowOrphans=0,
+        **hy,
+    )
+    s = {
+        "body": body,
+        "first": ParagraphStyle("First", parent=body, firstLineIndent=0),
+        "lines": ParagraphStyle(
+            "Lines",
+            parent=body,
+            alignment=TA_LEFT,
+            firstLineIndent=0,
+            spaceBefore=5,
+            spaceAfter=5,
+            hyphenationLang="",
+        ),
+        "sign": ParagraphStyle(
+            "Sign",
+            parent=body,
+            alignment=TA_CENTER,
+            firstLineIndent=0,
+            spaceBefore=6,
+            spaceAfter=6,
+            hyphenationLang="",
+        ),
+        "break": ParagraphStyle(
+            "Break",
+            fontName=f,
+            fontSize=10,
+            leading=12,
+            alignment=TA_CENTER,
+            textColor=ACCENT,
+            spaceBefore=7,
+            spaceAfter=3,
+        ),
+        "kicker": ParagraphStyle(
+            "Kicker",
+            fontName=f,
+            fontSize=8,
+            leading=11,
+            alignment=TA_CENTER,
+            textColor=ACCENT,
+        ),
+        "part_title": ParagraphStyle(
+            "PartTitle",
+            fontName=f + "-Italic",
+            fontSize=21,
+            leading=27,
+            alignment=TA_CENTER,
+            textColor=INK,
+        ),
+        "chapter_num": ParagraphStyle(
+            "ChapterNum",
+            fontName=f + "-SemiBold",
+            fontSize=26,
+            leading=30,
+            alignment=TA_CENTER,
+            textColor=ACCENT,
+        ),
+        "heading": ParagraphStyle(
+            "Heading",
+            fontName=f + "-Italic",
+            fontSize=17,
+            leading=22,
+            alignment=TA_CENTER,
+            textColor=INK,
+        ),
+        "title": ParagraphStyle(
+            "Title",
+            fontName=f + "-SemiBold",
+            fontSize=25,
+            leading=30,
+            alignment=TA_CENTER,
+            textColor=INK,
+        ),
+        "title_uk": ParagraphStyle(
+            "TitleUk",
+            fontName=f + "-Italic",
+            fontSize=13,
+            leading=18,
+            alignment=TA_CENTER,
+            textColor=MUTED,
+        ),
+        "author": ParagraphStyle(
+            "Author",
+            fontName=f,
+            fontSize=10,
+            leading=14,
+            alignment=TA_CENTER,
+            textColor=INK,
+        ),
+        "small_center": ParagraphStyle(
+            "SmallCenter",
+            fontName=f + "-Italic",
+            fontSize=9,
+            leading=13,
+            alignment=TA_CENTER,
+            textColor=MUTED,
+        ),
+        "blurb": ParagraphStyle(
+            "Blurb",
+            parent=body,
+            fontSize=10,
+            leading=15,
+            firstLineIndent=0,
+            spaceAfter=7,
+            alignment=TA_LEFT,
+            hyphenationLang="",
+        ),
+        "dedication": ParagraphStyle(
+            "Dedication",
+            fontName=f + "-Italic",
+            fontSize=10.5,
+            leading=16,
+            alignment=TA_CENTER,
+            textColor=INK,
+        ),
+        "colophon": ParagraphStyle(
+            "Colophon",
+            fontName=f,
+            fontSize=7.6,
+            leading=10.6,
+            alignment=TA_LEFT,
+            textColor=MUTED,
+            spaceAfter=5,
+        ),
+        "toc_part": ParagraphStyle(
+            "TocPart", fontName=f + "-Italic", fontSize=10.5, leading=14, textColor=INK
+        ),
+        "toc_page": ParagraphStyle(
+            "TocPage",
+            fontName=f,
+            fontSize=9.5,
+            leading=14,
+            alignment=TA_RIGHT,
+            textColor=MUTED,
+        ),
+        "toc_chapters": ParagraphStyle(
+            "TocChapters",
+            fontName=f,
+            fontSize=8,
+            leading=12.5,
+            textColor=MUTED,
+            spaceAfter=9,
+        ),
+        "toc_kicker": ParagraphStyle(
+            "TocKicker",
+            fontName=f,
+            fontSize=7,
+            leading=10,
+            textColor=ACCENT,
+            spaceBefore=3,
+        ),
+        "end": ParagraphStyle(
+            "End",
+            fontName=f,
+            fontSize=9,
+            leading=13,
+            alignment=TA_CENTER,
+            textColor=INK,
+            spaceBefore=22,
+        ),
+        "end_place": ParagraphStyle(
+            "EndPlace",
+            fontName=f + "-Italic",
+            fontSize=9,
+            leading=13,
+            alignment=TA_CENTER,
+            textColor=MUTED,
+            spaceBefore=6,
+        ),
+        "notes_kicker": ParagraphStyle(
+            "NotesKicker",
+            fontName=f,
+            fontSize=7,
+            leading=10,
+            textColor=ACCENT,
+            spaceBefore=4,
+            spaceAfter=6,
+        ),
+        "note": ParagraphStyle(
+            "Note",
+            fontName=f,
+            fontSize=8,
+            leading=10.8,
+            alignment=TA_LEFT,
+            textColor=INK,
+            spaceAfter=6,
+            leftIndent=14,
+            firstLineIndent=-14,
+        ),
+    }
+    return s
+
+
+def md(text: str) -> str:
+    return cover_glyphs(
+        bs.inline_markup(
+            text,
+            ("<b>", "</b>"),
+            ("<i>", "</i>"),
+            link=lambda url, label: f'<a href="{url}" color="#a33f1c">{label}</a>',
+        )
     )
 
-    # Styles
-    styles = getSampleStyleSheet()
 
-    # Custom styles with Unicode font support
-    styles.add(ParagraphStyle(
-        name='BookTitle',
-        parent=styles['Heading1'],
-        fontName='DejaVuSans-Bold',
-        fontSize=24,
-        alignment=TA_CENTER,
-        spaceAfter=12
-    ))
+# --- Document ------------------------------------------------------------------------
 
-    styles.add(ParagraphStyle(
-        name='BookSubtitle',
-        parent=styles['Normal'],
-        fontName='DejaVuSans',
-        fontSize=14,
-        alignment=TA_CENTER,
-        spaceAfter=24,
-        textColor=colors.grey
-    ))
 
-    styles.add(ParagraphStyle(
-        name='ChunkHeader',
-        parent=styles['Heading2'],
-        fontName='DejaVuSans-Bold',
-        fontSize=16,
-        spaceAfter=12,
-        textColor=colors.HexColor('#2563EB')
-    ))
+class Anchor(Flowable):
+    """Zero-size marker: a bookmark, an outline entry and the page's furniture."""
 
-    styles.add(ParagraphStyle(
-        name='PageHeader',
-        parent=styles['Heading3'],
-        fontName='DejaVuSans-Bold',
-        fontSize=12,
-        spaceAfter=8,
-        textColor=colors.HexColor('#4B5563')
-    ))
+    def __init__(
+        self,
+        key: str,
+        title: str | None = None,
+        level: int = 0,
+        *,
+        head: bool = True,
+        folio: bool = True,
+        running: str | None = None,
+        closed: bool = False,
+    ):
+        super().__init__()
+        self.key, self.title, self.level = key, title, level
+        self.head, self.folio, self.running, self.closed = head, folio, running, closed
+        self.width = self.height = 0
 
-    styles.add(ParagraphStyle(
-        name='BookBody',
-        parent=styles['Normal'],
-        fontName='DejaVuSerif',
-        fontSize=11,
-        alignment=TA_JUSTIFY,
-        spaceAfter=8
-    ))
+    def wrap(self, aw, ah):
+        return 0, 0
 
-    styles.add(ParagraphStyle(
-        name='UncertaintyNote',
-        parent=styles['Normal'],
-        fontName='DejaVuSerif',
-        fontSize=9,
-        leftIndent=20,
-        rightIndent=20,
-        spaceAfter=8,
-        textColor=colors.HexColor('#92400E'),
-        backColor=colors.HexColor('#FEF3C7')
-    ))
+    def draw(self):
+        pass
 
-    # Build document
-    story = []
 
-    # Title page with cover image
-    # Add cover image from first page of original PDF
-    cover_path = REPO_ROOT / "webui" / "public" / "book-cover.png"
-    if cover_path.exists():
-        # Size the image to fit nicely on the page (about 4 inches wide)
-        img = Image(str(cover_path), width=4*inch, height=4*inch, kind='proportional')
-        story.append(Spacer(1, 0.5*inch))
-        story.append(img)
-        story.append(Spacer(1, 0.5*inch))
-    else:
-        story.append(Spacer(1, 2*inch))
+class BookDoc(BaseDocTemplate):
+    def __init__(self, filename, cover, **kw):
+        super().__init__(
+            filename,
+            pagesize=A5,
+            leftMargin=MARGIN_X,
+            rightMargin=MARGIN_X,
+            topMargin=MARGIN_TOP,
+            bottomMargin=MARGIN_BOTTOM,
+            **kw,
+        )
+        self.cover = cover
+        self.page_map: dict[str, int] = {}
+        self.page_flags: dict[int, set[str]] = {}
+        self.running = bs.TITLE
+        frame = Frame(
+            MARGIN_X,
+            MARGIN_BOTTOM,
+            PAGE_W - 2 * MARGIN_X,
+            PAGE_H - MARGIN_TOP - MARGIN_BOTTOM,
+            leftPadding=0,
+            rightPadding=0,
+            topPadding=0,
+            bottomPadding=0,
+            id="text",
+        )
+        self.addPageTemplates(
+            [
+                PageTemplate(id="cover", frames=[frame], onPage=self._draw_cover),
+                PageTemplate(id="front", frames=[frame]),
+                PageTemplate(id="body", frames=[frame], onPageEnd=self._draw_furniture),
+            ]
+        )
 
-    story.append(Paragraph("The Dance of the Fool", styles['BookTitle']))
-    story.append(Paragraph("Танець недоумка", styles['BookTitle']))
-    story.append(Spacer(1, 0.3*inch))
-    story.append(Paragraph("by Illarion Pavlyuk", styles['BookSubtitle']))
-    story.append(Paragraph("Ілларіон Павлюк", styles['BookSubtitle']))
-    story.append(Spacer(1, 0.5*inch))
-    story.append(Paragraph("English Translation", styles['BookSubtitle']))
-    if include_uncertainties:
-        story.append(Paragraph("(with translator notes)", styles['BookSubtitle']))
+    def afterFlowable(self, flowable):
+        if not isinstance(flowable, Anchor):
+            return
+        c = self.canv
+        page = c.getPageNumber()
+        c.bookmarkPage(flowable.key)
+        self.page_map[flowable.key] = page
+        if flowable.title:
+            c.addOutlineEntry(
+                flowable.title,
+                flowable.key,
+                level=flowable.level,
+                closed=flowable.closed,
+            )
+        flags = self.page_flags.setdefault(page, set())
+        if not flowable.head:
+            flags.add("nohead")
+        if not flowable.folio:
+            flags.add("nofolio")
+        if flowable.running is not None:
+            self.running = flowable.running
+
+    def _draw_cover(self, canvas, doc):
+        canvas.showOutline()
+        if not self.cover:
+            return
+        data, (w, h), edge = self.cover
+        canvas.saveState()
+        canvas.setFillColorRGB(*(v / 255 for v in edge))
+        canvas.rect(0, 0, PAGE_W, PAGE_H, stroke=0, fill=1)
+        scale = min(PAGE_W / w, PAGE_H / h)
+        dw, dh = w * scale, h * scale
+        canvas.drawImage(
+            ImageReader(io.BytesIO(data)), (PAGE_W - dw) / 2, (PAGE_H - dh) / 2, dw, dh
+        )
+        canvas.restoreState()
+
+    def _draw_furniture(self, canvas, doc):
+        page = canvas.getPageNumber()
+        flags = self.page_flags.get(page, set())
+        canvas.saveState()
+        if "nohead" not in flags:
+            text = bs.TITLE if page % 2 == 0 else self.running
+            canvas.setFont(BODY_FONT + "-Italic", 7.8)
+            canvas.setFillColor(MUTED)
+            canvas.drawCentredString(PAGE_W / 2, PAGE_H - MARGIN_TOP + 7 * mm, text)
+        if "nofolio" not in flags:
+            canvas.setFont(BODY_FONT, 8.5)
+            canvas.setFillColor(MUTED)
+            canvas.drawCentredString(PAGE_W / 2, MARGIN_BOTTOM - 10 * mm, str(page))
+        canvas.restoreState()
+
+
+# --- Story ---------------------------------------------------------------------------
+
+
+def lead_in(markup: str) -> str:
+    """Set the first words of a chapter in (simulated) small capitals."""
+    m = re.match(r"^(\S+(?:\s+\S+){0,2})(\s.*)?$", markup, re.DOTALL)
+    if not m or any(ch in m.group(1) for ch in "<>&"):
+        return markup
+    return f'<font size="8.6">{m.group(1).upper()}</font>{m.group(2) or ""}'
+
+
+def block_flowables(
+    blocks: list[bs.Block], st, first_after_opener: bool = True
+) -> list:
+    out: list = []
+    fresh = first_after_opener
+    lead = first_after_opener
+    for b in blocks:
+        if b.kind == "break":
+            out.append(
+                Paragraph(
+                    "*\u2009\u2009\u2009\u2009*\u2009\u2009\u2009\u2009*", st["break"]
+                )
+            )
+            fresh = True
+            continue
+        if b.kind == "lines":
+            lines = [md(ln) for ln in b.text.split("\n")]
+            is_sign = not any(c.islower() for c in b.text)
+            out.append(
+                Paragraph("<br/>".join(lines), st["sign" if is_sign else "lines"])
+            )
+            fresh = True
+            continue
+        markup = md(b.text)
+        if lead:
+            markup = lead_in(markup)
+            lead = False
+        out.append(Paragraph(markup, st["first" if fresh else "body"]))
+        fresh = False
+    return out
+
+
+def note_flowables(notes: list[bs.Note], st) -> list:
+    if not notes:
+        return []
+    out: list = [
+        CondPageBreak(30 * mm),
+        Spacer(1, 10),
+        HRFlowable(
+            width="30%",
+            thickness=0.5,
+            color=MUTED,
+            spaceBefore=0,
+            spaceAfter=6,
+            hAlign="LEFT",
+        ),
+        Paragraph(tracked("Translator's notes"), st["notes_kicker"]),
+    ]
+    for n in sorted(notes, key=lambda n: n.page):
+        text = (
+            f"<b>p.\u00a0{n.page}</b>\u00a0\u00a0 <i>Original:</i> {md(n.original)}"
+            f"<br/><i>Question:</i> {md(n.question)}"
+            f"<br/><i>Chosen:</i> {md(n.translation)}"
+        )
+        out.append(Paragraph(text, st["note"]))
+    return out
+
+
+def contents_flowables(
+    book: bs.Book, st, page_map: dict[str, int], annotated: bool
+) -> list:
+    out: list = [
+        Anchor("contents", "Contents", head=False, folio=False),
+        Spacer(1, 14 * mm),
+        Paragraph(tracked("Contents"), st["kicker"]),
+        Spacer(1, 9 * mm),
+    ]
+    col = [PAGE_W - 2 * MARGIN_X - 14 * mm, 14 * mm]
+    tstyle = TableStyle(
+        [
+            ("VALIGN", (0, 0), (-1, -1), "BOTTOM"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+        ]
+    )
+
+    def row(label_markup: str, key: str):
+        page = page_map.get(key, "")
+        return Table(
+            [
+                [
+                    Paragraph(f'<a href="#{key}">{label_markup}</a>', st["toc_part"]),
+                    Paragraph(f'<a href="#{key}">{page}</a>', st["toc_page"]),
+                ]
+            ],
+            colWidths=col,
+            style=tstyle,
+        )
+
+    for part in book.parts:
+        links = "\u00a0\u00a0 ".join(
+            f'<a href="#{c.key}">{c.number}</a>'
+            for c in part.chapters
+            if c.number is not None
+        )
+        out.append(
+            KeepTogether(
+                [
+                    Paragraph(tracked(part.label), st["toc_kicker"]),
+                    row(md(part.title), part.key),
+                    Paragraph(links, st["toc_chapters"]),
+                ]
+            )
+        )
+    out.append(Paragraph(tracked("From the author"), st["toc_kicker"]))
+    out.append(row(md(book.afterword_title), "afterword"))
+    if annotated:
+        out.append(Spacer(1, 8 * mm))
+        out.append(
+            Paragraph(
+                f"Translator's notes ({len(book.notes)}) follow the chapter they refer to.",
+                st["small_center"],
+            )
+        )
+    return out
+
+
+def build_story(
+    book: bs.Book, st, page_map: dict[str, int], annotated: bool, version: str
+) -> list:
+    story: list = [
+        NextPageTemplate("front"),
+        Anchor("cover", "Cover", head=False, folio=False),
+        PageBreak(),
+    ]
+
+    # Blurb
+    if book.annotation:
+        story += [
+            Anchor("blurb", head=False, folio=False),
+            Spacer(1, 30 * mm),
+            Paragraph(tracked(bs.TITLE), st["kicker"]),
+            Spacer(1, 8 * mm),
+        ]
+        story += [Paragraph(md(b.text), st["blurb"]) for b in book.annotation]
+        story.append(PageBreak())
+
+    # Title page
+    story += [
+        Anchor("title", "Title page", head=False, folio=False),
+        Spacer(1, 44 * mm),
+        Paragraph(bs.TITLE, st["title"]),
+        Spacer(1, 3 * mm),
+        Paragraph(bs.TITLE_UK, st["title_uk"]),
+        Spacer(1, 10 * mm),
+        HRFlowable(
+            width=16 * mm,
+            thickness=0.7,
+            color=ACCENT,
+            hAlign="CENTER",
+            spaceAfter=10 * mm,
+        ),
+        Paragraph(tracked(bs.AUTHOR), st["author"]),
+        Spacer(1, 1.5 * mm),
+        Paragraph(bs.AUTHOR_UK, st["small_center"]),
+        Spacer(1, 34 * mm),
+        Paragraph("An unofficial English translation", st["small_center"]),
+    ]
+    if annotated:
+        story.append(Paragraph("with translator's notes", st["small_center"]))
     story.append(PageBreak())
 
-    # Process chunks in chapter groups - natural reading flow without chunk/page headers
-    # Group into larger chapters (every 7 chunks, same as EPUB)
-    chapter_size = 7
-    chapter_num = 1
+    # Edition notice, set low on the page like a copyright page
+    paras = bs.colophon(version, bs.build_date(), annotated, typeface=TYPEFACE_NAME)
+    story += [
+        Anchor("colophon", "About this edition", head=False, folio=False),
+        Spacer(1, 62 * mm),
+        Paragraph(
+            tracked("About this edition"),
+            ParagraphStyle("k", parent=st["kicker"], alignment=TA_LEFT),
+        ),
+        Spacer(1, 3 * mm),
+    ]
+    story += [Paragraph(md(p), st["colophon"]) for p in paras]
+    story.append(PageBreak())
 
-    for chunk_start in range(0, len(chunks), chapter_size):
-        chunk_group = chunks[chunk_start:min(chunk_start + chapter_size, len(chunks))]
+    # Dedication
+    if book.dedication:
+        story += [
+            Anchor("dedication", head=False, folio=False),
+            Spacer(1, 60 * mm),
+            Paragraph("<br/>".join(md(d) for d in book.dedication), st["dedication"]),
+            PageBreak(),
+        ]
 
-        first_chunk = chunk_group[0]['chunk_number']
-        last_chunk = chunk_group[-1]['chunk_number']
+    story += contents_flowables(book, st, page_map, annotated)
+    story += [NextPageTemplate("body"), PageBreak()]
 
-        print(f"   Creating chapter {chapter_num} (chunks {first_chunk:02d}-{last_chunk:02d})...")
-
-        # Process each chunk in the chapter
-        for chunk in chunk_group:
-            chunk_num = chunk['chunk_number']
-            content = chunk['content']
-            uncertainties = chunk['uncertainties']
-
-            print(f"      Processing chunk {chunk_num:02d}...")
-
-            # Skip empty chunks
-            if not content.strip():
-                continue
-
-            # Convert markdown to flowables (continuous text)
-            flowables = markdown_to_flowables(content, styles)
-            story.extend(flowables)
-
-            # Add uncertainties at end of chunk if requested
-            if include_uncertainties and uncertainties:
-                story.append(Spacer(1, 0.2*inch))
-
-                # Group uncertainties by page
-                unc_by_page = {}
-                for unc in uncertainties:
-                    page_num = unc['page_number']
-                    if page_num not in unc_by_page:
-                        unc_by_page[page_num] = []
-                    unc_by_page[page_num].append(unc)
-
-                # Add all uncertainties for this chunk
-                for page_num in sorted(unc_by_page.keys()):
-                    for unc in unc_by_page[page_num]:
-                        unc_text = f"""
-                        <b>Translator's Note (page {page_num}):</b><br/>
-                        <b>Original:</b> "{unc['original_text']}"<br/>
-                        <b>Question:</b> {unc['question']}<br/>
-                        <b>Translation:</b> "{unc['current_translation']}"
-                        """
-                        story.append(Paragraph(unc_text, styles['UncertaintyNote']))
-                        story.append(Spacer(1, 0.1*inch))
-
-                story.append(Spacer(1, 0.2*inch))
-
-        # Add page break between chapters (but not after the last chapter)
-        if chunk_start + chapter_size < len(chunks):
+    # Parts and chapters
+    last_chapter = book.chapters[-1] if book.chapters else None
+    for part in book.parts:
+        story += [
+            Anchor(
+                part.key,
+                f"{part.label}: {part.title}",
+                0,
+                head=False,
+                folio=False,
+                running=part.title,
+                closed=True,
+            ),
+            Spacer(1, 52 * mm),
+            Paragraph(tracked(part.label), st["kicker"]),
+            Spacer(1, 6 * mm),
+            Paragraph(bs.keep_last_words(md(part.title)), st["part_title"]),
+            Spacer(1, 8 * mm),
+            HRFlowable(width=16 * mm, thickness=0.7, color=ACCENT, hAlign="CENTER"),
+            PageBreak(),
+        ]
+        for chapter in part.chapters:
+            story += [
+                Anchor(chapter.key, chapter.label, 1, head=False),
+                Spacer(1, 20 * mm),
+                Paragraph(str(chapter.number or ""), st["chapter_num"]),
+                Spacer(1, 2 * mm),
+                HRFlowable(width=8 * mm, thickness=0.6, color=ACCENT, hAlign="CENTER"),
+                Spacer(1, 11 * mm),
+            ]
+            text = block_flowables(chapter.blocks, st)
+            if chapter is last_chapter and book.ending:
+                # Keep "The End" with the closing paragraph rather than alone on a page.
+                closing = [text.pop()] if text else []
+                closing.append(Paragraph(tracked("The End"), st["end"]))
+                closing += [Paragraph(md(b.text), st["end_place"]) for b in book.ending]
+                text.append(KeepTogether(closing))
+            story += text
+            if annotated:
+                story += note_flowables(chapter.notes, st)
             story.append(PageBreak())
-            print(f"      Added page break after chapter {chapter_num}")
 
-        chapter_num += 1
+    # The author's afterword
+    if book.afterword:
+        story += [
+            Anchor(
+                "afterword",
+                book.afterword_title,
+                0,
+                head=False,
+                running=book.afterword_title,
+            ),
+            Spacer(1, 20 * mm),
+            Paragraph(tracked("From the author"), st["kicker"]),
+            Spacer(1, 4 * mm),
+            Paragraph(md(book.afterword_title), st["heading"]),
+            Spacer(1, 11 * mm),
+        ]
+        story += block_flowables(book.afterword, st)
+        if annotated:
+            story += note_flowables(book.afterword_notes, st)
+    return story
 
-    # Build PDF
-    print("   Building PDF...")
-    doc.build(story)
-    print(f"✓ PDF generated: {output_path}")
-    print(f"  File size: {output_path.stat().st_size / 1024 / 1024:.2f} MB")
+
+def generate_pdf(output_path: Path, include_uncertainties: bool = False) -> None:
+    started = time.time()
+    version = bs.book_version()
+    print(
+        f"Generating PDF: {output_path} (version {version}, notes: {include_uncertainties})"
+    )
+    register_fonts()
+    book = bs.load_book()
+    print("   " + bs.describe(book).replace("\n", "\n   "))
+    st = make_styles()
+    cover = bs.compressed_cover()
+
+    title = bs.TITLE + (" (with translator's notes)" if include_uncertainties else "")
+    meta = {
+        "title": title,
+        "author": bs.AUTHOR,
+        "subject": (
+            f"Unofficial English translation of «{bs.TITLE_UK}» by {bs.AUTHOR_UK} "
+            f"({bs.PUBLISHER}, {bs.ORIGINAL_YEAR}). Version {version}."
+        ),
+        "keywords": [
+            "The Dance of the Fool",
+            bs.TITLE_UK,
+            bs.AUTHOR,
+            "science fiction",
+            "Ukrainian literature",
+            "translation",
+            f"version {version}",
+        ],
+        "creator": f"dance-of-the-fool {version} (tools/generate-pdf.py)",
+        "lang": "en-US",
+        "displayDocTitle": 1,
+    }
+
+    # Pass 1 finds the page of every part for the contents page; pass 2 writes the file.
+    probe = BookDoc(io.BytesIO(), cover, **meta)
+    probe.build(build_story(book, st, {}, include_uncertainties, version))
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    doc = BookDoc(str(output_path), cover, **meta)
+    doc.build(build_story(book, st, probe.page_map, include_uncertainties, version))
+
+    size = output_path.stat().st_size / 1024 / 1024
+    print(f"   {doc.page} pages, {size:.2f} MB, {time.time() - started:.0f}s")
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(
-        description='Generate PDF from English translation'
+        description="Generate a book-sized PDF of the English translation"
     )
     parser.add_argument(
-        '--output',
+        "--output",
         type=Path,
-        default=REPO_ROOT / 'translation_english.pdf',
-        help='Output PDF file path'
+        default=bs.REPO_ROOT / "dist" / "dance-of-the-fool.pdf",
+        help="Output PDF path",
     )
     parser.add_argument(
-        '--include-uncertainties',
-        action='store_true',
-        help='Include translator notes/uncertainties in the PDF'
+        "--include-uncertainties",
+        action="store_true",
+        help="Add the translator's notes after each chapter",
     )
-
     args = parser.parse_args()
-
     generate_pdf(args.output, args.include_uncertainties)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
