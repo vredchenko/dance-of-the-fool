@@ -9,9 +9,11 @@ name here first.
 - Pet names and vocatives are listed with the person.
 - The notes files (`*_uncertainty.md`) use the same forms.
 - **Open** marks a term the translation still spells two or more ways. The
-  majority form is listed first; do not normalise it until it is decided.
+  majority form is listed first; do not normalise it until it is decided
+  (issue #51).
 - Retired forms, not to be used: Hillel, Ish-Chel, Ix Chel, Elsa, Vandlyk,
-  Pavlyuk.
+  Pavlyuk, "The Dance of the Underdog" (недоумок is a fool, wherever the
+  title recurs).
 
 ## The book
 

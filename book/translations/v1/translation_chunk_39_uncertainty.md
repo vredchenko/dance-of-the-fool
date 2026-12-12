@@ -185,8 +185,8 @@ Author breaks fourth wall to:
 5. Ground fantastical story in reality (Huntington's, fungi, Mayan goddess)
 6. Add weight to themes (space really IS damn empty)
 
-**Title Callback:** "The Dance of the Underdog" / "Танець недоумка"
-- "недоумок" = underdog/fool/simpleton
+**Title Callback:** "The Dance of the Fool" / "Танець недоумка"
+- "недоумок" = fool/simpleton; rendered as "Fool", as in the title (the first pass's "underdog" is dropped)
 - Protagonist with genetic disease, 50-50 odds, "half-empty glass"
 - Dancing on edge between humanity and chimera
 - Dancing with death, chance, fate

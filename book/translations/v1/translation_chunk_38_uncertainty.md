@@ -7,7 +7,7 @@
 
 **Original:** "Танець недоумка, останні па"
 **Question:** Callback to title?
-**Current translation:** "The dance of the underdog, the final steps" - this is the book's title, and "недоумок" can mean underdog/fool/simpleton. Using "underdog" for consistency with protagonist's self-deprecating view and his genetic disorder.
+**Current translation:** "The dance of the fool, the final steps" - this is the book's title, *The Dance of the Fool*, and is rendered as "Fool" wherever it recurs. "Недоумок" is a fool, a simpleton; the first pass had "underdog", which is a mistranslation and is dropped.
 
 **Original:** Elza digging on beach in sleepwalking
 **Question:** When did this happen?

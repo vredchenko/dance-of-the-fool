@@ -352,7 +352,7 @@ My God, I hatched from a cocoon...
 
 A phrase that Irma said in my strange dream arose in my head: "You won't have time to wake up in your body. The mycelium will create a new one for you." I examine myself. I'm wearing my old uniform. The right sleeve is torn and completely black with blood. A bit above the elbow are two scars, as if the skin was pierced with rods—traces of the giant spider's chelicerae. So it got me then... Of course it got me... Maybe the cocoon was woven from its web... Doesn't matter. I move my fingers and understand that the hand is fine, but the damned numbness in the hand—has returned.
 
-The dance of the underdog, the final steps... And I'm almost glad: I—this is definitely me.
+The dance of the fool, the final steps... And I'm almost glad: I—this is definitely me.
 
 "Almost"—because I don't have long left. Not long at all.
 

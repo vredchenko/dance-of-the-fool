@@ -128,7 +128,7 @@
 
 **Original:** Right hand numbness returns
 **Question:** Significance?
-**Current translation:** "The dance of the underdog, the final steps" - his genetic disorder (neuritis) has returned, proving he's still himself, still human consciousness. The numbness is a marker of his original self.
+**Current translation:** "The dance of the fool, the final steps" (the title, rendered as "Fool"; the first pass's "underdog" is dropped) - his genetic disorder (neuritis) has returned, proving he's still himself, still human consciousness. The numbness is a marker of his original self.
 
 **Original:** "Ти сам обрав це"
 **Question:** What did he choose?
