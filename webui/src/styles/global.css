@@ -16,7 +16,8 @@
   body {
     @apply bg-light-bg dark:bg-dark-bg text-gray-900 dark:text-gray-100;
     @apply transition-colors duration-200;
-    background-image: var(--book-cover-url, url('/book-cover.png'));
+    /* Set on <html> by BaseLayout: a small WebP of the cover, not the full PNG. */
+    background-image: var(--book-cover-url, none);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;

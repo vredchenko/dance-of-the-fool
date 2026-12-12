@@ -2,10 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import BookIndex from '../components/BookIndex.astro';
+import { Image } from 'astro:assets';
+import coverSource from '../../public/book-cover.png';
 import { book, parts, frontMatter, backMatter, href, chapters } from '../lib/book';
 
 const { book_title, author, total_pages } = book;
-const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title={`${book_title} — The Dance of the Fool`}>
@@ -16,12 +17,18 @@ const base = import.meta.env.BASE_URL;
     <!-- Hero -->
     <section class="grid gap-8 md:grid-cols-[minmax(0,260px)_1fr] md:gap-12 items-center mb-6">
       <div class="mx-auto md:mx-0 w-48 sm:w-56 md:w-full">
-        <img
-          src={`${base}book-cover.png`}
+        <!-- Shown at 192-260 CSS px wide; 520w covers 2x and most 3x phones. -->
+        <Image
+          src={coverSource}
           alt={`Cover of «${book_title}» by ${author}`}
-          class="w-full rounded-lg shadow-2xl ring-1 ring-black/10 dark:ring-white/10"
-          width="260"
+          class="w-full h-auto rounded-lg shadow-2xl ring-1 ring-black/10 dark:ring-white/10"
+          width={260}
+          widths={[260, 520]}
+          sizes="(min-width: 768px) 260px, (min-width: 640px) 224px, 192px"
+          format="webp"
           loading="eager"
+          decoding="async"
+          fetchpriority="high"
         />
       </div>
 

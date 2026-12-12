@@ -491,19 +491,46 @@ const githubPath =
     const searchResults = document.getElementById('searchResults') as HTMLDivElement;
     const searchResultsContent = document.getElementById('searchResultsContent') as HTMLDivElement;
 
-    // The whole-book index is fetched once, on first use.
-    type SearchEntry = { s: string; l: string; p: number; uk: string; en: string };
+    // Search indexes (search-en.json, search-uk.json; see pages/search-[lang].json.ts)
+    // are fetched on first use, and only in the language the query is written in:
+    // the English text has no Cyrillic, so a Cyrillic query needs only the
+    // Ukrainian index and anything else only the English one. An index that is
+    // already loaded is always searched.
+    type SearchLang = 'en' | 'uk';
+    type SearchEntry = { s: string; l: string; p: number; t: string };
     const siteBase = import.meta.env.BASE_URL;
-    let searchData: SearchEntry[] | null = null;
-    let searchDataPromise: Promise<SearchEntry[]> | null = null;
-    const loadSearchData = () => {
-      searchDataPromise ??= fetch(`${siteBase}search-index.json`)
-        .then((r) => (r.ok ? r.json() : []))
-        .catch(() => [])
-        .then((entries: SearchEntry[]) => (searchData = entries));
-      return searchDataPromise;
-    };
-    searchInput.addEventListener('focus', () => { loadSearchData(); }, { once: true });
+    const indexes: Partial<Record<SearchLang, SearchEntry[]>> = {};
+    const indexRequests: Partial<Record<SearchLang, Promise<SearchEntry[]>>> = {};
+
+    const queryLang = (query: string): SearchLang => (/[\u0400-\u04FF]/.test(query) ? 'uk' : 'en');
+
+    function loadIndex(lang: SearchLang): Promise<SearchEntry[]> {
+      indexRequests[lang] ??= fetch(`${siteBase}search-${lang}.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error(`search index: HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((entries: SearchEntry[]) => (indexes[lang] = entries))
+        .catch((err) => {
+          delete indexRequests[lang]; // let the next attempt retry
+          throw err;
+        });
+      return indexRequests[lang]!;
+    }
+
+    // The reading stop this page shows (e.g. part-1/chapter-3), if any: its
+    // matches are listed first.
+    const currentSlug = (() => {
+      const path = window.location.pathname;
+      const rel = path.startsWith(siteBase) ? path.slice(siteBase.length) : path;
+      return rel.replace(/\/index\.html$/, '').replace(/^\/+|\/+$/g, '');
+    })();
+
+    function showMessage(text: string) {
+      searchResultsContent.innerHTML = `
+        <div class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">${escapeHtml(text)}</div>`;
+      searchResults.classList.remove('hidden');
+    }
 
     let searchTimeout: number | null = null;
 
@@ -549,11 +576,15 @@ const githubPath =
         searchResults.classList.add('hidden');
         return;
       }
-      if (!searchData) {
-        searchResultsContent.innerHTML = `
-          <div class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">Searching…</div>`;
-        searchResults.classList.remove('hidden');
-        await loadSearchData();
+      const lang = queryLang(query);
+      if (!indexes[lang]) {
+        showMessage('Searching…');
+        try {
+          await loadIndex(lang);
+        } catch {
+          showMessage('Search could not load. Check your connection and try again.');
+          return;
+        }
         if (searchInput.value !== query) return; // superseded while loading
       }
 
@@ -566,20 +597,27 @@ const githubPath =
         snippet: string;
       }> = [];
 
-      for (const entry of searchData || []) {
-        const href = `${siteBase}${entry.s}/#page-${entry.p}`;
-        for (const language of ['en', 'uk'] as const) {
-          const text = entry[language];
-          if (text && text.toLowerCase().includes(lowerQuery)) {
-            results.push({
-              href,
-              label: entry.l,
-              pageNumber: entry.p,
-              language,
-              snippet: getSnippet(text, query),
-            });
-          }
-        }
+      // Matches on the page being read come first, then the rest of the book in
+      // reading order; on the same source page, English before Ukrainian.
+      const ranked: Array<{ entry: SearchEntry; order: number; language: SearchLang }> = [];
+      for (const language of ['en', 'uk'] as const) {
+        (indexes[language] || []).forEach((entry, order) => {
+          if (entry.t.toLowerCase().includes(lowerQuery)) ranked.push({ entry, order, language });
+        });
+      }
+      const here = (r: { entry: SearchEntry }) => (r.entry.s === currentSlug ? 0 : 1);
+      ranked.sort(
+        (a, b) =>
+          here(a) - here(b) || a.order - b.order || (a.language === 'en' ? -1 : 1)
+      );
+      for (const { entry, language } of ranked) {
+        results.push({
+          href: `${siteBase}${entry.s}/#page-${entry.p}`,
+          label: entry.l,
+          pageNumber: entry.p,
+          language,
+          snippet: getSnippet(entry.t, query),
+        });
       }
 
       // Display results
@@ -635,6 +673,10 @@ const githubPath =
         clearBtn.classList.add('hidden');
         searchResults.classList.add('hidden');
       }
+
+      // Start fetching the index from the first keystroke, ahead of the debounce,
+      // so it is usually ready by the time the reader has typed a word.
+      if (query.trim()) loadIndex(queryLang(query)).catch(() => {});
 
       // Debounce search
       if (searchTimeout) clearTimeout(searchTimeout);

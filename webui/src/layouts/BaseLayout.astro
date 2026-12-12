@@ -1,6 +1,14 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
 import Footer from '../components/Footer.astro';
+// The full-size cover stays in public/ for the share card and the PDF/EPUB tools.
+// Pages only ever load resized WebP copies made from it at build time.
+import coverSource from '../../public/book-cover.png';
+// Fonts every page renders in its first paint (the header): fetch them with the CSS.
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import interCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -17,6 +25,10 @@ const {
 const base = import.meta.env.BASE_URL;
 const site = import.meta.env.SITE || 'https://vredchenko.github.io';
 const coverUrl = `${site.replace(/\/$/, '')}${base}book-cover.png`;
+
+// The page backdrop shows the cover through a 96.5%-opaque wash, so a small,
+// soft copy is indistinguishable from the 1.3 MB original.
+const backdrop = await getImage({ src: coverSource, width: 160, format: 'webp', quality: 60 });
 ---
 
 <!DOCTYPE html>
@@ -24,7 +36,7 @@ const coverUrl = `${site.replace(/\/$/, '')}${base}book-cover.png`;
   lang="en"
   data-lang-mode="en"
   data-notes="off"
-  style={`--book-cover-url: url("${base}book-cover.png")`}
+  style={`--book-cover-url: url("${backdrop.src}")`}
 >
   <head>
     <meta charset="UTF-8" />
@@ -43,17 +55,9 @@ const coverUrl = `${site.replace(/\/$/, '')}${base}book-cover.png`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={coverUrl} />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Inter for UI and headings -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <!-- Noto Serif for both Ukrainian and English (excellent Cyrillic + Latin support) -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-    <!-- PT Serif as alternative (designed for Cyrillic) -->
-    <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-    <!-- Merriweather as alternative (classic serif with Cyrillic) -->
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <!-- Fonts are self-hosted (src/styles/fonts.css); no third-party requests. -->
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interCyrillic} as="font" type="font/woff2" crossorigin />
 
     <script is:inline>
       // Apply saved preferences before first paint (no flash of wrong mode)
