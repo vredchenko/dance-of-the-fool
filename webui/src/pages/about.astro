@@ -231,7 +231,9 @@ const prose = 'text-gray-700 dark:text-gray-300 leading-relaxed space-y-4';
           Why share it at all: so that readers without Ukrainian can meet this book, and to
           show in the open what machine translation of a novel gets right and wrong. The source
           text, the translation, the notes and the tools are all in the
-          <a href={repo.home} {...ext} class={link}>repository ↗</a>.
+          <a href={repo.home} {...ext} class={link}>repository ↗</a>, and questions about the
+          method are welcome in
+          <a href={repo.discussionCategories.method} {...ext} class={link}>its own discussion category ↗</a>.
         </p>
       </div>
     </section>
@@ -251,12 +253,19 @@ const prose = 'text-gray-700 dark:text-gray-300 leading-relaxed space-y-4';
           <dt class="font-semibold text-gray-900 dark:text-white">Public questions</dt>
           <dd class="mb-3 sm:mb-0">
             <a href={repo.discussions} {...ext} class={link}>GitHub Discussions ↗</a>
+            <span class="block text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+              <a href={repo.discussionCategories.story} {...ext} class={link}>the story (spoilers)</a>
+              <span class="mx-1">·</span>
+              <a href={repo.discussionCategories.method} {...ext} class={link}>the translation method</a>
+            </span>
           </dd>
 
           <dt class="font-semibold text-gray-900 dark:text-white">Corrections</dt>
           <dd class="mb-3 sm:mb-0">
-            <a href={repo.newIssue} {...ext} class={link}>Open an issue ↗</a>
-            <span class="text-sm text-gray-500 dark:text-gray-400">quote the passage and give the page number</span>
+            <a href={repo.discussionCategories.corrections} {...ext} class={link}>Corrections in Discussions ↗</a>
+            <span class="text-gray-400 dark:text-gray-500 mx-1">or</span>
+            <a href={repo.newIssue} {...ext} class={link}>open an issue ↗</a>
+            <span class="block text-sm text-gray-500 dark:text-gray-400 mt-0.5">quote the passage and give the page number</span>
           </dd>
 
           <dt class="font-semibold text-gray-900 dark:text-white">Private</dt>
