@@ -1,6 +1,6 @@
 [project]
 name = "dance-of-the-fool"
-version = "2.4.0"
+version = "2.5.0"
 description = "Tooling and pipeline for an English fan translation of the novel 'The Dance of the Fool' (PDF/EPUB processing, output generation, web reader)"
 readme = "README.md"
 authors = [
@@ -30,6 +30,8 @@ epub-tools = [
 export-tools = [
     "reportlab>=4.0.0",      # PDF generation
     "ebooklib>=0.18",        # EPUB generation
+    "pyphen>=0.14",          # Hyphenation for justified PDF text
+    "pillow>=10.0.0",        # Cover compression (also a reportlab dependency)
 ]
 
 # Development tools

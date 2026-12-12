@@ -56,7 +56,9 @@ jobs:
       - name: Install build dependencies
         run: |
           python3 -m pip install --upgrade pip
-          pip install reportlab ebooklib
+          # Same versions as uv.lock. ebooklib 0.21 writes every EPUB entry
+          # uncompressed (about +35% file size), so do not float to latest.
+          pip install reportlab==4.4.4 ebooklib==0.20 pyphen==0.19.0 pillow==12.0.0
           sudo apt-get update
           sudo apt-get install -y fonts-dejavu fonts-dejavu-core
 
@@ -67,8 +69,13 @@ jobs:
           cache: npm
           cache-dependency-path: webui/package-lock.json
 
+      # Stops the release if the markup breaks the convention, or if the book model
+      # the PDF and EPUB are built from has a missing chapter or a lost note: the
+      # files would still build, but their contents and bookmarks would be wrong.
       - name: Check book structure
-        run: python3 tools/check-structure.py
+        run: |
+          python3 tools/check-structure.py
+          python3 tools/book_structure.py --strict
 
       - name: Build PDF exports
         run: |
@@ -80,6 +87,17 @@ jobs:
         run: |
           python3 tools/generate-epub.py --output "release/dance-of-the-fool.epub"
           python3 tools/generate-epub.py --output "release/dance-of-the-fool-annotated.epub" --include-uncertainties
+
+      - name: Check EPUBs with EPUBCheck
+        run: |
+          # The PyPI package bundles the EPUBCheck jar; Java is preinstalled on the runner.
+          pip install epubcheck==5.4.0
+          JAR="$(python3 -c 'import epubcheck, os; print(os.path.join(os.path.dirname(epubcheck.__file__), "epubcheck.jar"))')"
+          for f in release/*.epub; do
+            echo "::group::EPUBCheck $f"
+            java -jar "$JAR" "$f"
+            echo "::endgroup::"
+          done
 
       - name: Build web bundle
         working-directory: webui

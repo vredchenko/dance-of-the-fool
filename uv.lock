@@ -355,7 +355,7 @@ wheels = [
 
 [[package]]
 name = "dance-of-the-fool"
-version = "0.1.0"
+version = "2.5.0"
 source = { editable = "." }
 
 [package.optional-dependencies]
@@ -364,8 +364,10 @@ all = [
     { name = "lxml" },
     { name = "pdfplumber" },
     { name = "pikepdf" },
+    { name = "pillow" },
     { name = "pymupdf" },
     { name = "pypdf" },
+    { name = "pyphen" },
     { name = "reportlab" },
 ]
 dev = [
@@ -381,6 +383,8 @@ epub-tools = [
 ]
 export-tools = [
     { name = "ebooklib" },
+    { name = "pillow" },
+    { name = "pyphen" },
     { name = "reportlab" },
 ]
 pdf-tools = [
@@ -400,8 +404,10 @@ requires-dist = [
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.7.0" },
     { name = "pdfplumber", marker = "extra == 'pdf-tools'", specifier = ">=0.11.0" },
     { name = "pikepdf", marker = "extra == 'pdf-tools'", specifier = ">=8.0.0" },
+    { name = "pillow", marker = "extra == 'export-tools'", specifier = ">=10.0.0" },
     { name = "pymupdf", marker = "extra == 'pdf-tools'", specifier = ">=1.23.0" },
     { name = "pypdf", marker = "extra == 'pdf-tools'", specifier = ">=4.0.0" },
+    { name = "pyphen", marker = "extra == 'export-tools'", specifier = ">=0.14" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.4.0" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=4.1.0" },
     { name = "reportlab", marker = "extra == 'export-tools'", specifier = ">=4.0.0" },
@@ -843,6 +849,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/cc/87/79b9aa6d7f58959c821fb3d6e679ad288d17773c5ef59c69889bb1d3af53/pypdfium2-5.0.0-py3-none-win32.whl", hash = "sha256:aafb55d57f03c8cf482557ed421d40aed943cd563628a3df8515f301725f8e49", size = 2986180, upload-time = "2025-10-26T13:31:36.633Z" },
     { url = "https://files.pythonhosted.org/packages/21/46/21de463f575a85dc8973fdf89f7a103d09da553e896161536d7cc73950fd/pypdfium2-5.0.0-py3-none-win_amd64.whl", hash = "sha256:de2201d4e9e423779d2e3b2c2368591d6826153a009146eaa105b501a213b299", size = 3094011, upload-time = "2025-10-26T13:31:38.341Z" },
     { url = "https://files.pythonhosted.org/packages/ae/43/2b0607ef7f16d63fbe00de728151a090397ef5b3b9147b4aefe975d17106/pypdfium2-5.0.0-py3-none-win_arm64.whl", hash = "sha256:0a2a473fe95802e7a5f4140f25e5cd036cf17f060f27ee2d28c3977206add763", size = 2939015, upload-time = "2025-10-26T13:31:40.531Z" },
+]
+
+[[package]]
+name = "pyphen"
+version = "0.19.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/41/1c/0d844a2bb7f33ac2d180efe6766a5151935e458bd19a175b8301bbf65f75/pyphen-0.19.0.tar.gz", hash = "sha256:6b20a4f6eb676f9ead6b76cca883a158f67dd99b167b0d05afffcc8085b03d55", size = 2118571, upload-time = "2026-11-30T12:41:31.292Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2d/e0/997d60c820c8eba47e16bbbe3d541122d78a8dc51b9cd734bc894a756165/pyphen-0.19.0-py3-none-any.whl", hash = "sha256:2e0551b3ac0073fdde50524d9a60f7a7489553790ab5e92d848b924ba800babb", size = 2093883, upload-time = "2026-11-30T12:41:29.562Z" },
 ]
 
 [[package]]
