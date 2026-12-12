@@ -1,6 +1,6 @@
 {
   "name": "dance-of-the-fool-translation",
-  "version": "2.4.0",
+  "version": "1.0.0",
   "description": "Translation proofreading interface for Танець недоумка",
   "type": "module",
   "scripts": {
