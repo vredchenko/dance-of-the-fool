@@ -17,6 +17,9 @@ REPO_ROOT = Path(__file__).parent.parent
 CHUNKS_DIR = REPO_ROOT / "book" / "originals" / "chunks"
 OUTPUT_DIR = REPO_ROOT / "book" / "translations" / "v1"
 
+# "Танець недоумка Частина 1 ... Частина 4 ДИСКЛЕЙМЕР" at the end of a page
+CONTENTS_LIST = re.compile(r'\s*Танець недоумка(?:\s+Частина \d)+\s+ДИСКЛЕЙМЕР\s*$')
+
 
 def format_ukrainian_text(text: str) -> str:
     """
@@ -33,6 +36,10 @@ def format_ukrainian_text(text: str) -> str:
 
     # Clean up multiple spaces
     text = re.sub(r' {2,}', ' ', text)
+
+    # Page 2 ends with the source's contents list run into the annotation;
+    # it is navigation, not text, so drop it.
+    text = CONTENTS_LIST.sub('', text)
 
     # Try to detect paragraph boundaries by looking for sentence endings
     # followed by capital letters or common paragraph starters
