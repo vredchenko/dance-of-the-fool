@@ -8,7 +8,8 @@
     "dev:full": "python3 ../tools/build-webui-data.py && astro dev",
     "prebuild": "python3 ../tools/build-webui-data.py",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test src/lib/feedback.test.js"
   },
   "dependencies": {
     "astro": "^4.0.0",

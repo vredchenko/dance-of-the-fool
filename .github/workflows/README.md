@@ -37,6 +37,12 @@ GitHub Pages (<https://vredchenko.github.io/dance-of-the-fool/>).
 Builds only the static webui bundle and uploads it as a 90-day artifact. Handy
 for previewing a build without deploying or cutting a release.
 
+## Repository variables
+
+| Variable | Used by | Purpose |
+|----------|---------|---------|
+| `CONTACT_EMAIL` | all three web builds | Address for the reader-feedback email option. Optional: without it the option is hidden. Set under *Settings → Secrets and variables → Actions → Variables*. |
+
 ## Local testing
 
 ```bash

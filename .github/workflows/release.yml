@@ -83,6 +83,8 @@ jobs:
         env:
           PUBLIC_COMMIT_SHA: ${{ github.sha }}
           PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          # Reader feedback: address for the email option (repository variable; optional)
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
         run: |
           npm ci
           # Root base path so the bundle is portable when served from a static host.

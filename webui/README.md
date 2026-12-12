@@ -10,6 +10,7 @@ Static website for proofreading the Ukrainian-to-English translation of "Тан�
 - **Keyboard navigation**: Use arrow keys to move between chunks
 - **Responsive design**: Works on desktop, tablet, and mobile
 - **Static generation**: Fast loading, works offline, easy to deploy
+- **Select-to-comment**: Select text, press *Comment*, and send a pre-filled GitHub issue or email, or copy the report (see below)
 
 ## Development
 
@@ -39,6 +40,28 @@ npm run build
 # Preview production build
 npm run preview
 ```
+
+### Reader feedback
+
+`src/components/Feedback.astro`, with the report logic in `src/lib/feedback.js`
+(tested by `npm test`). Selecting text in a reading column shows a *Comment*
+button: next to the selection with a mouse, at the bottom of the screen on touch
+screens. The form opens a pre-filled GitHub issue, a pre-filled email, or copies
+the report. Nothing is sent from the page itself.
+
+Each report carries the quote, the chapter, section and source page, a link back
+to the passage, the source file and line range, the reading mode, theme, text
+size and viewport, the site version and commit, and the time. Long quotes are
+trimmed in the middle to keep the addresses within what GitHub (about 8 KB) and
+mail apps (2 KB on Windows) accept; *Copy* is never trimmed.
+
+The link back has the form `chunk/05/?hl=<start>&hl_end=<end>&lang=uk#page-57`.
+Opening it highlights the passage, switching to side by side for Ukrainian
+quotes, and says so if the text has since changed.
+
+The email option appears only when the build has `CONTACT_EMAIL` set (the
+workflows read it from the repository variable of the same name). The address
+is written into the page reversed and assembled in the browser.
 
 ### Data Pipeline
 

@@ -56,7 +56,10 @@ const coverUrl = `${site.replace(/\/$/, '')}${base}book-cover.png`;
       if ((localStorage.getItem('theme') || 'light') === 'dark') {
         root.classList.add('dark');
       }
-      root.setAttribute('data-lang-mode', localStorage.getItem('readingMode') || 'en');
+      // A feedback link into the Ukrainian text (?lang=uk) opens side by side,
+      // without changing the saved preference.
+      const fromReport = new URLSearchParams(location.search).get('lang') === 'uk';
+      root.setAttribute('data-lang-mode', fromReport ? 'parallel' : localStorage.getItem('readingMode') || 'en');
       root.setAttribute('data-font-scale', localStorage.getItem('fontScale') || 'm');
       const savedFont = localStorage.getItem('readingFont');
       if (savedFont) root.style.setProperty('--reading-font', savedFont);
