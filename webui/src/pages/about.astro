@@ -1,0 +1,312 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import { repo, publisher, stores, maintainer } from '../config/links';
+
+const base = import.meta.env.BASE_URL;
+
+const sections = [
+  { id: 'book', label: 'The book' },
+  { id: 'author', label: 'The author' },
+  { id: 'publisher', label: 'Publisher and where to buy' },
+  { id: 'method', label: 'How this translation was made' },
+  { id: 'contact', label: 'Get in touch' },
+];
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const link = 'text-blue-600 dark:text-blue-400 hover:underline';
+const h2 = 'text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-24';
+const prose = 'text-gray-700 dark:text-gray-300 leading-relaxed space-y-4';
+---
+
+<BaseLayout
+  title="About — The Dance of the Fool"
+  description="What «Танець недоумка» (The Dance of the Fool) is, who wrote and published it, how this unofficial English translation was made, and how to get in touch."
+>
+  <Header />
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <header class="mb-10">
+      <p class="text-sm uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold mb-2">About</p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white leading-tight">
+        The book, the translation, and who to ask
+      </h1>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+        An unofficial, non-commercial English translation of a Ukrainian science-fiction
+        novel. It is not affiliated with or endorsed by the author or the publisher.
+      </p>
+
+      <nav aria-label="On this page" class="mt-6">
+        <ol class="flex flex-wrap gap-2 text-sm">
+          {sections.map((s, i) => (
+            <li>
+              <a
+                href={`#${s.id}`}
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 hover:border-blue-500 hover:text-blue-600 dark:hover:border-blue-400 dark:hover:text-blue-400 transition-colors"
+              >
+                <span class="text-gray-400 dark:text-gray-500 tabular-nums">{i + 1}</span>
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </header>
+
+    <!-- 1. The book -->
+    <section id="book" class="mb-14 scroll-mt-24" aria-labelledby="book-h">
+      <h2 id="book-h" class={h2}>The book</h2>
+      <div class="grid gap-6 sm:grid-cols-[9rem_1fr] items-start">
+        <figure class="w-32 sm:w-36">
+          <img
+            src={`${base}book-cover.png`}
+            alt="Cover of «Танець недоумка» by Ілларіон Павлюк"
+            class="w-full rounded shadow-lg ring-1 ring-black/10 dark:ring-white/10"
+            width="144"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="mt-2 text-xs text-gray-500 dark:text-gray-400 leading-snug">
+            Cover art © {publisher.nameLatin}
+          </figcaption>
+        </figure>
+
+        <div class={prose}>
+          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+            <dt class="text-gray-500 dark:text-gray-400">Title</dt>
+            <dd><span lang="uk"><em>Танець недоумка</em></span> (<em>Tanets nedoumka</em>), <em>The Dance of the Fool</em></dd>
+            <dt class="text-gray-500 dark:text-gray-400">Author</dt>
+            <dd>Illarion Pavliuk (<span lang="uk">Ілларіон Павлюк</span>)</dd>
+            <dt class="text-gray-500 dark:text-gray-400">Publisher</dt>
+            <dd>{publisher.nameLatin} (<span lang="uk">{publisher.nameCyrillic}</span>), Lviv, 2019</dd>
+            <dt class="text-gray-500 dark:text-gray-400">ISBN</dt>
+            <dd class="tabular-nums">978-617-679-720-3</dd>
+            <dt class="text-gray-500 dark:text-gray-400">Genre</dt>
+            <dd>Science fiction, psychological thriller</dd>
+          </dl>
+
+          <blockquote class="border-l-4 border-gray-300 dark:border-gray-600 pl-4 font-serif text-[1.05rem]">
+            <p>
+              Space biologist Gil, a veteran of more than a few military operations, is going
+              through a bad patch: no job, no money, a family on the edge of divorce, and a high
+              chance of a hereditary genetic disease in which a quick death is about the best
+              ending on offer. Then, out of nowhere, comes a job offer that seems to solve
+              everything at once: a scientific expedition to a distant planet. Good money,
+              medical cover, minimal risk. Will a decision driven by fear turn out to be the
+              right one? And are the risks really so minimal on the distant, strange planet
+              Ix-Chel?
+            </p>
+          </blockquote>
+          <p class="text-xs text-gray-500 dark:text-gray-400 -mt-2">The publisher's description, translated.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The author -->
+    <section id="author" class="mb-14 scroll-mt-24" aria-labelledby="author-h">
+      <h2 id="author-h" class={h2}>The author</h2>
+      <div class={prose}>
+        <p>
+          <strong class="text-gray-900 dark:text-white">Illarion Pavliuk</strong>
+          (<span lang="uk">Ілларіон Павлюк</span>) is a Ukrainian writer and an officer of the
+          Armed Forces of Ukraine. His best-selling novels include
+          <span lang="uk"><em>Книга Еміля</em></span> (<em>Emil’s Book</em>),
+          <span lang="uk"><em>Я бачу, вас цікавить пітьма</em></span>
+          (<em>I See You Are Interested in the Dark</em>),
+          <span lang="uk"><em>Танець недоумка</em></span> (<em>The Dance of the Fool</em>) and
+          <span lang="uk"><em>Білий попіл</em></span> (<em>White Ash</em>).
+        </p>
+        <p>
+          For news about him and his work, start at his page on the publisher’s site. This
+          project has no contact with the author and does not list personal channels for him.
+        </p>
+        <p>
+          <a href={publisher.authorPage} {...ext} class={`${link} font-medium`}>
+            Illarion Pavliuk at {publisher.nameLatin} ↗
+          </a>
+          <span class="text-sm text-gray-500 dark:text-gray-400">(in Ukrainian)</span>
+        </p>
+        <p class="text-xs text-gray-500 dark:text-gray-400">
+          English titles are given as literal translations.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Publisher and where to buy -->
+    <section id="publisher" class="mb-14 scroll-mt-24" aria-labelledby="publisher-h">
+      <h2 id="publisher-h" class={h2}>Publisher and where to buy</h2>
+      <div class={prose}>
+        <p>
+          The novel is published in Ukrainian by
+          <a href={publisher.home} {...ext} class={link}>{publisher.nameLatin}</a>
+          (<span lang="uk">{publisher.nameCyrillic}</span>) in Lviv. If you enjoy this
+          translation, buy the original: it is the only part of this project that pays the author.
+        </p>
+
+        <ul class="grid gap-3 sm:grid-cols-2">
+          <li>
+            <a href={stores.oldLion} {...ext} class="block h-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/60 p-4 hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
+              <span class="font-semibold text-gray-900 dark:text-white">{publisher.nameLatin} ↗</span>
+              <span class="block text-sm text-gray-500 dark:text-gray-400">Paper and e-book, from the publisher</span>
+            </a>
+          </li>
+          <li>
+            <a href={stores.yakaboo} {...ext} class="block h-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/60 p-4 hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
+              <span class="font-semibold text-gray-900 dark:text-white">Yakaboo ↗</span>
+              <span class="block text-sm text-gray-500 dark:text-gray-400">Ukrainian online bookshop</span>
+            </a>
+          </li>
+          <li>
+            <a href={stores.abukAudiobook} {...ext} class="block h-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/60 p-4 hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
+              <span class="font-semibold text-gray-900 dark:text-white">ABUK ↗</span>
+              <span class="block text-sm text-gray-500 dark:text-gray-400">Audiobook, in Ukrainian</span>
+            </a>
+          </li>
+          <li>
+            <a href={stores.goodreads} {...ext} class="block h-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/60 p-4 hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
+              <span class="font-semibold text-gray-900 dark:text-white">Goodreads ↗</span>
+              <span class="block text-sm text-gray-500 dark:text-gray-400">Ratings and reviews</span>
+            </a>
+          </li>
+        </ul>
+
+        <p>
+          As far as I know there is no published English edition. Translation rights,
+          including English, belong to the publisher, and its rights team is the right
+          contact for any licensing question:
+          <a href={publisher.foreignRights} {...ext} class={link}>Foreign rights at {publisher.nameLatin} ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. How this translation was made -->
+    <section id="method" class="mb-14 scroll-mt-24" aria-labelledby="method-h">
+      <h2 id="method-h" class={h2}>How this translation was made</h2>
+      <div class={prose}>
+        <p>
+          <strong class="text-gray-900 dark:text-white">This is a machine translation.</strong>
+          The English text was written by Claude, an AI model made by Anthropic, working
+          through Claude Code in November 2025. I chose the book and set up the process; I did
+          not write the English sentences.
+        </p>
+        <p>
+          The model worked through the Ukrainian text twelve pages at a time, 39 passes in all,
+          keeping the paragraph breaks and the page numbers of the edition used, so every
+          English page can sit beside its original. Switch to <em>Parallel</em> in the
+          settings menu to read them side by side.
+        </p>
+        <p>
+          Wherever the model was unsure (an invented term, a pun, a cultural reference, an
+          ambiguous pronoun) it wrote a translator’s note: the original wording, the question,
+          and the choice it made. There are several hundred. Turn them on or off in the settings
+          menu; the annotated PDF and EPUB include them.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/60 p-4">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Done by a person</h3>
+            <ul class="list-disc pl-5 space-y-1 text-sm">
+              <li>Chose the book and the edition.</li>
+              <li>Set up the process the model followed, including the notes.</li>
+              <li>Reviewed the tools and this site before they went live.</li>
+            </ul>
+          </div>
+          <div class="rounded-lg border border-amber-300 dark:border-amber-700/70 bg-amber-50/80 dark:bg-amber-900/20 p-4">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Not yet done by a person</h3>
+            <ul class="list-disc pl-5 space-y-1 text-sm">
+              <li>Read the English text end to end against the original.</li>
+              <li>Edited the English text, or reviewed the translator’s notes.</li>
+              <li>Any work by a professional translator.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p>
+          So read it as a careful first draft: close to the original in substance, stiff in
+          places, with the occasional inconsistent name or term. If a sentence reads wrong, the
+          Ukrainian is one switch away, and corrections are welcome
+          (<a href="#contact" class={link}>see below</a>).
+        </p>
+        <p>
+          Why share it at all: so that readers without Ukrainian can meet this book, and to
+          show in the open what machine translation of a novel gets right and wrong. The source
+          text, the translation, the notes and the tools are all in the
+          <a href={repo.home} {...ext} class={link}>repository ↗</a>, and questions about the
+          method are welcome in
+          <a href={repo.discussionCategories.method} {...ext} class={link}>its own discussion category ↗</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Get in touch -->
+    <section id="contact" class="mb-6 scroll-mt-24" aria-labelledby="contact-h">
+      <h2 id="contact-h" class={h2}>Get in touch</h2>
+      <div class={prose}>
+        <p>
+          This is a one-person, non-commercial project. I am glad to talk about the story
+          (mark your spoilers) or about how the translation was produced. I am not the author
+          or the publisher and cannot speak for them; for rights and licensing, please contact
+          <a href={publisher.foreignRights} {...ext} class={link}>{publisher.nameLatin}</a>.
+        </p>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-x-4 gap-y-1 sm:gap-y-3">
+          <dt class="font-semibold text-gray-900 dark:text-white">Public questions</dt>
+          <dd class="mb-3 sm:mb-0">
+            <a href={repo.discussions} {...ext} class={link}>GitHub Discussions ↗</a>
+            <span class="block text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+              <a href={repo.discussionCategories.story} {...ext} class={link}>the story (spoilers)</a>
+              <span class="mx-1">·</span>
+              <a href={repo.discussionCategories.method} {...ext} class={link}>the translation method</a>
+            </span>
+          </dd>
+
+          <dt class="font-semibold text-gray-900 dark:text-white">Corrections</dt>
+          <dd class="mb-3 sm:mb-0">
+            <a href={repo.discussionCategories.corrections} {...ext} class={link}>Corrections in Discussions ↗</a>
+            <span class="text-gray-400 dark:text-gray-500 mx-1">or</span>
+            <a href={repo.newIssue} {...ext} class={link}>open an issue ↗</a>
+            <span class="block text-sm text-gray-500 dark:text-gray-400 mt-0.5">quote the passage and give the page number</span>
+          </dd>
+
+          <dt class="font-semibold text-gray-900 dark:text-white">Private</dt>
+          <dd class="mb-3 sm:mb-0">
+            <a
+              id="contactEmail"
+              href="#contact"
+              data-r={maintainer.emailReversed.join('|')}
+              class={link}
+            >email</a><noscript><span class="text-sm text-gray-500 dark:text-gray-400"> (turn on JavaScript to see the address)</span></noscript>
+            <span class="text-gray-400 dark:text-gray-500 mx-1">·</span>
+            <a href={maintainer.linkedin} {...ext} class={link}>LinkedIn ↗</a>
+            <span class="text-gray-400 dark:text-gray-500 mx-1">·</span>
+            <a href={maintainer.github} {...ext} class={link}>GitHub {maintainer.githubHandle} ↗</a>
+          </dd>
+
+          <dt class="font-semibold text-gray-900 dark:text-white">Elsewhere</dt>
+          <dd>
+            <a href={maintainer.site} {...ext} class={link}>{maintainer.siteLabel} ↗</a>
+            <span class="text-sm text-gray-500 dark:text-gray-400">what else I build</span>
+          </dd>
+        </dl>
+
+        <p>I read everything; replies can be slow.</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+          If you hold rights in the novel and want anything here changed or taken down, email
+          me and it will be done promptly.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Assemble the email address in the browser so it never appears whole in the HTML.
+    const el = document.getElementById('contactEmail') as HTMLAnchorElement | null;
+    const parts = el?.dataset.r?.split('|');
+    if (el && parts?.length === 2) {
+      const [domain, user] = parts.map((p) => [...p].reverse().join(''));
+      const address = `${user}@${domain}`;
+      el.href = `mailto:${address}`;
+      el.textContent = address;
+    }
+  </script>
+</BaseLayout>

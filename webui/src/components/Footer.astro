@@ -1,8 +1,10 @@
 ---
-// Build metadata (set during CI). Fall back to the public repo when developing locally.
+import { repoUrl, publisher, stores, maintainer } from '../config/links';
+
+// Build metadata (set during CI).
 const commitSha = import.meta.env.PUBLIC_COMMIT_SHA;
-const repoUrl = import.meta.env.PUBLIC_REPO_URL || 'https://github.com/vredchenko/dance-of-the-fool';
 const shaShort = commitSha ? commitSha.substring(0, 7) : null;
+const base = import.meta.env.BASE_URL;
 ---
 
 <footer class="reader-lede mt-16 border-t border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-gray-900/60 backdrop-blur-sm">
@@ -13,11 +15,19 @@ const shaShort = commitSha ? commitSha.substring(0, 7) : null;
         <h3 class="font-semibold text-gray-900 dark:text-white mb-2">About this translation</h3>
         <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
           An unofficial, non-commercial English fan translation of
-          <em>Танець недоумка</em> by Ілларіон Павлюк. Not affiliated with or
+          <em lang="uk">Танець недоумка</em> by Illarion Pavliuk. Not affiliated with or
           endorsed by the author or publisher. All rights to the original novel
-          belong to the author and
-          <span class="whitespace-nowrap">Видавництво Старого Лева</span>.
+          belong to the author and {publisher.nameLatin}
+          (<span lang="uk" class="whitespace-nowrap">{publisher.nameCyrillic}</span>).
         </p>
+        <ul class="mt-3 space-y-1">
+          <li>
+            <a href={`${base}about/`} class="text-blue-600 dark:text-blue-400 hover:underline">About the book and the translation</a>
+          </li>
+          <li>
+            <a href={`${base}about/#contact`} class="font-medium text-blue-600 dark:text-blue-400 hover:underline">Get in touch</a>
+          </li>
+        </ul>
       </div>
 
       <!-- Support the author -->
@@ -26,15 +36,15 @@ const shaShort = commitSha ? commitSha.substring(0, 7) : null;
         <p class="text-gray-600 dark:text-gray-400 mb-2">If you enjoy the story, buy the original:</p>
         <ul class="space-y-1">
           <li>
-            <a href="https://starylev.com.ua/tanec-nedoumka" target="_blank" rel="noopener noreferrer"
-               class="text-blue-600 dark:text-blue-400 hover:underline">Старий Лев ↗</a>
+            <a href={stores.oldLion} target="_blank" rel="noopener noreferrer"
+               class="text-blue-600 dark:text-blue-400 hover:underline">{publisher.nameLatin} ↗</a>
           </li>
           <li>
-            <a href="https://www.yakaboo.ua/ua/tanec-nedoumka.html" target="_blank" rel="noopener noreferrer"
+            <a href={stores.yakaboo} target="_blank" rel="noopener noreferrer"
                class="text-blue-600 dark:text-blue-400 hover:underline">Yakaboo ↗</a>
           </li>
           <li>
-            <a href="https://www.goodreads.com/book/show/49447405" target="_blank" rel="noopener noreferrer"
+            <a href={stores.goodreads} target="_blank" rel="noopener noreferrer"
                class="text-blue-600 dark:text-blue-400 hover:underline">Goodreads ↗</a>
           </li>
         </ul>
@@ -82,6 +92,10 @@ const shaShort = commitSha ? commitSha.substring(0, 7) : null;
           <li>
             <a href={`${repoUrl}/blob/main/LICENSE-CODE`} target="_blank" rel="noopener noreferrer"
                class="text-blue-600 dark:text-blue-400 hover:underline">Code: MIT License ↗</a>
+          </li>
+          <li>
+            <a href={maintainer.site} target="_blank" rel="noopener noreferrer"
+               class="text-blue-600 dark:text-blue-400 hover:underline">{maintainer.siteLabel} ↗</a>
           </li>
           {shaShort && (
             <li>
