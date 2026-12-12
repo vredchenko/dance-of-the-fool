@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#2563eb"/>
-  <text x="50" y="70" font-size="60" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-weight="bold">T</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>The Dance of the Fool</title><rect width="100" height="100" rx="22" fill="#262523"/><circle cx="42" cy="58" r="34" fill="#DE8556" fill-opacity=".22"/><circle cx="42" cy="58" r="21" fill="#DE8556"/><path d="M60 40L80 20" stroke="#ECE4D6" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/><circle cx="80" cy="20" r="6" fill="#ECE4D6"/></svg>

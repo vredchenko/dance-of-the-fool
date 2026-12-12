@@ -1,6 +1,7 @@
 ---
 import ReadingPage from '../../components/ReadingPage.astro';
 import { readingOrder, type Stop } from '../../lib/book';
+import { plateFor, plateSrc } from '../../lib/plates';
 
 export function getStaticPaths() {
   return readingOrder
@@ -16,14 +17,29 @@ const chapter = stop.chapter!;
 const part = stop.part!;
 const opensPart = chapter.number === 1;
 const partHref = `${import.meta.env.BASE_URL}#part-${part.number}`;
+const plate = plateFor(part.number, chapter.number);
 ---
 
-<ReadingPage stop={stop} title={`${stop.label} — The Dance of the Fool`}>
+<ReadingPage stop={stop} title={`${stop.label} — The Dance of the Fool`} dropCap>
   <header slot="heading" class="chapter-head">
+    {plate && (
+      <figure class="chapter-plate">
+        <img
+          src={plateSrc(import.meta.env.BASE_URL, plate)}
+          alt={plate.alt}
+          width="1200"
+          height="800"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <figcaption>{plate.title}</figcaption>
+      </figure>
+    )}
     {opensPart ? (
       <div class="part-head">
         <p class="part-kicker">Part {part.number}</p>
         <p class="part-title">{part.title}</p>
+        <span class="part-rule" aria-hidden="true"></span>
       </div>
     ) : (
       <p class="chapter-kicker">

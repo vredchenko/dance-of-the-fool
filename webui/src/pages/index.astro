@@ -2,11 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import BookIndex from '../components/BookIndex.astro';
-import { Image } from 'astro:assets';
-import coverSource from '../../public/book-cover.png';
 import { book, parts, frontMatter, backMatter, href, chapters } from '../lib/book';
+import { heroPlate, plateSrc } from '../lib/plates';
 
 const { book_title, author, total_pages } = book;
+const base = import.meta.env.BASE_URL;
+// The data carries both scripts ("Танець недоумка / The Dance of the Fool"); the
+// hero sets the English title large and the Ukrainian one beneath it.
+const [ukTitle] = book_title.split(' / ');
+const authorLatin = author.split(' / ').pop();
 ---
 
 <BaseLayout title={`${book_title} — The Dance of the Fool`}>
@@ -14,36 +18,32 @@ const { book_title, author, total_pages } = book;
   <Header />
 
   <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-    <!-- Hero -->
-    <section class="grid gap-8 md:grid-cols-[minmax(0,260px)_1fr] md:gap-12 items-center mb-6">
-      <div class="mx-auto md:mx-0 w-48 sm:w-56 md:w-full">
-        <!-- Shown at 192-260 CSS px wide; 520w covers 2x and most 3x phones. -->
-        <Image
-          src={coverSource}
-          alt={`Cover of «${book_title}» by ${author}`}
-          class="w-full h-auto rounded-lg shadow-2xl ring-1 ring-black/10 dark:ring-white/10"
-          width={260}
-          widths={[260, 520]}
-          sizes="(min-width: 768px) 260px, (min-width: 640px) 224px, 192px"
-          format="webp"
-          loading="eager"
+    <!-- Hero: the poppy-seed plate beside the title -->
+    <section class="grid gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-12 items-center mb-8">
+      <figure class="chapter-plate !mb-0">
+        <img
+          src={plateSrc(base, heroPlate)}
+          alt={heroPlate.alt}
+          width="1200"
+          height="800"
           decoding="async"
           fetchpriority="high"
         />
-      </div>
+      </figure>
 
       <div class="text-center md:text-left">
-        <p class="text-sm uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold mb-2">
+        <p class="text-sm uppercase tracking-[0.24em] text-blue-600 dark:text-blue-400 font-bold mb-3">
           Unofficial English translation
         </p>
-        <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white leading-tight">
+        <h1 class="font-display text-5xl sm:text-6xl font-medium text-gray-900 dark:text-gray-50 leading-[1.02] text-balance">
           The Dance of the Fool
         </h1>
-        <p class="text-xl text-gray-600 dark:text-gray-300 mt-2">
-          {book_title} · {author}
+        <p class="font-display italic text-3xl text-gray-700 dark:text-gray-200 mt-3" lang="uk">{ukTitle}</p>
+        <p class="text-sm uppercase tracking-[0.18em] font-bold text-gray-500 dark:text-gray-400 mt-2">
+          by {authorLatin}
         </p>
 
-        <p class="text-gray-600 dark:text-gray-400 mt-5 leading-relaxed max-w-prose mx-auto md:mx-0">
+        <p class="text-gray-700 dark:text-gray-300 mt-5 leading-relaxed max-w-prose mx-auto md:mx-0">
           Space biologist Gil — a veteran of many off-world military operations — takes a
           job on a scientific expedition to the distant, strange planet Ix-Chel, hoping it
           will solve all his problems at once. It doesn't.
@@ -55,13 +55,13 @@ const { book_title, author, total_pages } = book;
         <div class="mt-6 flex flex-wrap gap-3 justify-center md:justify-start">
           <a
             href={href(frontMatter.slug)}
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-sm transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold tracking-wide shadow-sm transition-colors"
           >
-            📖 Start reading
+            Start reading
           </a>
           <a
             href="#contents"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 font-medium transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-800 font-bold tracking-wide transition-colors"
           >
             Contents
           </a>
@@ -84,7 +84,7 @@ const { book_title, author, total_pages } = book;
     <!-- Contents: parts and chapters -->
     <section id="contents" class="scroll-mt-20" aria-labelledby="contents-heading">
       <div class="flex items-baseline justify-between flex-wrap gap-3 mb-6">
-        <h2 id="contents-heading" class="text-xl font-bold text-gray-900 dark:text-white">Contents</h2>
+        <h2 id="contents-heading" class="font-display text-3xl font-medium text-gray-900 dark:text-white">Contents</h2>
         <form id="goToPage" class="flex items-center gap-2 text-sm">
           <label for="goToPageInput" class="text-gray-500 dark:text-gray-400">Go to page</label>
           <input
@@ -104,7 +104,7 @@ const { book_title, author, total_pages } = book;
         class="inline-flex items-baseline gap-3 mb-8 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
       >
         <span class="font-medium">{frontMatter.title}</span>
-        <span class="text-xs text-gray-400 dark:text-gray-500">p. {frontMatter.start_page}</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400">p. {frontMatter.start_page}</span>
       </a>
 
       <div class="space-y-10">
@@ -112,12 +112,12 @@ const { book_title, author, total_pages } = book;
           <section id={`part-${part.number}`} class="scroll-mt-20" aria-labelledby={`part-${part.number}-heading`}>
             <div class="flex items-baseline justify-between gap-4 mb-3 border-b border-gray-200 dark:border-gray-700 pb-2">
               <h3 id={`part-${part.number}-heading`} class="text-lg text-gray-900 dark:text-white">
-                <span class="block sm:inline text-xs uppercase tracking-widest font-semibold text-gray-500 dark:text-gray-400 sm:mr-2">
+                <span class="block sm:inline text-xs uppercase tracking-[0.24em] font-bold text-blue-600 dark:text-blue-400 sm:mr-2">
                   Part {part.number}
                 </span>
-                <span class="font-serif">{part.title}</span>
+                <span class="font-display text-2xl font-medium text-balance">{part.title}</span>
               </h3>
-              <span class="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap">
+              <span class="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
                 pp. {part.start_page}–{part.end_page}
               </span>
             </div>
@@ -129,10 +129,10 @@ const { book_title, author, total_pages } = book;
                     aria-label={`Part ${part.number}, Chapter ${chapter.number}, page ${chapter.start_page}`}
                     class="group flex flex-col items-center rounded-md py-2 border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/60 hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-sm transition-all"
                   >
-                    <span class="font-serif text-lg leading-tight text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                    <span class="font-display text-2xl font-medium leading-tight text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
                       {chapter.number}
                     </span>
-                    <span class="text-[0.65rem] text-gray-400 dark:text-gray-500">p. {chapter.start_page}</span>
+                    <span class="text-[0.65rem] text-gray-500 dark:text-gray-400">p. {chapter.start_page}</span>
                   </a>
                 </li>
               ))}
@@ -146,7 +146,7 @@ const { book_title, author, total_pages } = book;
         class="inline-flex items-baseline gap-3 mt-10 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
       >
         <span class="font-medium">{backMatter.title}</span>
-        <span class="text-xs text-gray-400 dark:text-gray-500">p. {backMatter.start_page}</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400">p. {backMatter.start_page}</span>
       </a>
     </section>
   </main>

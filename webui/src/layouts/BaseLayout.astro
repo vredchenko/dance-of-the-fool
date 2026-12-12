@@ -1,14 +1,10 @@
 ---
 import '../styles/fonts.css';
 import '../styles/global.css';
-import { getImage } from 'astro:assets';
 import Footer from '../components/Footer.astro';
-// The full-size cover stays in public/ for the share card and the PDF/EPUB tools.
-// Pages only ever load resized WebP copies made from it at build time.
-import coverSource from '../../public/book-cover.png';
 // Fonts every page renders in its first paint (the header): fetch them with the CSS.
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import interCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
+import arsenalLatin from '@fontsource/arsenal/files/arsenal-latin-400-normal.woff2?url';
+import cormorantCyrillic from '@fontsource-variable/cormorant/files/cormorant-cyrillic-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -24,46 +20,47 @@ const {
 // at the domain root locally and under /dance-of-the-fool/ on GitHub Pages.
 const base = import.meta.env.BASE_URL;
 const site = import.meta.env.SITE || 'https://vredchenko.github.io';
-const coverUrl = `${site.replace(/\/$/, '')}${base}book-cover.png`;
-
-// The page backdrop shows the cover through a 96.5%-opaque wash, so a small,
-// soft copy is indistinguishable from the 1.3 MB original.
-const backdrop = await getImage({ src: coverSource, width: 160, format: 'webp', quality: 60 });
+// Social card: public/og-card.jpg, rendered from public/plates/card.svg by
+// scripts/render-og-card.mjs. The publisher's cover is no longer the share image.
+const cardUrl = `${site.replace(/\/$/, '')}${base}og-card.jpg`;
+const cardAlt = 'The title The Dance of the Fool beside an ember sun, with a poppy seed at one end of a measured line.';
 ---
 
 <!DOCTYPE html>
-<html
-  lang="en"
-  data-lang-mode="en"
-  data-notes="off"
-  style={`--book-cover-url: url("${backdrop.src}")`}
->
+<html lang="en" data-lang-mode="en" data-notes="off">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="theme-color" content="#F2ECE1" />
 
     <!-- Social / Open Graph -->
     <meta property="og:type" content="book" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={coverUrl} />
+    <meta property="og:image" content={cardUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={cardAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={coverUrl} />
+    <meta name="twitter:image" content={cardUrl} />
+    <meta name="twitter:image:alt" content={cardAlt} />
 
     <!-- Fonts are self-hosted (src/styles/fonts.css); no third-party requests. -->
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interCyrillic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={arsenalLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={cormorantCyrillic} as="font" type="font/woff2" crossorigin />
 
     <script is:inline>
       // Apply saved preferences before first paint (no flash of wrong mode)
       const root = document.documentElement;
       if ((localStorage.getItem('theme') || 'light') === 'dark') {
         root.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#262523');
       }
       root.setAttribute('data-lang-mode', localStorage.getItem('readingMode') || 'en');
       root.setAttribute('data-font-scale', localStorage.getItem('fontScale') || 'm');
@@ -91,6 +88,7 @@ const backdrop = await getImage({ src: coverSource, width: 160, format: 'webp', 
           html.classList.add('dark');
           localStorage.setItem('theme', 'dark');
         }
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#F2ECE1' : '#262523');
       }
 
       // Attach to window for global access

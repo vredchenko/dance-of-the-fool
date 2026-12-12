@@ -3,42 +3,38 @@
 @tailwind utilities;
 
 @layer base {
+  /* Theme tokens (docs/design/IDENTITY.md). Every text pairing is AA on --bg
+     and --surface; raw ember (#DE8556) is AA on the dark theme only, so the
+     light theme's --accent is a burnt ember. */
   :root {
-    --bg: 250, 250, 250;
-    --text: 26, 26, 26;
+    --bg: #f2ece1;
+    --surface: #faf6ef;
+    --text: #2a2826;
+    --muted: #6a6157;
+    --accent: #a3461b;
+    --rule: #ddd3c3;
+    --ember: #de8556;
+    color-scheme: light;
   }
 
   .dark {
-    --bg: 26, 26, 26;
-    --text: 229, 229, 229;
+    --bg: #262523;
+    --surface: #33312e;
+    --text: #ece4d6;
+    --muted: #ada393;
+    --accent: #de8556;
+    --rule: #4a4744;
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-light-bg dark:bg-dark-bg text-gray-900 dark:text-gray-100;
+    background-color: var(--bg);
+    color: var(--text);
     @apply transition-colors duration-200;
-    /* Set on <html> by BaseLayout: a small WebP of the cover, not the full PNG. */
-    background-image: var(--book-cover-url, none);
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
   }
 
-  /* Semi-transparent overlay to ensure readability */
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(250, 250, 250, 0.965);
-    z-index: -1;
-    transition: background-color 200ms;
-  }
-
-  .dark body::before {
-    background: rgba(26, 26, 26, 0.965);
+  ::selection {
+    background: rgba(222, 133, 86, 0.32);
   }
 }
 
@@ -105,7 +101,7 @@
   .english-text h2,
   .english-text h3,
   .english-text h4 {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Arsenal', -apple-system, BlinkMacSystemFont, sans-serif;
     @apply font-semibold mb-3 mt-6;
   }
 
@@ -196,13 +192,10 @@
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.75rem;
-    color: rgba(0, 0, 0, 0.35);
-  }
-  .dark .page-marker {
-    color: rgba(255, 255, 255, 0.35);
+    color: var(--muted);
   }
   .page-marker-num {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Arsenal', sans-serif;
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -227,22 +220,16 @@
     margin-bottom: 0.75rem;
   }
   .lang-chip {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Arsenal', sans-serif;
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.5);
-  }
-  .dark .lang-chip {
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--muted);
   }
   .lang-meta {
     font-size: 0.7rem;
-    color: rgba(0, 0, 0, 0.35);
-  }
-  .dark .lang-meta {
-    color: rgba(255, 255, 255, 0.3);
+    color: var(--muted);
   }
 
   .ukrainian-text .empty-page {
@@ -278,14 +265,13 @@
   .translator-notes {
     margin: -0.25rem 0 1.25rem;
     padding: 0.15rem 0 0.15rem 0.9rem;
-    border-left: 2px solid rgba(180, 120, 20, 0.45);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    border-left: 2px solid rgba(222, 133, 86, 0.6);
+    font-family: 'Arsenal', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 0.8rem;
     line-height: 1.5;
     color: rgba(0, 0, 0, 0.62);
   }
   .dark .translator-notes {
-    border-left-color: rgba(230, 170, 60, 0.45);
     color: rgba(255, 255, 255, 0.62);
   }
   .translator-note + .translator-note {
@@ -297,10 +283,7 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(150, 95, 10, 0.9);
-  }
-  .dark .translator-notes .tn-head {
-    color: rgba(235, 180, 80, 0.9);
+    color: var(--accent);
   }
   .translator-notes .tn-page {
     margin-left: 0.35rem;
@@ -357,22 +340,13 @@
   /* ---- Parallel mode ---- */
   html[data-lang-mode='parallel'] .lang-col {
     @apply rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm;
-    background: #ffffff;
     padding: 1.25rem 1.5rem;
   }
   html[data-lang-mode='parallel'] .lang-uk {
-    background: #ffffff;
+    @apply bg-light-uk dark:bg-dark-uk;
   }
   html[data-lang-mode='parallel'] .lang-en {
-    background: #f8f9fa;
-  }
-  .dark html[data-lang-mode='parallel'] .lang-uk,
-  html.dark[data-lang-mode='parallel'] .lang-uk {
-    background: #2a2a2a;
-  }
-  .dark html[data-lang-mode='parallel'] .lang-en,
-  html.dark[data-lang-mode='parallel'] .lang-en {
-    background: #232323;
+    @apply bg-light-en dark:bg-dark-en;
   }
   html[data-lang-mode='parallel'] .page-spread {
     max-width: 100%;
@@ -412,49 +386,80 @@
     @apply bg-blue-600 text-white border-blue-600;
   }
 
-  /* ---- Chapter openings ---- */
+  /* ---- Chapter openings ----
+     Plate (when the chapter has one), kicker in Arsenal capitals, then the
+     part title and chapter number in Cormorant. */
   .chapter-head {
     text-align: center;
   }
+  .chapter-plate {
+    margin: 0 0 2.25rem;
+  }
+  .chapter-plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 2px;
+    background: #393836;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  .chapter-plate figcaption {
+    margin-top: 0.6rem;
+    font-family: 'Arsenal', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
   .part-head {
-    margin: 1rem 0 2.5rem;
+    margin: 0.5rem 0 2.25rem;
   }
   .part-kicker,
   .chapter-word {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
+    font-family: 'Arsenal', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    @apply text-gray-500 dark:text-gray-400;
+    color: var(--accent);
   }
   .part-title {
-    font-family: var(--reading-font, 'Noto Serif'), Georgia, serif;
-    font-size: 1.75rem;
-    line-height: 1.25;
-    margin-top: 0.5rem;
-    @apply text-gray-900 dark:text-white;
+    font-family: 'Cormorant', Georgia, serif;
+    font-size: clamp(2.25rem, 1.6rem + 2.5vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.05;
+    margin-top: 0.6rem;
+    text-wrap: balance;
+    color: var(--text);
+  }
+  .part-title + .part-rule {
+    display: block;
+    width: 4.5rem;
+    height: 1px;
+    margin: 1.5rem auto 0;
+    background: var(--ember);
   }
   .chapter-kicker {
-    font-size: 0.8rem;
+    font-family: 'Arsenal', sans-serif;
+    font-size: 0.85rem;
     margin-bottom: 1.25rem;
-    @apply text-gray-500 dark:text-gray-400;
+    color: var(--muted);
   }
   .chapter-kicker a:hover {
-    @apply text-blue-600 dark:text-blue-400;
+    color: var(--accent);
   }
   .chapter-title {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.1rem;
   }
   .chapter-numeral {
-    font-family: var(--reading-font, 'Noto Serif'), Georgia, serif;
-    font-size: 3rem;
+    font-family: 'Cormorant', Georgia, serif;
+    font-size: 4.5rem;
     line-height: 1;
     font-weight: 400;
-    @apply text-gray-900 dark:text-white;
+    color: var(--text);
   }
 
   /* ---- Previous / next chapter ---- */
@@ -489,10 +494,14 @@
     left: 0;
     height: 3px;
     width: 0%;
-    background: linear-gradient(to right, #2563eb, #7c3aed);
+    background: #c8693a;
     z-index: 60;
     transition: width 120ms linear;
     pointer-events: none;
+  }
+
+  .dark #reading-progress {
+    background: var(--ember);
   }
 
   /* ============================================================
@@ -625,7 +634,7 @@
     justify-content: center;
     gap: 0.125rem;
     min-height: 3.5rem;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Arsenal', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 0.6875rem;
     font-weight: 500;
     @apply text-gray-600 dark:text-gray-300;
@@ -635,7 +644,7 @@
     @apply bg-gray-100 dark:bg-gray-800;
   }
   .bar-item:focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid var(--accent);
     outline-offset: -2px;
   }
   .bar-item.is-disabled {
@@ -700,7 +709,7 @@ html[data-lang-mode='en'] .page-ref {
   display: inline;
   position: absolute;
   right: calc(100% + var(--ref-gap, 1.25rem));
-  font-family: 'Inter', sans-serif;
+  font-family: 'Arsenal', sans-serif;
   font-size: 0.66rem;
   font-weight: 500;
   font-style: normal;
@@ -729,6 +738,30 @@ html[data-lang-mode='en'] .english-text .scene-break .page-ref {
     --ref-gutter: 0.85rem;
     --ref-gap: 0.4rem;
   }
+}
+
+/* ---- Drop cap ----
+   English mode, chapter pages only: the first letter of the first paragraph a
+   reader sees, three lines deep in Cormorant. Pages whose English sits with the
+   neighbouring chapter, and blocks shown side by side only, are skipped. Sizes
+   are in ems of the reading text, worked out from Noto Serif's metrics (cap
+   height 0.714, line height 1.75) and Cormorant's (cap 0.625, ascent 0.924,
+   descent 0.287), so the cap's top meets the first line's capitals and its
+   baseline sits on the third line's. */
+html[data-lang-mode='en']
+  .has-drop-cap
+  .page-flow
+  > .page-spread:nth-child(1 of :not(.is-en-empty))
+  .english-text
+  > p:nth-child(1 of :not([data-show]), [data-show~='en'])::first-letter {
+  float: left;
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: 6.74em;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 0.75;
+  margin: 0.013em 0.07em 0 0;
+  color: var(--accent);
 }
 
 @keyframes sheet-up {
