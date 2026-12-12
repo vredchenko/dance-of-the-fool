@@ -50,7 +50,7 @@ const maxPage = lastPage ? lastPage.page_number : translationData.total_pages;
     </div>
 
     <!-- Pages -->
-    <div class="page-flow">
+    <div class="page-flow" data-view="book">
       {allPages.map((page) => (
         <PageSpread page={page} showDivider={page.page_number !== lastPage.page_number} />
       ))}

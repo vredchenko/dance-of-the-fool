@@ -9,12 +9,13 @@ interface Note {
   extra: { label: string; text: string }[];
 }
 
-// One block of English as prepared by tools/book_text.py. `mode` says which
-// reading mode shows it: a paragraph that crosses a page seam appears whole in
-// English mode (on the page where it ends) and split per page side by side.
+// One block of English as prepared by tools/book_text.py. `show` lists the
+// views that display it (book-en, book-par, chunk-en, chunk-par); empty means
+// all. A paragraph that crosses a page seam appears whole in English mode, on
+// the page where it ends, and split as written side by side.
 interface Block {
   tag: string;
-  mode: 'both' | 'en' | 'parallel';
+  show: string[];
   html: string;
   notes: Note[];
 }
@@ -42,13 +43,14 @@ function splitIntoLines(text: string): string[] {
   return text.split('\n').filter((line) => line.trim() || line === '');
 }
 
-const modeClass = (mode: Block['mode']) =>
-  mode === 'en' ? ' class="en-only"' : mode === 'parallel' ? ' class="par-only"' : '';
+const showAttr = (show: string[]) => (show.length ? ` data-show="${show.join(' ')}"` : '');
 
+// A scene break's html is the page reference it may carry; the break itself is
+// drawn by CSS, so a page that opens with one keeps its margin number.
 const blockHtml = (block: Block) =>
-  block.tag === 'hr'
-    ? `<hr${modeClass(block.mode)} />`
-    : `<${block.tag}${modeClass(block.mode)}>${block.html}</${block.tag}>`;
+  block.tag === 'break'
+    ? `<div class="scene-break" role="separator"${showAttr(block.show)}>${block.html}</div>`
+    : `<${block.tag}${showAttr(block.show)}>${block.html}</${block.tag}>`;
 
 const hasUk = Boolean(page.ukrainian_text && page.ukrainian_text.trim());
 ---
@@ -94,7 +96,7 @@ const hasUk = Boolean(page.ukrainian_text && page.ukrainian_text.trim());
         {page.blocks.map((block) => (
           <Fragment>
             <Fragment set:html={blockHtml(block)} />
-            <TranslatorNotes notes={block.notes} mode={block.mode} />
+            <TranslatorNotes notes={block.notes} show={block.show} />
           </Fragment>
         ))}
       </div>

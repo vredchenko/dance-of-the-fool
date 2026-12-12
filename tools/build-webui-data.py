@@ -92,11 +92,15 @@ def note_json(note: Note) -> Dict[str, Any]:
 
 
 def reader_block_json(block: ReaderBlock) -> Dict[str, Any]:
-    """One block of a page: tag, which reading mode shows it, HTML, notes after it."""
-    tag = {"break": "hr"}.get(block.kind, block.kind)
+    """One block of a page: tag, the views that show it, HTML, notes after it.
+
+    `show` is empty when every view shows the block. A scene break's HTML is
+    the page reference it may carry; the reader draws the break itself.
+    """
+    show = [] if block.show == book_text.EVERYWHERE else sorted(block.show)
     return {
-        "tag": tag,
-        "mode": block.mode,
+        "tag": block.kind,
+        "show": show,
         "html": inline_markup(block.text, page_ref=page_ref_html),
         "notes": [note_json(note) for note in block.notes],
     }
@@ -117,7 +121,6 @@ def empty_page(page_num: int) -> Dict[str, Any]:
 def build_complete_data() -> List[Dict[str, Any]]:
     """Build complete translation dataset"""
     english_pages = book_text.load_pages()
-    reader_blocks = book_text.reader_blocks(english_pages)
 
     # Ukrainian pages define which chunk a page belongs to.
     chunk_pages: Dict[int, Dict[int, Dict[str, Any]]] = {}
@@ -129,8 +132,13 @@ def build_complete_data() -> List[Dict[str, Any]]:
             page_map[page_num] = {**empty_page(page_num), **page}
             chunk_of_page[page_num] = chunk_num
 
+    def chunk_of(page: book_text.Page) -> int:
+        return chunk_of_page.get(page.number, page.chunk)
+
+    reader_blocks = book_text.reader_blocks(english_pages, chunk_of)
+
     for page in english_pages:
-        chunk_num = chunk_of_page.get(page.number, page.chunk)
+        chunk_num = chunk_of(page)
         entry = chunk_pages[chunk_num].setdefault(page.number, empty_page(page.number))
         entry["english_text"] = page.markdown
         entry["blocks"] = [reader_block_json(b) for b in reader_blocks[page.number]]

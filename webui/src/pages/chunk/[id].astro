@@ -50,7 +50,7 @@ const total = translationData.total_chunks;
     </div>
 
     <!-- Pages -->
-    <div class="page-flow">
+    <div class="page-flow" data-view="chunk">
       {pages.map((page) => (
         <PageSpread page={page} showDivider={page.page_number !== lastPage.page_number} />
       ))}
