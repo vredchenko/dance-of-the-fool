@@ -69,12 +69,22 @@ python3 tools/check-structure.py --toc    # every chapter with its page
 ### Data Aggregation
 
 **`build-webui-data.py`**
-- Aggregates translation chunks into structured JSON for the web UI
+- Builds the web reader's data, organised as the book is: front matter (pages 2–3), four parts
+  with their chapters, and the closing disclaimer, from the part, chapter and disclaimer
+  headings of the markup convention above. Stops with an error unless there are four parts,
+  each with chapters numbered from 1
 - Reads: `book/translations/v1/original_chunk_*.md` (Ukrainian), and through `book_text.py` the
   English `translation_chunk_*.md` and `translation_chunk_*_uncertainty.md`
+- A page where one chapter ends and the next begins is split between the two chapters. The
+  English splits at the heading; the Ukrainian at the chapter number the source carries inline.
+  Where that number is not on the page, the page's Ukrainian stays whole with one chapter and
+  the other says so (the build lists these pages)
 - Each page gets `blocks` for the reader, each marked for English mode, side-by-side mode or
   both: a paragraph that crosses a seam appears whole in English mode (on the page where it
-  ends, with a margin reference where each page begins) and split as written side by side
+  ends, with a margin reference where each page begins) and split as written side by side.
+  Headings stop paragraphs running on, so none crosses a chapter boundary
+- Also writes a page-to-chapter index and the page ranges of the retired chunk pages, so that
+  old `/book/` and `/chunk/NN/` addresses and page numbers resolve to chapters
 - Outputs: `webui/src/data/translation-data.json`
 - Usage: `python3 tools/build-webui-data.py`
 - Called automatically by `npm run dev` and `npm run build` in webui/
