@@ -1,6 +1,6 @@
 [project]
 name = "dance-of-the-fool"
-version = "2.3.0"
+version = "2.4.0"
 description = "Tooling and pipeline for an English fan translation of the novel 'The Dance of the Fool' (PDF/EPUB processing, output generation, web reader)"
 readme = "README.md"
 authors = [
