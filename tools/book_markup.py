@@ -8,9 +8,9 @@ here is a change to the convention. Standard library only.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterator
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TRANSLATION_DIR = REPO_ROOT / "book" / "translations" / "v1"
@@ -25,24 +25,9 @@ ANNOTATION = "# Annotation"
 TITLE = "# The Dance of the Fool"
 DISCLAIMER = "# DISCLAIMER"
 
-_ANNOTATION_BLOCK = re.compile(r"^# Annotation\n(.*?)(?=^## Page \d+$|\Z)", re.M | re.S)
-
 
 def chunk_path(chunk: int) -> Path:
     return TRANSLATION_DIR / f"translation_chunk_{chunk:02d}.md"
-
-
-def split_annotation(text: str) -> tuple[str, str]:
-    """Take the annotation (the publisher's blurb) out of a chunk's text.
-
-    Returns the text without the annotation block, and the annotation body
-    ("" if the chunk has none). The block runs from its heading to the next
-    page marker.
-    """
-    match = _ANNOTATION_BLOCK.search(text)
-    if not match:
-        return text, ""
-    return text[: match.start()] + text[match.end():], match.group(1).strip()
 
 
 @dataclass
