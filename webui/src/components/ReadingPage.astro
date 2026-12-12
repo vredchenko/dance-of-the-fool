@@ -10,9 +10,11 @@ import { contentsHref, href, neighbours, type Stop } from '../lib/book';
 interface Props {
   stop: Stop;
   title: string;
+  /** Set the first letter of the chapter's opening paragraph as a drop cap. */
+  dropCap?: boolean;
 }
 
-const { stop, title } = Astro.props;
+const { stop, title, dropCap = false } = Astro.props;
 const { prev, next } = neighbours(stop.slug);
 const barPrev = prev ? { href: href(prev.slug), label: `Previous: ${prev.label}` } : null;
 const barNext = next ? { href: href(next.slug), label: `Next: ${next.label}` } : null;
@@ -23,7 +25,7 @@ const lastPage = stop.pages[stop.pages.length - 1];
   <Header />
 
   <main
-    class="reader-main max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8"
+    class:list={['reader-main max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8', { 'has-drop-cap': dropCap }]}
     data-reading-label={stop.label}
   >
     <div class="mb-10 max-w-[40rem] mx-auto reader-lede">

@@ -1,7 +1,7 @@
 # Visual identity
 
 Working spec for [issue 32](https://github.com/vredchenko/dance-of-the-fool/issues/32).
-**Status:** pilot approved on 2026-12-12; all twelve plates drawn. Not yet wired into the site.
+**Status:** pilot approved on 2026-12-12; all twelve plates drawn and wired into the site.
 
 ## Palette
 
@@ -35,14 +35,14 @@ the light theme is 2.35:1, so there it is for plates and rules only, never text.
 
 | Role | Face | Notes |
 |------|------|-------|
-| Display: titles, chapter numbers, drop caps | Cormorant (Christian Thalmann) | Light, caps, tracked about 0.12em, like the cover title |
-| Labels: kickers, buttons, navigation | Arsenal (Andrij Shevchenko, Kyiv) | Bold, caps, tracked about 0.16em |
-| Body, English | Lora | unchanged |
-| Body, Ukrainian | Literata | unchanged |
+| Display: titles, chapter numbers, drop caps | Cormorant (Christian Thalmann) | Medium (500), sentence case; light tracked caps for headings on review sheets |
+| Labels and interface: kickers, buttons, navigation | Arsenal (Andrij Shevchenko, Kyiv) | Kickers bold, caps, tracked about 0.24em; replaces Inter |
+| Reading text | Noto Serif, or PT Serif or Merriweather by the reader's choice | unchanged |
 
-All four are SIL Open Font License 1.1 (checked against the `OFL.txt` and
-`METADATA.pb` files in google/fonts) and cover Ukrainian in full: Ґ Є І Ї, the
-apostrophe, guillemets.
+Cormorant and Arsenal are SIL Open Font License 1.1 (checked against the `OFL.txt`
+and `METADATA.pb` files in google/fonts) and cover Ukrainian in full: Ґ Є І Ї, the
+apostrophe, guillemets. Both are self-hosted from `@fontsource` packages, split
+into Latin and Cyrillic subsets by `unicode-range` (`webui/src/styles/fonts.css`).
 
 KyivType was the first candidate. It is free to download, but its licence is
 CC BY-ND 4.0 with a no-decompile clause, which rules out the subset, self-hosted
@@ -80,8 +80,32 @@ emblems, not scenes.
 | 9 | Part 2, ch. 28 | `dead-city.svg` | Cold rain, a dead city cut into rock |
 | 10 | Part 3 opener | `jaguar-eyes.svg` | *Woman with Jaguar Eyes*: emblem only |
 | 11 | Part 4 opener | `time-to-be-born.svg` | *Time to Be Born*: emblem only |
-| 12 | Social card | `card.svg` | 1200×630 art; the title is set over the left side when it is rendered to PNG |
+| 12 | Social card | `card.svg` | 1200×630 art; the title is set over the left side when it is rendered to `og-card.jpg` |
 
 Chapter 5 shows the Dnipro rather than the café tale of God-without-skin, which is
 better told than drawn. Five of the six chapter openers fall in Part 1 because of
 the spoiler rule.
+
+## On the site
+
+- **Tokens.** CSS variables in `webui/src/styles/global.css`, switched by the
+  `dark` class. Tailwind's `gray` and `blue` scales are remapped in
+  `tailwind.config.mjs` (gray runs bone to charcoal, blue is ember), so the
+  utility classes across the components follow the palette without renaming.
+- **Landing page.** The poppy-seed plate beside the title, set in Cormorant.
+- **Chapter openers.** `webui/src/lib/plates.ts` maps parts and chapters to plates
+  and holds each plate's alt text. A plate sits above the part or chapter heading
+  with its title as a caption. In English mode the first paragraph of every
+  chapter opens with a three-line ember drop cap.
+- **Social card.** `webui/public/og-card.jpg`, rendered from `card.svg` with the
+  title by `webui/scripts/render-og-card.mjs` (run by hand; needs Playwright).
+- **Favicon.** An ember seed and a far bone point on charcoal.
+- **404.** `webui/src/pages/404.astro`, over *The search*.
+- **The cover.** No longer the page backdrop or the share image. `book-cover.png`
+  stays in `webui/public/` for the PDF and EPUB tools and the credited thumbnail on
+  the About page.
+- **Contrast.** axe-core (WCAG 2 A and AA) passes on the landing page, the 404,
+  the opening pages, the disclaimer and chapter pages in English and side-by-side
+  modes, with the settings panel and search results open, in both themes. The
+  margin page numbers in English mode are generated content, which axe does not
+  check, and are faint on purpose (28% of the text colour), so they fall short of AA.

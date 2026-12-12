@@ -1,0 +1,50 @@
+---
+// GitHub Pages serves this for any address under the site that has no page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import { frontMatter, href, contentsHref } from '../lib/book';
+import { notFoundPlate, plateSrc } from '../lib/plates';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Page not found — The Dance of the Fool"
+  description="This address has no page. The contents list every chapter of the translation."
+>
+  <Header />
+
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-16 text-center">
+    <figure class="chapter-plate">
+      <img
+        src={plateSrc(base, notFoundPlate)}
+        alt={notFoundPlate.alt}
+        width="1200"
+        height="800"
+        decoding="async"
+      />
+    </figure>
+
+    <p class="part-kicker">Error 404</p>
+    <h1 class="font-display text-5xl font-medium text-gray-900 dark:text-white mt-3">Not in the book</h1>
+    <p class="text-gray-700 dark:text-gray-300 mt-5 leading-relaxed">
+      The search came back empty: this address has no page. It may have moved when the reader
+      was rebuilt chapter by chapter, or it may never have existed at all.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3 justify-center">
+      <a
+        href={contentsHref}
+        class="inline-flex items-center px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold tracking-wide shadow-sm transition-colors"
+      >
+        Contents
+      </a>
+      <a
+        href={href(frontMatter.slug)}
+        class="inline-flex items-center px-6 py-3 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-800 font-bold tracking-wide transition-colors"
+      >
+        Start from the beginning
+      </a>
+    </div>
+  </main>
+</BaseLayout>
