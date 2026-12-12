@@ -81,18 +81,23 @@ class StreamBlock:
     page: int  # page the block starts on
 
 
+# Where the web reader can show a block: the whole-book page or a chunk page,
+# each in continuous English mode or side by side.
+VIEWS = ("book-en", "book-par", "chunk-en", "chunk-par")
+EVERYWHERE = frozenset(VIEWS)
+
+
 @dataclass
 class ReaderBlock:
     """A block as the web reader renders it inside one page.
 
-    ``mode`` says where the block shows: ``"both"`` reading modes, only the
-    continuous English mode (``"en"``) or only side-by-side (``"parallel"``).
-    ``text`` may contain page-reference tokens (see :func:`page_ref_token`).
+    ``show`` is the set of :data:`VIEWS` that display the block. ``text`` may
+    contain page-reference tokens (see :func:`page_ref_token`).
     """
 
     kind: str
     text: str
-    mode: str
+    show: frozenset[str]
     notes: list[Note]
 
 
@@ -455,39 +460,87 @@ def reading_stream(pages: list[Page]) -> list[StreamBlock]:
     return stream
 
 
-def reader_blocks(pages: list[Page]) -> dict[int, list[ReaderBlock]]:
+def _english_seams(
+    pages: list[Page], breaks_after: Callable[[int], bool]
+) -> list[tuple[tuple[str, list[Note]] | None, bool]]:
+    """Continuous English for one view of the reader, page by page.
+
+    For each page: the whole paragraph its first block completes, with that
+    paragraph's notes (``None`` unless a paragraph runs on into the page), and
+    whether its last paragraph runs on into the next page. ``breaks_after(i)``
+    stops paragraphs running on from page ``i``, for a view that ends there.
+    """
+    seams: list[tuple[tuple[str, list[Note]] | None, bool]] = []
+    carry: tuple[str, list[Note]] | None = None
+    for i, page in enumerate(pages):
+        blocks = page.blocks
+        ref = page_ref_token(page.number)
+        has_next = i + 1 < len(pages) and not breaks_after(i)
+        following = pages[i + 1].blocks if has_next else []
+        splits = bool(blocks and following) and continues_onto(blocks[-1], following[0])
+        whole = None
+        if carry is not None and blocks:
+            whole = (
+                join_text(carry[0], ref + blocks[0].text),
+                carry[1] + blocks[0].notes,
+            )
+        carry = None
+        if splits:
+            if len(blocks) == 1:
+                carry = whole or (ref + blocks[0].text, list(blocks[0].notes))
+            else:
+                carry = (blocks[-1].text, list(blocks[-1].notes))
+        seams.append((whole, splits))
+    return seams
+
+
+def reader_blocks(
+    pages: list[Page], chunk_of: Callable[[Page], int] | None = None
+) -> dict[int, list[ReaderBlock]]:
     """Blocks for each page of the web reader, keyed by page number.
 
-    Side-by-side mode shows every page exactly as written. Continuous English
-    mode shows a paragraph that crosses a seam once, whole, at the top of the
-    page where it ends, with a reference token at each page start inside it.
-    Each page's reference token appears exactly once in English mode.
+    Side by side, every page shows exactly as written. In continuous English
+    a paragraph that crosses a seam shows once, whole, at the top of the page
+    where it ends, with a reference token where each page begins. The
+    whole-book page joins across chunk boundaries; a chunk page cannot, as the
+    next page is elsewhere, so there such a paragraph shows as written.
+    ``chunk_of`` gives the chunk page a page is shown on (default
+    ``page.chunk``). In every view each page's reference token and each note
+    appear exactly once.
     """
+    chunk = [(chunk_of or (lambda page: page.chunk))(page) for page in pages]
+    views = {
+        "book": _english_seams(pages, lambda i: False),
+        "chunk": _english_seams(pages, lambda i: chunk[i] != chunk[i + 1]),
+    }
     result: dict[int, list[ReaderBlock]] = {}
-    carry: tuple[str, list[Note]] | None = None  # paragraph running on from before
     for i, page in enumerate(pages):
-        following = pages[i + 1].blocks if i + 1 < len(pages) else []
+        last = len(page.blocks) - 1
         out: list[ReaderBlock] = []
-        ref = page_ref_token(page.number)
         for j, block in enumerate(page.blocks):
-            is_first, is_last = j == 0, j == len(page.blocks) - 1
-            splits = is_last and bool(following) and continues_onto(block, following[0])
-            if is_first and carry is not None:
-                english = join_text(carry[0], ref + block.text)
-                notes = carry[1] + block.notes
-                carry = None
-            else:
-                english = (ref + block.text) if is_first else block.text
-                notes = list(block.notes)
+            if j == 0:
+                # The whole paragraph, in the English views that join it here.
+                wholes: dict[str, tuple[list[Note], set[str]]] = {}
+                for view, seams in views.items():
+                    whole, splits = seams[i]
+                    if whole is not None and not (last == 0 and splits):
+                        wholes.setdefault(whole[0], (whole[1], set()))[1].add(
+                            f"{view}-en"
+                        )
+                for text, (notes, show) in wholes.items():
+                    out.append(ReaderBlock(block.kind, text, frozenset(show), notes))
 
-            if splits:
-                # English mode shows this paragraph on a later page.
-                carry = (english, notes)
-                out.append(ReaderBlock(block.kind, block.text, "parallel", block.notes))
-            elif english.replace(ref, "") == block.text:
-                out.append(ReaderBlock(block.kind, english, "both", notes))
-            else:
-                out.append(ReaderBlock(block.kind, english, "en", notes))
-                out.append(ReaderBlock(block.kind, block.text, "parallel", block.notes))
+            # The block as written; English views hide it where it is part of
+            # a paragraph shown whole on this page or a later one.
+            show = {"book-par", "chunk-par"}
+            for view, seams in views.items():
+                whole, splits = seams[i]
+                moved = (j == 0 and whole is not None) or (j == last and splits)
+                if not moved:
+                    show.add(f"{view}-en")
+            text = page_ref_token(page.number) + block.text if j == 0 else block.text
+            out.append(
+                ReaderBlock(block.kind, text, frozenset(show), list(block.notes))
+            )
         result[page.number] = out
     return result

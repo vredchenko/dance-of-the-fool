@@ -98,27 +98,94 @@ def test_stream_keeps_all_notes(pages: list[bt.Page]) -> None:
     assert sum(len(b.notes) for b in bt.reading_stream(pages)) == 619
 
 
-def test_reader_blocks_show_each_page_and_note_once_per_mode(
-    pages: list[bt.Page],
+def _shown(blocks: dict[int, list[bt.ReaderBlock]], view: str, numbers) -> list:
+    return [b for n in numbers for b in blocks[n] if view in b.show]
+
+
+def _squash(texts) -> str:
+    """Text with page references and all whitespace removed, for comparison."""
+    return "".join("".join(bt.strip_refs(t).split()) for t in texts)
+
+
+@pytest.fixture(scope="module")
+def reader(pages: list[bt.Page]) -> dict[int, list[bt.ReaderBlock]]:
+    return bt.reader_blocks(pages)
+
+
+def test_each_view_shows_every_note_and_page_ref_once(
+    pages: list[bt.Page], reader: dict[int, list[bt.ReaderBlock]]
 ) -> None:
-    blocks = bt.reader_blocks(pages)
-    for modes in (("both", "en"), ("both", "parallel")):
-        shown = [b for page in blocks.values() for b in page if b.mode in modes]
-        assert sum(len(b.notes) for b in shown) == 619
-    refs = collections.Counter(
-        int(m.group(1))
-        for page in blocks.values()
-        for b in page
-        if b.mode in ("both", "en")
-        for m in bt._REF_TOKEN.finditer(b.text)
+    for chunk in sorted({p.chunk for p in pages}):
+        numbers = [p.number for p in pages if p.chunk == chunk]
+        notes = sum(len(bt.page_notes(p)) for p in pages if p.chunk == chunk)
+        for view in ("chunk-en", "chunk-par"):
+            shown = _shown(reader, view, numbers)
+            assert sum(len(b.notes) for b in shown) == notes, (chunk, view)
+    every = [p.number for p in pages]
+    for view in ("book-en", "book-par"):
+        assert sum(len(b.notes) for b in _shown(reader, view, every)) == 619
+    for view in ("book-en", "chunk-en"):
+        refs = collections.Counter(
+            int(m.group(1))
+            for b in _shown(reader, view, every)
+            for m in bt._REF_TOKEN.finditer(b.text)
+        )
+        assert set(refs) == set(every) and set(refs.values()) == {1}, view
+
+
+def test_english_views_cover_their_own_text(
+    pages: list[bt.Page], reader: dict[int, list[bt.ReaderBlock]]
+) -> None:
+    """Each chunk page, and the whole-book page, shows exactly its own text."""
+    for chunk in sorted({p.chunk for p in pages}):
+        own = [p for p in pages if p.chunk == chunk]
+        shown = _shown(reader, "chunk-en", [p.number for p in own])
+        written = [b.text for p in own for b in p.blocks]
+        assert _squash(b.text for b in shown) == _squash(written), chunk
+    shown = _shown(reader, "book-en", [p.number for p in pages])
+    assert _squash(b.text for b in shown) == _squash(
+        b.text for p in pages for b in p.blocks
     )
-    assert set(refs) == {page.number for page in pages}
-    assert set(refs.values()) == {1}
 
 
-def test_side_by_side_text_is_unchanged(pages: list[bt.Page]) -> None:
-    """Side-by-side mode shows each page's paragraphs exactly as written."""
-    blocks = bt.reader_blocks(pages)
+def test_side_by_side_text_is_unchanged(
+    pages: list[bt.Page], reader: dict[int, list[bt.ReaderBlock]]
+) -> None:
+    """Side-by-side views show each page's paragraphs exactly as written."""
     for page in pages:
-        shown = [bt.strip_refs(b.text) for b in blocks[page.number] if b.mode != "en"]
-        assert shown == [b.text for b in page.blocks]
+        for view in ("book-par", "chunk-par"):
+            shown = [
+                bt.strip_refs(b.text) for b in reader[page.number] if view in b.show
+            ]
+            assert shown == [b.text for b in page.blocks]
+
+
+def _page(number: int, chunk: int, *blocks: Block) -> bt.Page:
+    return bt.Page(number, chunk, list(blocks), "")
+
+
+def test_seam_at_chunk_boundary_joins_on_book_page_only() -> None:
+    pages = [
+        _page(1, 1, p("First."), p("In the deepest depression, suffering from")),
+        _page(2, 2, p("post-traumatic stress disorder."), p("Next.")),
+    ]
+    reader = bt.reader_blocks(pages)
+    book = [
+        bt.strip_refs(b.text) for n in (1, 2) for b in reader[n] if "book-en" in b.show
+    ]
+    chunk1 = [bt.strip_refs(b.text) for b in reader[1] if "chunk-en" in b.show]
+    chunk2 = [bt.strip_refs(b.text) for b in reader[2] if "chunk-en" in b.show]
+    assert book == [
+        "First.",
+        "In the deepest depression, suffering from post-traumatic stress disorder.",
+        "Next.",
+    ]
+    assert chunk1 == ["First.", "In the deepest depression, suffering from"]
+    assert chunk2 == ["post-traumatic stress disorder.", "Next."]
+
+
+def test_page_ref_survives_a_leading_scene_break() -> None:
+    reader = bt.reader_blocks([_page(7, 1, Block("break", ""), p("Later."))])
+    first = reader[7][0]
+    assert first.kind == "break" and bt.page_ref_token(7) in first.text
+    assert first.show == bt.EVERYWHERE

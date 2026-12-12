@@ -268,14 +268,6 @@
     );
   }
 
-  /* ---- Blocks that belong to one reading mode ----
-     A paragraph that crosses a page seam is rendered twice: whole (en-only,
-     on the page where it ends) and split as written (par-only). */
-  html:not([data-lang-mode='parallel']) .par-only,
-  html[data-lang-mode='parallel'] .en-only {
-    display: none;
-  }
-
   /* ---- Translator's notes: hidden unless the reader turns them on ---- */
   html:not([data-notes='on']) .translator-notes,
   html:not([data-notes='on']) .note-only {
@@ -330,18 +322,17 @@
   }
 
   /* Scene breaks (*** in the Markdown) */
-  .english-text hr {
-    border: 0;
+  .english-text .scene-break {
     margin: 1.75rem auto;
     text-align: center;
-    height: auto;
   }
-  .english-text hr::after {
+  .english-text .scene-break::after {
     content: '* * *';
     letter-spacing: 0.5em;
+    padding-left: 0.5em; /* balance the trailing letter-spacing */
     color: rgba(0, 0, 0, 0.4);
   }
-  .dark .english-text hr::after {
+  .dark .english-text .scene-break::after {
     color: rgba(255, 255, 255, 0.4);
   }
 
@@ -434,6 +425,19 @@
   }
 }
 
+/* ---- Blocks shown in some views only ----
+   Outside @layer for the same reason as the page references below: the
+   data-show values come from the generated data. A paragraph that crosses a
+   page seam is rendered whole for continuous English and split as written for
+   side by side; a chunk page cannot join across a chunk boundary, so there it
+   keeps the split. Blocks without data-show appear in every view. */
+html:not([data-lang-mode='parallel']) .page-flow[data-view='book'] [data-show]:not([data-show~='book-en']),
+html[data-lang-mode='parallel'] .page-flow[data-view='book'] [data-show]:not([data-show~='book-par']),
+html:not([data-lang-mode='parallel']) .page-flow[data-view='chunk'] [data-show]:not([data-show~='chunk-en']),
+html[data-lang-mode='parallel'] .page-flow[data-view='chunk'] [data-show]:not([data-show~='chunk-par']) {
+  display: none;
+}
+
 /* ---- Page references ----
    Outside @layer on purpose: the .page-ref spans are written by
    tools/build-webui-data.py into the JSON data, which Tailwind does not scan,
@@ -472,6 +476,9 @@ html[data-lang-mode='en'] .page-ref::before {
 }
 html[data-lang-mode='en'] .english-text :is(h1, h2, h3, h4) .page-ref {
   line-height: inherit;
+}
+html[data-lang-mode='en'] .english-text .scene-break .page-ref {
+  line-height: 1.5rem;
 }
 /* Phones: no outer margin to speak of, so make a narrow gutter. */
 @media (max-width: 47.99rem) {
