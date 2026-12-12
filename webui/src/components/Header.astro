@@ -1,197 +1,273 @@
 ---
+import { contentsHref } from '../lib/book';
+
 // Repo URL for the header backlink (set during CI; falls back to the public repo).
 const repoUrl = import.meta.env.PUBLIC_REPO_URL || 'https://github.com/vredchenko/dance-of-the-fool';
 const base = import.meta.env.BASE_URL;
+
+// Below the `lg` breakpoint (1024px) the header is compact: title, search and a
+// menu button. Everything else moves into the menu sheet or, on reading pages,
+// the bottom bar (BottomBar.astro).
+const gearPath =
+  'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z';
+const githubPath =
+  'M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z';
 ---
 
-<header class="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
-      <!-- Logo / Title -->
-      <div class="flex-shrink-0">
-        <a href={base} class="flex items-center gap-3 hover:opacity-80 transition-opacity">
-          <span class="text-xl font-bold text-gray-900 dark:text-white">
-            Танець недоумка
-          </span>
-          <span class="hidden sm:inline text-sm text-gray-500 dark:text-gray-400">
-            / The Dance of the Fool
-          </span>
-        </a>
-      </div>
+<header class="site-header sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+  <div class="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div id="headerBar" class="flex items-center justify-between gap-2 sm:gap-3 h-14 lg:h-16">
+      <!-- Title -->
+      <a href={base} class="brand flex-shrink-0 flex items-baseline gap-3 hover:opacity-80 transition-opacity">
+        <span class="text-base sm:text-lg lg:text-xl font-bold text-gray-900 dark:text-white whitespace-nowrap">
+          Танець недоумка
+        </span>
+        <span class="hidden xl:inline text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">
+          / The Dance of the Fool
+        </span>
+      </a>
 
       <!-- Search Box -->
-      <div class="flex-1 max-w-md mx-4 relative">
+        <div class="search-box flex-1 min-w-0 lg:max-w-md lg:mx-4 lg:relative">
           <div class="relative">
             <input
               type="text"
               id="searchInput"
-              placeholder="Search Ukrainian or English text..."
-              class="w-full px-4 py-2 pl-10 pr-10 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Search"
+              aria-label="Search the Ukrainian and English text"
+              enterkeyhint="search"
+              class="w-full h-10 px-9 text-base lg:text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               autocomplete="off"
             />
-            <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="pointer-events-none absolute left-3 top-3 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             <button
               id="clearSearch"
-              class="hidden absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              class="hidden absolute right-0 top-0 h-10 w-10 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
               aria-label="Clear search"
             >
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
               </svg>
             </button>
           </div>
 
-          <!-- Search Results Dropdown -->
+          <!-- Search Results Dropdown: full header width on compact screens, under the box on wide ones -->
           <div
             id="searchResults"
-            class="hidden absolute top-full mt-2 w-full max-h-96 overflow-y-auto bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 z-50"
+            class="hidden absolute inset-x-2 lg:inset-x-0 top-full mt-1 lg:mt-2 max-h-[70vh] lg:max-h-96 overflow-y-auto overscroll-contain bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 z-50"
           >
             <div id="searchResultsContent" class="py-2"></div>
           </div>
         </div>
 
-      <!-- Navigation -->
-      <div class="flex items-center gap-4">
+      <!-- Compact: one menu button opens the menu sheet -->
+      <button
+        type="button"
+        class="lg:hidden flex-shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-1 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+        data-settings-toggle
+        aria-controls="settingsMenu"
+        aria-expanded="false"
+        aria-label="Menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+
+      <!-- Wide: full navigation -->
+      <div class="hidden lg:flex items-center gap-4 flex-shrink-0">
         <!-- GitHub repo backlink -->
         <a
           href={repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 transition-colors"
+          class="inline-flex p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 transition-colors"
           aria-label="View source on GitHub"
           title="View source on GitHub"
         >
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            <path fill-rule="evenodd" clip-rule="evenodd" d={githubPath} />
           </svg>
         </a>
 
-        <!-- Settings dropdown -->
-        <div class="relative">
-          <button
-            id="settingsToggle"
-            class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-            aria-label="Settings"
-            title="Settings"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-          </button>
-
-          <!-- Settings dropdown menu -->
-          <div
-            id="settingsMenu"
-            class="hidden absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 py-2 z-50"
-          >
-            <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700">
-              <h3 class="font-semibold text-gray-900 dark:text-white">Settings</h3>
-            </div>
-
-            <!-- Reading Mode (English only / Parallel) -->
-            <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Reading Mode
-              </label>
-              <div class="grid grid-cols-2 gap-2" id="readingModeGroup">
-                <button
-                  type="button"
-                  data-reading-mode="en"
-                  class="reading-mode-btn px-3 py-2 text-sm rounded-md border border-gray-300 dark:border-gray-600 transition-colors"
-                >
-                  🇬🇧 English
-                </button>
-                <button
-                  type="button"
-                  data-reading-mode="parallel"
-                  class="reading-mode-btn px-3 py-2 text-sm rounded-md border border-gray-300 dark:border-gray-600 transition-colors"
-                >
-                  🇺🇦🇬🇧 Parallel
-                </button>
-              </div>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                Read the English translation, or side-by-side with the Ukrainian original
-              </p>
-            </div>
-
-            <!-- Text Size -->
-            <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Text Size
-              </label>
-              <div class="grid grid-cols-4 gap-2" id="fontScaleGroup">
-                <button type="button" data-font-scale="s" class="font-scale-btn px-2 py-2 rounded-md border border-gray-300 dark:border-gray-600 transition-colors" style="font-size:0.8rem">A</button>
-                <button type="button" data-font-scale="m" class="font-scale-btn px-2 py-2 rounded-md border border-gray-300 dark:border-gray-600 transition-colors" style="font-size:0.95rem">A</button>
-                <button type="button" data-font-scale="l" class="font-scale-btn px-2 py-2 rounded-md border border-gray-300 dark:border-gray-600 transition-colors" style="font-size:1.1rem">A</button>
-                <button type="button" data-font-scale="xl" class="font-scale-btn px-2 py-2 rounded-md border border-gray-300 dark:border-gray-600 transition-colors" style="font-size:1.3rem">A</button>
-              </div>
-            </div>
-
-            <!-- Font Selection -->
-            <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Reading Font
-              </label>
-              <select
-                id="fontSelect"
-                class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                <option value="Noto Serif">Noto Serif (Default)</option>
-                <option value="PT Serif">PT Serif</option>
-                <option value="Merriweather">Merriweather</option>
-                <option value="Georgia">Georgia</option>
-              </select>
-            </div>
-
-            <!-- Line Numbers Toggle -->
-            <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-              <label class="flex items-center justify-between cursor-pointer">
-                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Line Numbers</span>
-                <div class="relative">
-                  <input type="checkbox" id="lineNumbersToggle" class="sr-only peer" />
-                  <div class="w-11 h-6 bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-blue-600 transition-colors"></div>
-                  <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
-                </div>
-              </label>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Show line numbers in Ukrainian text column
-              </p>
-            </div>
-
-            <!-- Translator's notes toggle (off by default) -->
-            <div class="px-4 py-3">
-              <label class="flex items-center justify-between cursor-pointer">
-                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Translator's Notes</span>
-                <div class="relative">
-                  <input type="checkbox" id="uncertaintiesToggle" class="sr-only peer" />
-                  <div class="w-11 h-6 bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-blue-600 transition-colors"></div>
-                  <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
-                </div>
-              </label>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Show notes on hard choices after the passages they concern
-              </p>
-            </div>
-          </div>
-        </div>
+        <!-- Settings -->
+        <button
+          type="button"
+          id="settingsToggle"
+          class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+          data-settings-toggle
+          aria-controls="settingsMenu"
+          aria-expanded="false"
+          aria-label="Settings"
+          title="Settings"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={gearPath}></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </button>
 
         <!-- Dark mode toggle -->
         <button
+          type="button"
           id="darkModeToggle"
           class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
           aria-label="Toggle dark mode"
           title="Toggle dark mode (D)"
         >
-          <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+          <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" />
           </svg>
-          <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+          <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
           </svg>
         </button>
+      </div>
+    </div>
+
+    <!-- Backdrop behind the menu sheet (compact only) -->
+    <div id="settingsBackdrop" class="settings-backdrop hidden" aria-hidden="true"></div>
+
+    <!--
+      Settings panel. Compact: a bottom sheet with large touch targets, opened by the
+      header menu button or the bottom bar. Wide: a dropdown under the toolbar.
+    -->
+    <div
+      id="settingsMenu"
+      class="settings-panel hidden bg-white dark:bg-gray-800 shadow-xl border border-gray-200 dark:border-gray-700"
+      role="dialog"
+      aria-labelledby="settingsTitle"
+      tabindex="-1"
+    >
+      <div class="sheet-handle lg:hidden" aria-hidden="true"></div>
+      <div class="flex items-center justify-between px-4 py-1 lg:py-2 border-b border-gray-200 dark:border-gray-700">
+        <h3 id="settingsTitle" class="font-semibold text-gray-900 dark:text-white">
+          <span class="lg:hidden">Menu</span><span class="hidden lg:inline">Settings</span>
+        </h3>
+        <button
+          type="button"
+          id="settingsClose"
+          class="lg:hidden min-h-11 -mr-2 px-3 rounded-lg text-sm font-semibold text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700"
+        >
+          Done
+        </button>
+      </div>
+
+      <!-- Go to (compact only; wide screens have the title link and the toolbar) -->
+      <div class="lg:hidden px-4 py-2 border-b border-gray-200 dark:border-gray-700">
+        <a
+          href={contentsHref}
+          class="flex items-center gap-2 min-h-11 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
+          </svg>
+          Contents
+        </a>
+        <a
+          href={repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 min-h-11 text-sm text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d={githubPath} />
+          </svg>
+          Source on GitHub ↗
+        </a>
+      </div>
+
+      <!-- Reading Mode (English only / Parallel) -->
+      <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+        <p id="readingModeLabel" class="settings-label">Reading Mode</p>
+        <div class="grid grid-cols-2 gap-2" id="readingModeGroup" role="group" aria-labelledby="readingModeLabel">
+          <button
+            type="button"
+            data-reading-mode="en"
+            class="reading-mode-btn settings-choice"
+          >
+            🇬🇧 English
+          </button>
+          <button
+            type="button"
+            data-reading-mode="parallel"
+            class="reading-mode-btn settings-choice"
+          >
+            🇺🇦🇬🇧 Parallel
+          </button>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          Read the English translation, or side-by-side with the Ukrainian original
+        </p>
+      </div>
+
+      <!-- Text Size -->
+      <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+        <p id="fontScaleLabel" class="settings-label">Text Size</p>
+        <div class="grid grid-cols-4 gap-2" id="fontScaleGroup" role="group" aria-labelledby="fontScaleLabel">
+          <button type="button" data-font-scale="s" class="font-scale-btn settings-choice" style="font-size:0.8rem" aria-label="Small text">A</button>
+          <button type="button" data-font-scale="m" class="font-scale-btn settings-choice" style="font-size:0.95rem" aria-label="Medium text">A</button>
+          <button type="button" data-font-scale="l" class="font-scale-btn settings-choice" style="font-size:1.1rem" aria-label="Large text">A</button>
+          <button type="button" data-font-scale="xl" class="font-scale-btn settings-choice" style="font-size:1.3rem" aria-label="Extra large text">A</button>
+        </div>
+      </div>
+
+      <!-- Font Selection -->
+      <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+        <label for="fontSelect" class="settings-label block">Reading Font</label>
+        <select
+          id="fontSelect"
+          class="w-full min-h-11 lg:min-h-0 px-3 py-2 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-md text-base lg:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <option value="Noto Serif">Noto Serif (Default)</option>
+          <option value="PT Serif">PT Serif</option>
+          <option value="Merriweather">Merriweather</option>
+          <option value="Georgia">Georgia</option>
+        </select>
+      </div>
+
+      <!-- Dark mode (compact only; wide screens have the toolbar button) -->
+      <div class="lg:hidden px-4 py-1 border-b border-gray-200 dark:border-gray-700">
+        <label class="settings-switch">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Dark Mode</span>
+          <span class="relative flex-shrink-0">
+            <input type="checkbox" id="darkModeSwitch" class="sr-only peer" />
+            <span class="block w-11 h-6 bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-blue-600 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500 transition-colors"></span>
+            <span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Line Numbers Toggle -->
+      <div class="px-4 py-1 lg:py-3 border-b border-gray-200 dark:border-gray-700">
+        <label class="settings-switch">
+          <span>
+            <span class="block text-sm font-medium text-gray-700 dark:text-gray-300">Line Numbers</span>
+            <span class="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">Show line numbers in Ukrainian text column</span>
+          </span>
+          <span class="relative flex-shrink-0">
+            <input type="checkbox" id="lineNumbersToggle" class="sr-only peer" />
+            <span class="block w-11 h-6 bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-blue-600 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500 transition-colors"></span>
+            <span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Translator's notes toggle (off by default) -->
+      <div class="px-4 py-1 lg:py-3">
+        <label class="settings-switch">
+          <span>
+            <span class="block text-sm font-medium text-gray-700 dark:text-gray-300">Translator's Notes</span>
+            <span class="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">Show notes on hard choices after the passages they concern</span>
+          </span>
+          <span class="relative flex-shrink-0">
+            <input type="checkbox" id="uncertaintiesToggle" class="sr-only peer" />
+            <span class="block w-11 h-6 bg-gray-300 dark:bg-gray-600 rounded-full peer-checked:bg-blue-600 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500 transition-colors"></span>
+            <span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+          </span>
+        </label>
       </div>
     </div>
   </div>
@@ -206,27 +282,117 @@ const base = import.meta.env.BASE_URL;
       darkModeBtn.addEventListener('click', window.toggleDarkMode);
     }
 
-    // Settings dropdown toggle
-    const settingsToggle = document.getElementById('settingsToggle');
+    // Settings panel: a bottom sheet below 1024px, a dropdown above. Opened by the
+    // header menu button, the header gear, or the bottom bar's Settings button.
     const settingsMenu = document.getElementById('settingsMenu');
+    const settingsBackdrop = document.getElementById('settingsBackdrop');
+    const settingsToggles = document.querySelectorAll<HTMLElement>('[data-settings-toggle]');
+    const darkModeSwitch = document.getElementById('darkModeSwitch') as HTMLInputElement | null;
+    const compact = window.matchMedia('(max-width: 1023px)');
+    let opener: HTMLElement | null = null;
 
-    if (settingsToggle && settingsMenu) {
-      settingsToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        settingsMenu.classList.toggle('hidden');
-      });
+    if (settingsMenu) {
+      const isOpen = () => !settingsMenu.classList.contains('hidden');
 
-      // Close menu when clicking outside
-      document.addEventListener('click', (e) => {
-        if (!settingsMenu.contains(e.target as Node) && !settingsToggle.contains(e.target as Node)) {
-          settingsMenu.classList.add('hidden');
+      const setExpanded = (open: boolean) =>
+        settingsToggles.forEach((t) => t.setAttribute('aria-expanded', String(open)));
+
+      // While the sheet is open, everything else on the page is inert: focus and
+      // screen readers stay inside it (aria-modal alone does not stop Tab).
+      let inerted: HTMLElement[] = [];
+      const setBackgroundInert = (on: boolean) => {
+        if (!on) {
+          inerted.forEach((el) => el.removeAttribute('inert'));
+          inerted = [];
+          return;
         }
+        const outside = [
+          ...Array.from(document.body.children).filter((el) => !el.contains(settingsMenu)),
+          document.getElementById('headerBar'),
+        ];
+        inerted = outside.filter(
+          (el): el is HTMLElement => el instanceof HTMLElement && !el.hasAttribute('inert')
+        );
+        inerted.forEach((el) => el.setAttribute('inert', ''));
+      };
+
+      const openPanel = (from: HTMLElement) => {
+        opener = from;
+        settingsMenu.classList.remove('hidden');
+        settingsBackdrop?.classList.remove('hidden');
+        setExpanded(true);
+        if (compact.matches) {
+          // Sheet: lock the page behind it and move focus into it.
+          document.documentElement.classList.add('sheet-open');
+          settingsMenu.setAttribute('aria-modal', 'true');
+          setBackgroundInert(true);
+          settingsMenu.focus({ preventScroll: true });
+        }
+      };
+
+      const closePanel = (restoreFocus = false) => {
+        if (!isOpen()) return;
+        settingsMenu.classList.add('hidden');
+        settingsBackdrop?.classList.add('hidden');
+        settingsMenu.removeAttribute('aria-modal');
+        setBackgroundInert(false);
+        document.documentElement.classList.remove('sheet-open');
+        setExpanded(false);
+        if (restoreFocus) opener?.focus({ preventScroll: true });
+        opener = null;
+      };
+
+      settingsToggles.forEach((toggle) =>
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (isOpen()) closePanel(true);
+          else openPanel(toggle);
+        })
+      );
+
+      document.getElementById('settingsClose')?.addEventListener('click', () => closePanel(true));
+
+      // Close when tapping outside (including the backdrop)
+      document.addEventListener('click', () => closePanel());
+
+      // Prevent the panel from closing when tapping inside it
+      settingsMenu.addEventListener('click', (e) => e.stopPropagation());
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen()) closePanel(true);
       });
 
-      // Prevent menu from closing when clicking inside
-      settingsMenu.addEventListener('click', (e) => {
-        e.stopPropagation();
+      // Rotating a tablet across the breakpoint swaps sheet and dropdown; start clean.
+      compact.addEventListener('change', () => closePanel());
+    }
+
+    // Dark mode switch inside the sheet (the toolbar button covers wide screens).
+    // Follow the theme however it changes (switch, toolbar button, D key).
+    if (darkModeSwitch) {
+      const syncDarkSwitch = () => {
+        darkModeSwitch.checked = document.documentElement.classList.contains('dark');
+      };
+      syncDarkSwitch();
+      new MutationObserver(syncDarkSwitch).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class'],
       });
+    }
+    darkModeSwitch?.addEventListener('change', () => {
+      const wantDark = darkModeSwitch.checked;
+      if (document.documentElement.classList.contains('dark') !== wantDark && typeof window.toggleDarkMode === 'function') {
+        window.toggleDarkMode();
+      }
+    });
+
+    // Short placeholder where the search box is narrow
+    const searchBox = document.getElementById('searchInput') as HTMLInputElement | null;
+    if (searchBox) {
+      const setPlaceholder = () => {
+        searchBox.placeholder = compact.matches ? 'Search' : 'Search Ukrainian or English text...';
+      };
+      setPlaceholder();
+      compact.addEventListener('change', setPlaceholder);
     }
 
     // Initialize settings from localStorage
@@ -237,9 +403,11 @@ const base = import.meta.env.BASE_URL;
     const readingModeBtns = document.querySelectorAll<HTMLButtonElement>('.reading-mode-btn');
     const applyReadingMode = (mode: string) => {
       document.documentElement.setAttribute('data-lang-mode', mode);
-      readingModeBtns.forEach((b) =>
-        b.classList.toggle('active', b.dataset.readingMode === mode)
-      );
+      readingModeBtns.forEach((b) => {
+        const on = b.dataset.readingMode === mode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
     };
     applyReadingMode(localStorage.getItem('readingMode') || 'en');
     readingModeBtns.forEach((btn) => {
@@ -254,9 +422,11 @@ const base = import.meta.env.BASE_URL;
     const fontScaleBtns = document.querySelectorAll<HTMLButtonElement>('.font-scale-btn');
     const applyFontScale = (scale: string) => {
       document.documentElement.setAttribute('data-font-scale', scale);
-      fontScaleBtns.forEach((b) =>
-        b.classList.toggle('active', b.dataset.fontScale === scale)
-      );
+      fontScaleBtns.forEach((b) => {
+        const on = b.dataset.fontScale === scale;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
     };
     applyFontScale(localStorage.getItem('fontScale') || 'm');
     fontScaleBtns.forEach((btn) => {
