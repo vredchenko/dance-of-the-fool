@@ -25,8 +25,17 @@ import zipfile
 from collections import OrderedDict
 
 from book_markup import (
-    ANNOTATION, CHAPTER, CHUNK_COUNT, DISCLAIMER, FILE_HEADER, PAGE, PART,
-    SOURCE_EPUB, TITLE, chunk_path, iter_headings,
+    ANNOTATION,
+    CHAPTER,
+    CHUNK_COUNT,
+    DISCLAIMER,
+    FILE_HEADER,
+    PAGE,
+    PART,
+    SOURCE_EPUB,
+    TITLE,
+    chunk_path,
+    iter_headings,
 )
 
 LEFTOVERS = [
@@ -37,14 +46,14 @@ LEFTOVERS = [
 ]
 
 
-def source_chapter_counts() -> "OrderedDict[int, int]":
+def source_chapter_counts() -> OrderedDict[int, int]:
     """Chapters per part in the source EPUB (headings and bare-number paragraphs)."""
-    counts: "OrderedDict[int, int]" = OrderedDict()
+    counts: OrderedDict[int, int] = OrderedDict()
     part = 0
     with zipfile.ZipFile(SOURCE_EPUB) as z:
         for name in sorted(n for n in z.namelist() if re.match(r"index_split_\d+\.xhtml$", n)):
             doc = z.read(name).decode("utf-8")
-            for m in re.finditer(r"<(h1|h5|p)\b[^>]*>(.*?)</\1>", doc, re.S):
+            for m in re.finditer(r"<(h1|h5|p)\b[^>]*>(.*?)</\1>", doc, re.DOTALL):
                 text = " ".join(html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).split())
                 if m.group(1) == "h1":
                     pm = re.fullmatch(r"Частина (\d+)", text)
@@ -64,7 +73,7 @@ def check_lines() -> list[str]:
     for chunk in range(1, CHUNK_COUNT + 1):
         path = chunk_path(chunk)
         lines = path.read_text(encoding="utf-8").split("\n")
-        where = lambda n: f"{path.name}:{n}"
+        where = lambda n, p=path: f"{p.name}:{n}"
         header = FILE_HEADER.match(lines[0])
         if not header or int(header.group(3)) != chunk:
             errors.append(f"{where(1)}: file header should read "

@@ -29,8 +29,6 @@ except ImportError:
     REPORTLAB_AVAILABLE = False
     print("⚠ Warning: reportlab not installed. Install with: pip install reportlab")
 
-from book_markup import split_annotation
-
 REPO_ROOT = Path(__file__).parent.parent
 
 
@@ -51,9 +49,6 @@ def load_translation_chunks() -> List[Dict[str, Any]]:
         # For reader-friendly output, get clean content without chunk/page headers
         # Remove the main header (# Translation: Pages X-Y (Chunk N/39))
         content = re.sub(r'^#\s+Translation:.*?\n', '', content, flags=re.MULTILINE, count=1)
-
-        # The annotation (publisher's blurb) is front matter, placed after the title page
-        content, annotation = split_annotation(content)
 
         # Remove page markers (## Page N)
         content = re.sub(r'^##\s+Page\s+\d+\n', '', content, flags=re.MULTILINE)
@@ -94,7 +89,6 @@ def load_translation_chunks() -> List[Dict[str, Any]]:
         chunks.append({
             "chunk_number": chunk_num,
             "content": content,
-            "annotation": annotation,
             "uncertainties": uncertainties
         })
 
@@ -280,13 +274,6 @@ def generate_pdf(output_path: Path, include_uncertainties: bool = False):
     if include_uncertainties:
         story.append(Paragraph("(with translator notes)", styles['BookSubtitle']))
     story.append(PageBreak())
-
-    # Annotation (publisher's blurb) on the page after the title page
-    annotation = next((c['annotation'] for c in chunks if c['annotation']), '')
-    if annotation:
-        story.append(Spacer(1, 1.5*inch))
-        story.extend(markdown_to_flowables(annotation, styles))
-        story.append(PageBreak())
 
     # Process chunks in chapter groups - natural reading flow without chunk/page headers
     # Group into larger chapters (every 7 chunks, same as EPUB)

@@ -14,9 +14,7 @@ And outputs:
 import json
 import re
 from pathlib import Path
-from typing import List, Dict, Any, Tuple
-
-from book_markup import ANNOTATION
+from typing import List, Dict, Any
 
 # Paths
 REPO_ROOT = Path(__file__).parent.parent
@@ -145,10 +143,9 @@ def parse_uncertainty_md(chunk_num: int) -> List[Dict[str, Any]]:
 
     return uncertainties
 
-def build_complete_data() -> Tuple[List[Dict[str, Any]], Dict[str, str]]:
-    """Build complete translation dataset, and the book's annotation (blurb)"""
+def build_complete_data() -> List[Dict[str, Any]]:
+    """Build complete translation dataset"""
     chunks = []
-    annotation = {"english": "", "ukrainian": ""}
 
     for chunk_num in range(1, 40):  # 1-39
         print(f"Processing chunk {chunk_num:02d}...")
@@ -203,14 +200,6 @@ def build_complete_data() -> Tuple[List[Dict[str, Any]], Dict[str, str]]:
                     "translation": unc["current_translation"]
                 })
 
-        # The annotation (publisher's blurb, page 2) is book metadata, not reading text:
-        # lift it out of the page so the reader opens on the title and dedication
-        for pg in page_map.values():
-            if pg["english_text"].startswith(ANNOTATION):
-                annotation["english"] = pg["english_text"][len(ANNOTATION):].strip()
-                annotation["ukrainian"] = re.sub(r"^Annotation\s+", "", pg["ukrainian_text"]).strip()
-                pg.update(english_text="", ukrainian_text="", char_count=0, word_count=0)
-
         # Pages with no text in either language (the cover) are not part of the reading flow
         page_numbers = sorted(
             pn for pn, pg in page_map.items()
@@ -234,7 +223,7 @@ def build_complete_data() -> Tuple[List[Dict[str, Any]], Dict[str, str]]:
             "pages": [page_map[pn] for pn in page_numbers]
         })
 
-    return chunks, annotation
+    return chunks
 
 def main():
     """Main entry point"""
@@ -242,7 +231,7 @@ def main():
     print("Building translation data for web UI...")
     print("=" * 60)
 
-    chunks, annotation = build_complete_data()
+    chunks = build_complete_data()
 
     # Calculate statistics
     total_pages = sum(len(c['pages']) for c in chunks)
@@ -259,7 +248,6 @@ def main():
         "total_pages": 468,
         "actual_pages_with_content": total_pages,
         "total_uncertainties": total_uncertainties,
-        "annotation": annotation,
         "chunks": chunks
     }
 

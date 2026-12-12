@@ -25,9 +25,8 @@ the book's structure. `tools/book_markup.py` holds the patterns;
   page marker. No section breaks (`***`, `---`): the source has none.
 - No production notes in the text (placeholders, "End of chunk", "continued").
   Notes about the translation go in `translation_chunk_NN_uncertainty.md`.
-- The annotation is book metadata, not reading text: the web build moves it out of
-  the reader into `annotation` in the data file; the PDF and EPUB put it on the page
-  after the title page, and the EPUB also uses it as the book description.
+- The annotation stays where the source has it, on page 2, so the reader, the PDF
+  and the EPUB open on it. Whether it moves to front matter is open (issue #51).
 - Names and recurring terms: [`book/GLOSSARY.md`](../book/GLOSSARY.md).
 
 The book has 4 parts with 9, 33, 18 and 15 chapters. Check before committing:
