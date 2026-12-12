@@ -227,14 +227,11 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False):
     if cover_path.exists():
         with open(cover_path, 'rb') as f:
             cover_content = f.read()
-        # Add cover image as a regular item for use in title page
-        cover_image = epub.EpubImage(
-            uid="cover_image",
-            file_name="images/cover.png",
-            media_type="image/png",
-            content=cover_content
-        )
-        book.add_item(cover_image)
+        # Declare the image as the book's cover (EPUB 3 `cover-image` property plus
+        # the EPUB 2 `<meta name="cover">`), so Apple Books, Kindle and other
+        # library views show it as the thumbnail. It is also shown on the title
+        # page below, so no separate cover page is generated.
+        book.set_cover("images/cover.png", cover_content, create_page=False)
         has_cover = True
 
     # Create title page

@@ -1,0 +1,35 @@
+---
+// Served by GitHub Pages for any unknown path under the site. Deliberately plain:
+// its job is to get the visitor back into the book.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Page not found — The Dance of the Fool">
+  <Header />
+
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center">
+    <p class="text-sm uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold mb-2">404</p>
+    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">This page is not in the book</h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-4 leading-relaxed">
+      The link may be mistyped, or the page may have moved.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3 justify-center">
+      <a
+        href={`${base}book/`}
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-sm transition-colors"
+      >
+        Start reading
+      </a>
+      <a
+        href={base}
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 font-medium transition-colors"
+      >
+        Home and contents
+      </a>
+    </div>
+  </main>
+</BaseLayout>

@@ -60,7 +60,7 @@ const total = translationData.total_chunks;
     <div class="mt-12 pt-8 border-t border-gray-300 dark:border-gray-700 max-w-[40rem] mx-auto reader-lede">
       <div class="flex items-center justify-between gap-3">
         <a
-          href={chunk_number > 1 ? `${base}chunk/${String(chunk_number - 1).padStart(2, '0')}` : '#'}
+          href={chunk_number > 1 ? `${base}chunk/${String(chunk_number - 1).padStart(2, '0')}/` : '#'}
           class={`px-5 py-3 rounded-lg font-medium transition-colors ${
             chunk_number > 1
               ? 'bg-blue-600 hover:bg-blue-700 text-white'
@@ -79,7 +79,7 @@ const total = translationData.total_chunks;
         </a>
 
         <a
-          href={chunk_number < total ? `${base}chunk/${String(chunk_number + 1).padStart(2, '0')}` : '#'}
+          href={chunk_number < total ? `${base}chunk/${String(chunk_number + 1).padStart(2, '0')}/` : '#'}
           class={`px-5 py-3 rounded-lg font-medium transition-colors ${
             chunk_number < total
               ? 'bg-blue-600 hover:bg-blue-700 text-white'
@@ -102,9 +102,9 @@ const total = translationData.total_chunks;
       const chunkNum = parseInt(window.location.pathname.replace(/\/$/, '').split('/').pop() || '0');
 
       if (e.key === 'ArrowLeft' && chunkNum > 1) {
-        window.location.href = `${base}chunk/${String(chunkNum - 1).padStart(2, '0')}`;
+        window.location.href = `${base}chunk/${String(chunkNum - 1).padStart(2, '0')}/`;
       } else if (e.key === 'ArrowRight' && chunkNum < total) {
-        window.location.href = `${base}chunk/${String(chunkNum + 1).padStart(2, '0')}`;
+        window.location.href = `${base}chunk/${String(chunkNum + 1).padStart(2, '0')}/`;
       }
     });
   </script>
