@@ -79,7 +79,20 @@ const maxPage = lastPage ? lastPage.page_number : translationData.total_pages;
       },
       { threshold: 0.5, rootMargin: '-100px 0px -50% 0px' }
     );
-    document.querySelectorAll('[id^="page-"]').forEach((el) => observer.observe(el));
+    // Start rewriting the hash only after the page the reader was sent to is on
+    // screen. WebKit scrolls to a URL fragment late, around load; if the observer
+    // has already replaced the hash by then (with #page-1), Safari follows that
+    // instead and search results and "Resume" open at the top of the book.
+    const target = location.hash.startsWith('#page-') ? document.getElementById(location.hash.slice(1)) : null;
+    const startTracking = () => {
+      if (target) {
+        const top = target.getBoundingClientRect().top;
+        if (top < -40 || top > window.innerHeight / 2) target.scrollIntoView({ block: 'start' });
+      }
+      setTimeout(() => document.querySelectorAll('[id^="page-"]').forEach((el) => observer.observe(el)), 500);
+    };
+    if (document.readyState === 'complete') startTracking();
+    else window.addEventListener('load', startTracking, { once: true });
 
     const jumpTo = (n) => {
       const el = document.getElementById(`page-${n}`);
