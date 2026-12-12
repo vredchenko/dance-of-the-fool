@@ -1,0 +1,13 @@
+---
+import ReadingPage from '../components/ReadingPage.astro';
+import { readingOrder } from '../lib/book';
+
+// The author's afterword, after the last chapter
+const stop = readingOrder[readingOrder.length - 1];
+---
+
+<ReadingPage stop={stop} title={`${stop.label} — The Dance of the Fool`}>
+  <header slot="heading" class="chapter-head">
+    <h1 class="chapter-title"><span class="part-title">{stop.label}</span></h1>
+  </header>
+</ReadingPage>
