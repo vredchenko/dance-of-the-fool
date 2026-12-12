@@ -18,6 +18,9 @@ A seam is joined only when the page's last paragraph plainly stops mid-sentence
 (see :func:`continues_onto`). Anything that ends like a sentence, a heading, a
 scene break or a fully emphasised line is left alone.
 
+The markup itself is described in tools/README.md ("Markup convention") and
+checked by tools/check-structure.py; this module only reads it.
+
 Standard library only, so the web build can import it with a bare ``python3``.
 """
 
@@ -164,8 +167,7 @@ def continues_onto(last: Block, first: Block) -> bool:
     when it trails off with an ellipsis and the next page carries on in lower
     case. A colon followed by a quotation or a capital is the book's way of
     introducing a new line of dialogue, so that stays a break. Headings,
-    scene breaks and fully emphasised lines (``*End of Chunk 01*``,
-    ``**27**``) never join.
+    scene breaks and fully emphasised lines (the dedication) never join.
     """
     if last.kind != "p" or first.kind != "p":
         return False
@@ -199,7 +201,6 @@ def join_text(head: str, tail: str) -> str:
 
 _CHUNK_TITLE = re.compile(r"\A\s*#\s+Translation\b[^\n]*\n?")  # either title style
 _PAGE_HEADING = re.compile(r"^##\s+Page\s+(\d+)\b([^\n]*)$", re.M)
-_SECTION_SUFFIX = re.compile(r"^\s*\(Section\s+(\d+)\)\s*$")
 _HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 _BREAK = re.compile(r"^(?:\*\s*){3,}$|^(?:-\s*){3,}$|^(?:_\s*){3,}$")
 
@@ -249,23 +250,6 @@ def _sections(chunk: int, path: Path) -> Iterator[tuple[int, str, str]]:
         _warn(f"{path.name}: text before the first page heading is ignored")
     for i in range(1, len(parts), 3):
         yield int(parts[i]), parts[i + 1], parts[i + 2].strip()
-
-
-def _suffix_blocks(path: Path, page: int, suffix: str) -> list[Block]:
-    """Blocks implied by extra text on a page heading (``## Page 364 (Section 17)``).
-
-    Some chapters are marked only this way. ``(Section N)`` becomes a chapter
-    number heading; anything else is dropped with a warning, because the text
-    it names is already in the page body.
-    """
-    suffix = suffix.strip()
-    if not suffix:
-        return []
-    section = _SECTION_SUFFIX.match(suffix)
-    if section:
-        return [Block("h3", section.group(1))]
-    _warn(f"{path.name}: dropped page heading text 'Page {page} {suffix}'")
-    return []
 
 
 def _append(page: Page, blocks: list[Block]) -> None:
@@ -370,7 +354,9 @@ def _place_note(pages: list[Page], index: int, note: Note) -> None:
 
     The paragraph is the first one that contains a phrase the note quotes from
     the translation, looked for on the note's own page and then nearby. A
-    note that quotes nothing findable follows the last paragraph of its page.
+    note that quotes nothing findable follows the last paragraph of its page,
+    or of the nearest earlier page with text (some page markers are empty
+    because their chunk was translated under coarser page headings).
     """
     needles = _needles(note)
     for offset in _NOTE_SEARCH_ORDER if needles else ():
@@ -381,11 +367,12 @@ def _place_note(pages: list[Page], index: int, note: Note) -> None:
             if any(needle in text for needle in needles):
                 block.notes.append(note)
                 return
-    candidates = [b for b in pages[index].blocks if b.kind != "break"]
-    if candidates:
-        candidates[-1].notes.append(note)
-    else:
-        _warn(f"note for page {note.page} has no text to follow")
+    for page in reversed(pages[: index + 1]):
+        candidates = [b for b in page.blocks if b.kind != "break"]
+        if candidates:
+            candidates[-1].notes.append(note)
+            return
+    _warn(f"note for page {note.page} has no text to follow")
 
 
 # ---------------------------------------------------------------------------
@@ -396,9 +383,9 @@ def _place_note(pages: list[Page], index: int, note: Note) -> None:
 def load_pages(v1_dir: Path = V1_DIR) -> list[Page]:
     """All English pages in reading order, each with its notes placed.
 
-    Consecutive sections with the same page number (a chunk that ran one page
-    long, a repeated heading) become one page, so no text is lost. A note
-    whose page has no English section goes to the nearest earlier page.
+    The convention allows one marker per page; if a page number repeats all
+    the same, its sections become one page, so no text is lost. A note whose
+    page has no English section goes to the nearest earlier page.
     """
     pages: list[Page] = []
     notes: list[Note] = []
@@ -408,7 +395,11 @@ def load_pages(v1_dir: Path = V1_DIR) -> list[Page]:
             _warn(f"{path.name} not found")
             continue
         for number, suffix, markdown in _sections(chunk, path):
-            blocks = _suffix_blocks(path, number, suffix) + parse_blocks(markdown)
+            if suffix.strip():
+                _warn(
+                    f"{path.name}: text after 'Page {number}' in its marker is dropped"
+                )
+            blocks = parse_blocks(markdown)
             if pages and pages[-1].number == number:
                 _append(pages[-1], blocks)
                 pages[-1].chunk = chunk
