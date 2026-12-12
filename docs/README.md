@@ -8,6 +8,7 @@ at the [project README](../README.md) or [read it online](https://vredchenko.git
 | Note | What it covers |
 |------|----------------|
 | [VERSIONING.md](VERSIONING.md) | Version numbers (book · website · other) and how a release is cut |
+| [design/IDENTITY.md](design/IDENTITY.md) | The visual identity: palette, type and the twelve plates |
 | [TRANSLATION_EXPORT.md](TRANSLATION_EXPORT.md) | Exporting the translation to PDF and EPUB |
 | [WEBUI_SETUP.md](WEBUI_SETUP.md) | Running the web reader locally |
 | [WEBUI_DEVPLAN.md](WEBUI_DEVPLAN.md) | The web reader's original development plan |
