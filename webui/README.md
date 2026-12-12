@@ -60,6 +60,7 @@ The build process:
 ```
 webui/
 ├── public/              # Static assets
+│   ├── book-cover.png     # Share card and PDF/EPUB source; pages use WebP copies built from it
 │   └── favicon.svg
 ├── src/
 │   ├── components/      # Reusable components
@@ -79,12 +80,13 @@ webui/
 │   │   ├── part-[part]/
 │   │   │   └── chapter-[chapter].astro  # One page per chapter
 │   │   ├── disclaimer.astro       # The author's afterword
-│   │   ├── search-index.json.ts   # Whole-book search index, fetched on demand
+│   │   ├── search-[lang].json.ts  # Search indexes (en, uk), fetched on first search
 │   │   ├── book.astro             # Old address: redirects to a chapter
 │   │   └── chunk/[id].astro       # Old addresses: redirect to a chapter
 │   ├── data/
 │   │   └── translation-data.json  # Generated
 │   └── styles/
+│       ├── fonts.css              # Self-hosted fonts (@fontsource), Latin + Cyrillic
 │       └── global.css
 ├── package.json
 ├── astro.config.mjs
