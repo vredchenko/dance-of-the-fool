@@ -2,7 +2,11 @@
 
 ## Page 157
 
-but the sound got louder, and now it was impossible not to recognize it. Quantum hell! Security had raised combat drones into the sky! I hadn't accounted for that at all... And I needed to get back, damn it, through the most lit-up areas. No, now that's definitely too big a risk... Then where?
+### 14
+
+They weren't shouting at me, just calling to each other—two stormtroopers. But they were most likely looking for me. I carefully looked around. It seems no one's noticed me yet. And I quickly lay down right on the lawn. Safer this way, but for how long... If they find me like this, explaining everything with a fight with my wife will be even harder. And you can't lie on the cold ground for long. Now it became clear that walking around the camp was a completely idiotic idea. I cursed myself for completely forgetting about the patrols looking for suspicious people after the shooting in the hospital.
+
+Need to get home. I rolled onto my side, considering a possible route. Turns out I'd managed to walk quite far. Just then I heard distant metallic buzzing—as if someone had started a sawmill in the middle of the night. For about a second I still had a tiny hope it was something else, but the sound got louder, and now it was impossible not to recognize it. Quantum hell! Security had raised combat drones into the sky! I hadn't accounted for that at all... And I needed to get back, damn it, through the most lit-up areas. No, now that's definitely too big a risk... Then where?
 
 I rolled onto my other side and looked around... Fifty meters from me was the officers' cottage where Irma lived. It felt like otherworldly forces were playing a joke on me: if it comes out anywhere that after this fight I went to Irma's, the conflict with Vira will never be smoothed over with any words. You probably couldn't think of anything worse. But if I didn't want to spend the rest of the night being interrogated, I needed to quickly hide in a safe place. And preferably stay there till morning. And the only safe place I could reach quickly was Irma's cottage.
 
@@ -166,6 +170,8 @@ This time before me was an absolutely healthy brain, without any tumors or anoma
 
 ## Page 163
 
+### 15
+
 Irma closed the tablet.
 
 "That's enough for you today."
@@ -193,8 +199,6 @@ She threw off her bathrobe, for a moment standing before me completely naked aga
 She looked at me as if trying to understand what exactly was bothering me.
 
 "Come on! You really decided I want to sleep with you?"
-
-## Page 163
 
 I realized this probably does look exactly like that, and got embarrassed. The uniform was wet and dirty, I couldn't get into clean sheets like this... I quickly undressed and, in my underwear and undershirt, lay as far from her as I could. For some time I lay as if I'd swallowed a poker, and then sleep started to take over. I just needed to relax and fall asleep...
 
@@ -229,6 +233,8 @@ I turned over. Irma was sleeping with her back to me, curled up in a ball. I tri
 Oh God... It's started... My arm fell onto my knees. With an awkward movement I brought it to my face, almost hitting myself. The shoulder worked, but the hand was as if dead. Grabbing the numb right hand with my left palm, I started massaging it... Not now... What will happen to Vira if I become a fool here, in another galaxy... Please, Lord, not now!
 
 ## Page 165
+
+### 16
 
 The finest needles pierced my fingers and started pricking somewhere deep-deep, as if breaking through with nerve endings from another reality. My heart pounded wildly. Sweat broke out on my forehead. After a few more seconds of energetic rubbing I felt how a hot wave of blood flowed to my arm... But the "needles" didn't want to disappear yet, and the fingertips felt almost nothing, as if they were made of latex.
 

@@ -1,14 +1,14 @@
-# Translation: Chunk 30 (Pages 349-360)
+# Translation: Pages 349-360 (Chunk 30/39)
 
 ## Page 349
 
 ...would have taken more than one from the infected planet. Irma decided that I should live!
 
-I was stunned. And not so much by what I heard as by Vandlyk's intonation. It sounded like the truth. Like the holiest truth in her life.
+I was stunned. And not so much by what I heard as by Vandlik's intonation. It sounded like the truth. Like the holiest truth in her life.
 
 "Wait a minute... Irma was in the infirmary, why would the 'Artillerist' contact a person who's dying?"
 
-"Who's dying?" Vandlyk didn't understand. "Irma?"
+"Who's dying?" Vandlik didn't understand. "Irma?"
 
 "She had cancer, stage four!"
 
@@ -20,29 +20,29 @@ I was stunned. And not so much by what I heard as by Vandlyk's intonation. It so
 
 "I saw the scans! And she told me herself. She started having headaches and vomiting, they shoved her into the medical unit..." I recalled her story there, at site "Two Zeros." "Put a hospital nightgown on her..."
 
-"A fucking one," Vandlyk suddenly corrected.
+"A fucking one," Vandlik suddenly corrected.
 
 "What?"
 
 She had an impassive look.
 
-"In the original, 'fucking,'" Vandlyk raised her eyes as if remembering. "'Three months after arrival came the headaches, vomiting and other shit; they shoved me into the medical unit, put this fucking hospital nightgown on me, like "ready to meet the pathologist"'... Blah-blah-blah, I don't remember the rest... Our favorite movie."
+"In the original, 'fucking,'" Vandlik raised her eyes as if remembering. "'Three months after arrival came the headaches, vomiting and other shit; they shoved me into the medical unit, put this fucking hospital nightgown on me, like "ready to meet the pathologist"'... Blah-blah-blah, I don't remember the rest... Our favorite movie."
 
 "In what sense?"
 
 "In the literal sense: it's a quote from a film. And Irma didn't spend a single day in the medical unit."
 
-A smirk flashed in Vandlyk's eyes.
+A smirk flashed in Vandlik's eyes.
 
 "No..." I shook my head, as if hoping this would help keep reality from falling apart. "You're confusing... She wasn't talking about a film, but about what actually happened... Irma was lying in the medical unit, heard gunfire and..."
 
-"That's all correct," Vandlyk interrupted. "Only not Irma, but the film's heroine. It's called 'The Fifth Stage.' One woman arrives on Mars with her husband and little daughter and learns she has cancer. There's no point flying to Earth, the flight will only finish her off. The suffering begins, the whole set of denial, bargaining, anger, and whatever else..." Vandlyk had a completely carefree look, as if we were sitting in some café sipping lemonade. "Then..."
+"That's all correct," Vandlik interrupted. "Only not Irma, but the film's heroine. It's called 'The Fifth Stage.' One woman arrives on Mars with her husband and little daughter and learns she has cancer. There's no point flying to Earth, the flight will only finish her off. The suffering begins, the whole set of denial, bargaining, anger, and whatever else..." Vandlik had a completely carefree look, as if we were sitting in some café sipping lemonade. "Then..."
 
 ## Page 350
 
 "...a riot breaks out in the Martian prison, the inmates break through into the underground town and seize it. Our heroine is completely helpless at this time. But at some point she realizes that the terminal illness is her strength, and there's no other way to save her family. She takes a full backpack of mining explosives and goes to the bandits. Before arranging a mass grave for them, she records a message to her little daughter, whom she'll never see again. It began with the words 'If you're listening to this, it means you and dad escaped, returned to Earth, and you're already eighteen...' And closer to the end, that's where it talks about the fucking nightgown and the shooting. And Irma and I always cried at that part. We watched it a hundred times."
 
-I sat completely bewildered. I would never have believed Vandlyk... But she quoted word for word what Irma had told me... "She's lying," pounded in my head. "This can't be true. Shouldn't be true. I don't want this to be true..."
+I sat completely bewildered. I would never have believed Vandlik... But she quoted word for word what Irma had told me... "She's lying," pounded in my head. "This can't be true. Shouldn't be true. I don't want this to be true..."
 
 "Why? Why would she make up a whole story?"
 
@@ -50,7 +50,7 @@ I sat completely bewildered. I would never have believed Vandlyk... But she quot
 
 "Wait-wait-wait..." one thought flashed in my head, and I grabbed it with both hands. "If there's one quarantine spot on the ship, and Irma decides who will live... Then why doesn't she fly herself? You'll say she loved you more than life?"
 
-"Nathan," Vandlyk answered sadly. "She didn't want to live without him..."
+"Nathan," Vandlik answered sadly. "She didn't want to live without him..."
 
 "Nathan Gog?"
 
@@ -72,7 +72,7 @@ My head spun sickeningly from the fact that each of her words turned everything 
 
 I almost mentioned the reapers but bit my tongue in time.
 
-"Works?" Vandlyk even chuckled. "Did Irma tell you that?"
+"Works?" Vandlik even chuckled. "Did Irma tell you that?"
 
 "Why would she drag me to the research station then? For coffee grounds?"
 
@@ -88,7 +88,7 @@ I flinched, suddenly remembering that this was an interrogation, and I was a det
 
 "What's there to think! In the morning we'll bring her here, and I'll ask."
 
-"Don't you dare touch her!" I blurted out unexpectedly, though honestly, I hadn't planned to. It just burst out. Because Vandlyk seemed to deliberately go after everything dear to me.
+"Don't you dare touch her!" I blurted out unexpectedly, though honestly, I hadn't planned to. It just burst out. Because Vandlik seemed to deliberately go after everything dear to me.
 
 "Defending her? I understand you. She knows how to be pleasant, doesn't she? Smart, interesting. What did she tell you? What a bastard I am?"
 
@@ -108,7 +108,7 @@ I didn't know what to answer.
 
 "I remember how we first talked by video channel... She said then: 'Thank you for coming back for me.' And I broke down crying..."
 
-Muscles unexpectedly played on Vandlyk's face. Her thin lips twisted and went white.
+Muscles unexpectedly played on Vandlik's face. Her thin lips twisted and went white.
 
 "Like a fool..." she spat out quietly. "And a few days later, Irma snuck onto the bridge and tried to activate the reverse jump mode. Such a turn of events, Gileleh! She simply decided to abandon all of us—and there were four hundred people here then—in this hell forever!"
 
@@ -118,19 +118,19 @@ Muscles unexpectedly played on Vandlyk's face. Her thin lips twisted and went wh
 
 She screamed this in my face, and her voice echoed off the walls with a short reverberation.
 
-Tiny droplets of saliva sprinkled my cheeks. Vandlyk pressed her lips together again.
+Tiny droplets of saliva sprinkled my cheeks. Vandlik pressed her lips together again.
 
 "Why are you telling me this?" I asked.
 
 "Why? Because it's not even your idea—to steal the arsenal! Now it's clear as day! And I couldn't understand how you could come up with such a thing! Turns out my friend tried hard here. Her roof is seriously gone, Gileleh. And you just ended up on the wrong team. But it's not too late to fix that!"
 
-I was silent. Vandlyk walked to the window and slapped the sensor panel. The plastic shade on the mirror slid up with a clink.
+I was silent. Vandlik walked to the window and slapped the sensor panel. The plastic shade on the mirror slid up with a clink.
 
-"So," Vandlyk said tiredly, "where's the arsenal?"
+"So," Vandlik said tiredly, "where's the arsenal?"
 
 "Alright..." I ventured. "But first I have one more question. Just give an honest answer, and I'll tell everything."
 
-I expected her to get angry. But it seemed the story had taken all of Vandlyk's strength. She just nodded.
+I expected her to get angry. But it seemed the story had taken all of Vandlik's strength. She just nodded.
 
 "What is factor 'B'?"
 
@@ -148,7 +148,7 @@ She nodded.
 
 "And here?"
 
-Vandlyk cast a quick glance at the mirror. Then nodded again.
+Vandlik cast a quick glance at the mirror. Then nodded again.
 
 "I understand what you're getting at," she finally said. "But since I promised to answer honestly... Factor 'B' for the Ix-Chel mission is the absence of capable relatives on Earth who could sue the Corps in forty years. Honest enough?"
 
@@ -196,7 +196,7 @@ Two took me under the arms and put me on my feet.
 
 And they dragged me to the door.
 
-**16**
+### 16
 
 We found ourselves in a long bright corridor, and I realized with surprise that all this time I'd been in our hospital building.
 
@@ -230,7 +230,7 @@ I see a third window and from afar fix my gaze into it. A few more steps... I ca
 
 The corridor turned once more, and we approached some doors. One of the guys applied his key card. When we crossed the threshold, I turned and managed to read the sign "infectious disease ward."
 
-Elevator. We wait. Where are they taking me? And I know the answer, don't I? I'm just afraid to admit it to myself—because then I'll have to do something. I'll have to fight, and that's scary and probably painful... And most importantly—without a chance... But this doesn't change the truth: they're taking me to execute Vandlyk's words. "And then with him in any case—it's all over."
+Elevator. We wait. Where are they taking me? And I know the answer, don't I? I'm just afraid to admit it to myself—because then I'll have to do something. I'll have to fight, and that's scary and probably painful... And most importantly—without a chance... But this doesn't change the truth: they're taking me to execute Vandlik's words. "And then with him in any case—it's all over."
 
 The elevator emitted a melodious "bam," and we entered.
 

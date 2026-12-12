@@ -82,7 +82,7 @@
 
 ## Page 333
 **Original:** Two moons description
-**Question:** Ish-Chel has two moons
+**Question:** Ix-Chel has two moons
 **Current translation:** "Both moons had risen... two saucers" (alien sky imagery)
 
 **Original:** Hail the size of peas
@@ -179,7 +179,7 @@ This chunk contains SHIVA ARSENAL REVEAL and INTERROGATION PSYCHOLOGY.
    - Gil believes Vira took Elza home
    - "If anything of Vira remains"
    - "Elza is my life. Without her—nothing makes sense"
-9. **ICE STORM**: Ish-Chel weather attack
+9. **ICE STORM**: Ix-Chel weather attack
    - Both moons hidden by clouds
    - Rain then hail (pea-sized)
    - Wind gusts knock Gil over

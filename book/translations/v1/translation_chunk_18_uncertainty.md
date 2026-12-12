@@ -25,7 +25,7 @@
 
 ## Page 210
 **Original:** "лісний чорт"
-**Question:** Literally "forest devil" - major predator species on Ix Chel
+**Question:** Literally "forest devil" - major predator species on Ix-Chel
 **Current translation:** "forest devil" (established alien creature name, consistent with prior usage)
 
 **Original:** "яйцеклад"

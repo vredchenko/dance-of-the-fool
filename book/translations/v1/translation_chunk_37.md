@@ -1,4 +1,4 @@
-# Translation - Chunk 37 (Pages 433-444)
+# Translation: Pages 433-444 (Chunk 37/39)
 
 ## Page 433
 
@@ -70,7 +70,7 @@ She shines the flashlight on her palm. Squints from the bright light.
 
 Vandlik clicks through the modes on the flashlight, switching until the lamp starts hysterically blinking.
 
-"And then we'll finally fly," she says. "But we won't see Lieutenant Hirshevich under any circumstances. So—thanks for the cooperation, Hillel. Time to say goodbye."
+"And then we'll finally fly," she says. "But we won't see Lieutenant Hirshevich under any circumstances. So—thanks for the cooperation, Gilel. Time to say goodbye."
 
 With these words Vandlik points the flickering flashlight at my face. Someone grabs my forehead so I can't turn away.
 
@@ -90,7 +90,7 @@ Even though I've squinted, the flickering causes a familiar nauseating effect.
 
 "Give me three hours! This is about my daughter! Please!"
 
-"She'll be fine, Hillel. Everything will be fine."
+"She'll be fine, Gilel. Everything will be fine."
 
 I try with all my strength to turn away. A few more seconds and I'll shut off. And they'll fly and take the chimera with them. Even worse—they'll take the soul of the mycelium to Earth. And Elza will have no help...
 
@@ -118,7 +118,7 @@ And time to be born.
 
 ...It often seems to me that I managed to hear the shot. But that's obviously not true.
 
-**11**
+### 11
 
 I barely open my eyelids, and the bright light cuts my eyes, instantly responding with an attack of nausea. I try to swallow. It doesn't work... Like trying to swallow a lump of paper. I want to scream, but it comes out as a groan—low, as if someone else's, and very quiet.
 
@@ -332,7 +332,7 @@ I jump up, and the chair falls loudly to the floor. A dream! Damn dream, and I'm
 
 And I wake up. Reality crashes down on me with smells and sensations, so clear and obvious that there's no more doubt. Woke up.
 
-**12**
+### 12
 
 Darkness. I have something on my face. No, I'm lying face-down on something... I want to remove it, but I can't move my hands. Like I'm stuck in a narrow tube with my arms pressed to my body. Horror grips me instantly, like dry needles flare up in a fire. I try to scream, but this thing on my face is so tight it's hard to breathe. I writhe frantically with my whole body, like a fish on a hook. Finally I push a hoarse scream from my chest, and it, strange as it seems, gives me strength. I can scream, therefore I can breathe... Gradually comes a sense of space: I'm hanging head down. My arms are pressed to my torso by something—as if I've been rolled up in a roll.
 
@@ -352,7 +352,7 @@ My God, I hatched from a cocoon...
 
 A phrase that Irma said in my strange dream arose in my head: "You won't have time to wake up in your body. The mycelium will create a new one for you." I examine myself. I'm wearing my old uniform. The right sleeve is torn and completely black with blood. A bit above the elbow are two scars, as if the skin was pierced with rods—traces of the giant spider's chelicerae. So it got me then... Of course it got me... Maybe the cocoon was woven from its web... Doesn't matter. I move my fingers and understand that the hand is fine, but the damned numbness in the hand—has returned.
 
-The dance of the underdog, the final steps... And I'm almost glad: I—this is definitely me.
+The dance of the fool, the final steps... And I'm almost glad: I—this is definitely me.
 
 "Almost"—because I don't have long left. Not long at all.
 

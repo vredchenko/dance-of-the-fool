@@ -1,4 +1,4 @@
-# Translation - Chunk 34 (Pages 397-408)
+# Translation: Pages 397-408 (Chunk 34/39)
 
 ## Page 397
 
@@ -82,7 +82,7 @@ I quickly backed up just in case, keeping my "Shiva" at the ready. Irma's look s
 
 "The thermos. We forgot the thermos."
 
-## Page 401 (Section 5)
+### 5
 
 Vandlik doesn't open for a long time. Elza sits on my back again.
 
@@ -256,11 +256,11 @@ Through the noise in my ears breaks Abu's calm voice:
 
 "No!" and I'm myself surprised at my hysterical intonation. "You'll still have to lower the shuttles!"
 
-"Listen," Vandlik intervenes. Her voice is now calm too. "Just listen to us. The Corps mission is failed. It was impossible from the start. You can't bring biological weapons from here, because the weapon is the entire planet. Everything on Ish-Chel is one living being."
+"Listen," Vandlik intervenes. Her voice is now calm too. "Just listen to us. The Corps mission is failed. It was impossible from the start. You can't bring biological weapons from here, because the weapon is the entire planet. Everything on Ix-Chel is one living being."
 
 Probably at this moment I have a stupid look. At least I feel exactly that way. Abu joins in:
 
-"All living things around—animals, trees, grass, death beetles, forest devils, reapers, even the taiga around the camp—all this is fake. These are copies. Fungi united by one huge mycelium. It got to Ish-Chel about a hundred years ago and captured it. The mycelium itself isn't capable of breathing, consuming nutrients from soil—nothing. But it copied local animals and plants adapted to life on this planet. Copied everything, preserving food chains and ecosystems. And exactly these clones breathe and feed for the mycelium. And chimeras are the most perfect weapon of the mycelium, designed to destroy intelligent beings. That's all. The mycelium easily displaced real life because its creations are stronger and constantly improve."
+"All living things around—animals, trees, grass, death beetles, forest devils, reapers, even the taiga around the camp—all this is fake. These are copies. Fungi united by one huge mycelium. It got to Ix-Chel about a hundred years ago and captured it. The mycelium itself isn't capable of breathing, consuming nutrients from soil—nothing. But it copied local animals and plants adapted to life on this planet. Copied everything, preserving food chains and ecosystems. And exactly these clones breathe and feed for the mycelium. And chimeras are the most perfect weapon of the mycelium, designed to destroy intelligent beings. That's all. The mycelium easily displaced real life because its creations are stronger and constantly improve."
 
 "They simply devoured all living things here," Vandlik interrupts. "That's why we still haven't lowered the shuttles. We're afraid to bring this infection to Earth. After all, among us are chimeras that are impossible to distinguish from people. At all. They don't reveal themselves in any way and simply wait."
 
@@ -310,7 +310,7 @@ And in her already completely stunned eyes appeared an almost superstitious fear
 
 And left.
 
-## Page 408 (Section 6)
+### 6
 
 The cigarette's light was visible from afar. Alex was waiting for me by the unfinished complex where Irma once grew reapers. He was on controlled territory, but here, as before, was empty.
 

@@ -48,6 +48,8 @@ I looked attentively at Alex's photo on the display, as if this could clarify so
 
 ## Page 183
 
+### 19
+
 Alex was smoking under the blue light of lamps on the concrete pad by the back entrance. I waved to him from afar. He barely noticeably nodded and took a drag. Judging by the three cigarette butts, the guy was nervous.
 
 "Sorry I took long. What happened?" I smiled widely and extended my hand to him. "Good night, by the way!"
@@ -57,8 +59,6 @@ Alex was smoking under the blue light of lamps on the concrete pad by the back e
 He muttered: "Follow me," flicked the butt toward the urn (missing by a good meter), somehow hunched over completely and went inside the warehouses. At the gates Alex struggled for a long time with an electronic key that resembled either a remote or a miniature smartphone, and it kept not unlocking.
 
 "Battery dead?"
-
-## Page 183
 
 "No..." Alex winced. "It's hacked. Entry is basically forbidden like this in the middle of the night..."
 
@@ -226,9 +226,9 @@ He shrugged.
 
 "Nobody has access except command. But considering all this secrecy, there's at minimum the Spear of Destiny. Well, or whatever they killed Christ with..."
 
-***
-
 ## Page 188
+
+### 20
 
 I stuffed the cocoon remains deeper into a trash container on the other end of the camp, then wandered the territory for about half an hour, maybe more—went home only when I could finally calm down and quiet the whirlpool in my head. Alex and I did everything right. Now the problem with the new one hatched from the cocoon will be solved one way or another. And the cause, I hope, Irma and I will know already tonight. And then I'll decide what to do with this.
 
@@ -243,8 +243,6 @@ I squatted in front of her. Red eyes, swollen eyelids, a face gray with fatigue.
 "Elza?" I guessed.
 
 She nodded and burst into tears. I hugged her.
-
-## Page 188
 
 "She walked again? And you got scared..."
 
@@ -357,21 +355,3 @@ Five minutes later the "black sleeves" were leading Okamura through the back ent
 ## Page 192
 
 The bolt of the needed section was absolutely intact. Confused by this fact, our medic mechanically unlocked and locked the door again, and then, without any sense, opened it. Inside, on a pull-out metal shelf, lay Corporal Okamura's corpse, the front part of whose head remained quite recognizable, while the back was completely absent. Not relying on the death-distorted features of the face, the medic took the corporal by the shoulder and slightly raised him—on the back of the deceased two black tattooed dragons intertwined in a fanciful dance.
-
-## Page 193
-
-Irma drove the rover herself. I sat on the armor. It was around ten.
-
-The quadrant where Okamura had set up the video traps was long left behind, and now we were driving through a relatively narrow strip of forest between a ridge of hills and a swamp. By logic, this was the only direction the corporal could have driven.
-
-But as soon as the rover climbed a low hill, Irma hit the brakes. Ahead stood a tall wire fence.
-
-Nickel-plated metal gleamed through the branches of some climbing plant that had braided the fence so densely it turned into a solid green barrier. Irma leaned out of the hatch. Holding the rifle, I jumped off the rover and approached the fence.
-
-"Careful," Irma warned. "This vine is a predator."
-
-Keeping my distance, I tried to make out at least something on the other side in the gap between branches. But I saw nothing except taiga.
-
-"Interesting, why they put a fence here... Any ideas?"
-
-Irma shook her head. I noticed something through the vine's leaves: two steps from me on the fence hung a bright yellow-hot sign.

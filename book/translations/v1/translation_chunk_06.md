@@ -2,9 +2,7 @@
 
 ## Page 61
 
-## Part 2
-
-## The Girl with the Rabbit on Her Lap
+# Part 2: The Girl with the Rabbit on Her Lap
 
 ### 1
 
@@ -247,5 +245,3 @@ There's no point in describing the first month in the Ix-Chel colony in detail. 
 For example, amino acids: on Ix-Chel in all living organisms they were right-handed — and this was so exciting! I'm serious now: nowhere else had biologists encountered this. And they even thought that if life from right-handed amino acids was possible, then it would be completely different. Opposite. At one time this idea was very popular among science fiction writers — "life opposite to life"! In reality, life on Ix-Chel was rather ordinary. The right-handedness of amino acids...
 
 ## Page 64
-
-*End of Chunk 06 (Pages 61-72)*

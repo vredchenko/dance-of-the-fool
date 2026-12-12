@@ -4,7 +4,8 @@ Render the English translation as a book-sized PDF.
 
 A5 pages, Literata body text, part and chapter openers, a clickable contents page,
 PDF bookmarks by part and chapter, document metadata, a title page and an edition
-notice. With --include-uncertainties the translator's notes follow each chapter.
+notice. With --include-uncertainties each translator's note follows the paragraph it
+refers to (placed by book_text.py).
 
 Usage:
     python3 tools/generate-pdf.py --output dist/dance-of-the-fool.pdf
@@ -36,7 +37,6 @@ try:
     from reportlab.pdfbase.ttfonts import TTFError, TTFont
     from reportlab.platypus import (
         BaseDocTemplate,
-        CondPageBreak,
         Flowable,
         Frame,
         KeepTogether,
@@ -61,7 +61,9 @@ MARGIN_BOTTOM = 21 * mm
 
 INK = colors.HexColor("#1c1a18")
 MUTED = colors.HexColor("#6f6862")
+MUTED_HEX = "#6f6862"
 ACCENT = colors.HexColor("#a33f1c")  # ember, from the cover
+SCENE_BREAK = "*\u2009\u2009\u2009\u2009*\u2009\u2009\u2009\u2009*"  # a dinkus
 
 BODY_FONT = "Literata"
 TYPEFACE_NAME = "Literata"
@@ -178,24 +180,6 @@ def make_styles() -> dict[str, ParagraphStyle]:
     s = {
         "body": body,
         "first": ParagraphStyle("First", parent=body, firstLineIndent=0),
-        "lines": ParagraphStyle(
-            "Lines",
-            parent=body,
-            alignment=TA_LEFT,
-            firstLineIndent=0,
-            spaceBefore=5,
-            spaceAfter=5,
-            hyphenationLang="",
-        ),
-        "sign": ParagraphStyle(
-            "Sign",
-            parent=body,
-            alignment=TA_CENTER,
-            firstLineIndent=0,
-            spaceBefore=6,
-            spaceAfter=6,
-            hyphenationLang="",
-        ),
         "break": ParagraphStyle(
             "Break",
             fontName=f,
@@ -342,14 +326,13 @@ def make_styles() -> dict[str, ParagraphStyle]:
             textColor=MUTED,
             spaceBefore=6,
         ),
-        "notes_kicker": ParagraphStyle(
-            "NotesKicker",
+        "note_head": ParagraphStyle(
+            "NoteHead",
             fontName=f,
-            fontSize=7,
-            leading=10,
+            fontSize=6.6,
+            leading=9,
             textColor=ACCENT,
-            spaceBefore=4,
-            spaceAfter=6,
+            spaceAfter=1.5,
         ),
         "note": ParagraphStyle(
             "Note",
@@ -358,9 +341,6 @@ def make_styles() -> dict[str, ParagraphStyle]:
             leading=10.8,
             alignment=TA_LEFT,
             textColor=INK,
-            spaceAfter=6,
-            leftIndent=14,
-            firstLineIndent=-14,
         ),
     }
     return s
@@ -505,61 +485,70 @@ def lead_in(markup: str) -> str:
 
 
 def block_flowables(
-    blocks: list[bs.Block], st, first_after_opener: bool = True
+    blocks: list[bs.Block], st, annotated: bool, first_after_opener: bool = True
 ) -> list:
+    """Paragraphs and scene breaks; when annotated, each block's notes follow it."""
     out: list = []
     fresh = first_after_opener
     lead = first_after_opener
     for b in blocks:
         if b.kind == "break":
-            out.append(
-                Paragraph(
-                    "*\u2009\u2009\u2009\u2009*\u2009\u2009\u2009\u2009*", st["break"]
-                )
-            )
+            out.append(Paragraph(SCENE_BREAK, st["break"]))
             fresh = True
-            continue
-        if b.kind == "lines":
-            lines = [md(ln) for ln in b.text.split("\n")]
-            is_sign = not any(c.islower() for c in b.text)
-            out.append(
-                Paragraph("<br/>".join(lines), st["sign" if is_sign else "lines"])
-            )
+        else:
+            markup = md(b.text)
+            if lead:
+                markup = lead_in(markup)
+                lead = False
+            out.append(Paragraph(markup, st["first" if fresh else "body"]))
+            fresh = False
+        if annotated and b.notes:
+            out.append(notes_flowable(b.notes, st))
             fresh = True
-            continue
-        markup = md(b.text)
-        if lead:
-            markup = lead_in(markup)
-            lead = False
-        out.append(Paragraph(markup, st["first" if fresh else "body"]))
-        fresh = False
     return out
 
 
-def note_flowables(notes: list[bs.Note], st) -> list:
-    if not notes:
-        return []
-    out: list = [
-        CondPageBreak(30 * mm),
-        Spacer(1, 10),
-        HRFlowable(
-            width="30%",
-            thickness=0.5,
-            color=MUTED,
-            spaceBefore=0,
-            spaceAfter=6,
-            hAlign="LEFT",
-        ),
-        Paragraph(tracked("Translator's notes"), st["notes_kicker"]),
-    ]
-    for n in sorted(notes, key=lambda n: n.page):
-        text = (
-            f"<b>p.\u00a0{n.page}</b>\u00a0\u00a0 <i>Original:</i> {md(n.original)}"
-            f"<br/><i>Question:</i> {md(n.question)}"
-            f"<br/><i>Chosen:</i> {md(n.translation)}"
+def notes_flowable(notes: list[bs.Note], st) -> Table:
+    """Translator's notes set off by a thin rule, one table row per note.
+
+    Rows can fall on different pages, so a paragraph with many notes still fits.
+    """
+    rows = []
+    for n in notes:
+        fields = [("Original", n.original), ("Question", n.question)]
+        fields += [("Translation", n.translation), *n.extra]
+        body = "<br/>".join(
+            f'<font color="{MUTED_HEX}">{label}:</font> {md(text)}'
+            for label, text in fields
+            if text
         )
-        out.append(Paragraph(text, st["note"]))
-    return out
+        rows.append(
+            [
+                [
+                    Paragraph(
+                        tracked("Translator's note") + f"\u00a0\u00a0\u00a0p.\u00a0{n.page}",
+                        st["note_head"],
+                    ),
+                    Paragraph(body, st["note"]),
+                ]
+            ]
+        )
+    return Table(
+        rows,
+        colWidths=[PAGE_W - 2 * MARGIN_X - 10],
+        hAlign="RIGHT",
+        style=TableStyle(
+            [
+                ("LINEBEFORE", (0, 0), (0, -1), 0.6, ACCENT),
+                ("LEFTPADDING", (0, 0), (-1, -1), 7),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 2),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ]
+        ),
+        spaceBefore=4,
+        spaceAfter=8,
+    )
 
 
 def contents_flowables(
@@ -616,7 +605,7 @@ def contents_flowables(
         out.append(Spacer(1, 8 * mm))
         out.append(
             Paragraph(
-                f"Translator's notes ({len(book.notes)}) follow the chapter they refer to.",
+                f"Translator's notes ({len(book.notes)}) follow the paragraph they refer to.",
                 st["small_center"],
             )
         )
@@ -640,7 +629,10 @@ def build_story(
             Paragraph(tracked(bs.TITLE), st["kicker"]),
             Spacer(1, 8 * mm),
         ]
-        story += [Paragraph(md(b.text), st["blurb"]) for b in book.annotation]
+        for b in book.annotation:
+            story.append(Paragraph(md(b.text), st["blurb"]))
+            if annotated and b.notes:
+                story.append(notes_flowable(b.notes, st))
         story.append(PageBreak())
 
     # Title page
@@ -713,8 +705,10 @@ def build_story(
             Paragraph(bs.keep_last_words(md(part.title)), st["part_title"]),
             Spacer(1, 8 * mm),
             HRFlowable(width=16 * mm, thickness=0.7, color=ACCENT, hAlign="CENTER"),
-            PageBreak(),
         ]
+        if annotated and part.notes:
+            story += [Spacer(1, 14 * mm), notes_flowable(part.notes, st)]
+        story.append(PageBreak())
         for chapter in part.chapters:
             story += [
                 Anchor(chapter.key, chapter.label, 1, head=False),
@@ -724,16 +718,17 @@ def build_story(
                 HRFlowable(width=8 * mm, thickness=0.6, color=ACCENT, hAlign="CENTER"),
                 Spacer(1, 11 * mm),
             ]
-            text = block_flowables(chapter.blocks, st)
+            text = block_flowables(chapter.blocks, st, annotated)
             if chapter is last_chapter and book.ending:
                 # Keep "The End" with the closing paragraph rather than alone on a page.
                 closing = [text.pop()] if text else []
                 closing.append(Paragraph(tracked("The End"), st["end"]))
-                closing += [Paragraph(md(b.text), st["end_place"]) for b in book.ending]
+                for b in book.ending:
+                    closing.append(Paragraph(md(b.text), st["end_place"]))
+                    if annotated and b.notes:
+                        closing.append(notes_flowable(b.notes, st))
                 text.append(KeepTogether(closing))
             story += text
-            if annotated:
-                story += note_flowables(chapter.notes, st)
             story.append(PageBreak())
 
     # The author's afterword
@@ -752,9 +747,7 @@ def build_story(
             Paragraph(md(book.afterword_title), st["heading"]),
             Spacer(1, 11 * mm),
         ]
-        story += block_flowables(book.afterword, st)
-        if annotated:
-            story += note_flowables(book.afterword_notes, st)
+        story += block_flowables(book.afterword, st, annotated)
     return story
 
 
@@ -816,7 +809,7 @@ def main() -> None:
     parser.add_argument(
         "--include-uncertainties",
         action="store_true",
-        help="Add the translator's notes after each chapter",
+        help="Add each translator's note after the paragraph it refers to",
     )
     args = parser.parse_args()
     generate_pdf(args.output, args.include_uncertainties)

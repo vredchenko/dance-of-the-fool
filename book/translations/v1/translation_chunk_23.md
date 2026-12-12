@@ -254,7 +254,7 @@ The lock on our door beeped. I entered. Silence. Everyone's asleep. Now I'll wak
 
 ## Page 271
 
-Vira started having headaches, and the joy of the morning ritual disappeared: my wife always woke in a bad mood. At best, drank coffee silently, sullenly looking into the cup. At worst, expressed her dissatisfaction—didn't matter about what. And bringing her morning coffee lost its appeal... But since Vira got rid of the headache, why not try again. She's generally changed quite a bit here on Ix Chel. Maybe not become completely ideal, however... And this whole pollen story spoiled our relationship... And yet the eternally dissatisfied granny Virka remained somewhere there on Earth.
+Vira started having headaches, and the joy of the morning ritual disappeared: my wife always woke in a bad mood. At best, drank coffee silently, sullenly looking into the cup. At worst, expressed her dissatisfaction—didn't matter about what. And bringing her morning coffee lost its appeal... But since Vira got rid of the headache, why not try again. She's generally changed quite a bit here on Ix-Chel. Maybe not become completely ideal, however... And this whole pollen story spoiled our relationship... And yet the eternally dissatisfied granny Virka remained somewhere there on Earth.
 
 First I looked in on Elza. She slept sprawled on her little bed. I squatted before her and carefully, barely touching with my lips, kissed her fragrant cheek. And went to wake Vira. I'll say: "Time to drink coffee, dear!" and stick the cup under her nose so she'll smell the aroma. Or no, I'll say: "Virka, your coffee's getting cold." Or even not like that. I'll say in her ear: "Virunchik, I love you"...
 
@@ -262,7 +262,7 @@ The cups fell to the floor, making a double plastic "pock-pock." I saw with peri
 
 Above our bed with Vira in the corner under the very ceiling lurked a huge fat cocoon that pulsed barely noticeably.
 
-**2**
+### 2
 
 My first reaction—to rush to it. Tear it open to pull my Virka out, save her. But having taken two steps, I stopped. And then what? Who will be there, inside? Vira? What will she do—say "thank you"? Or attack me? Or maybe transform into another woman with an axe? No, first I must take care of my daughter...
 

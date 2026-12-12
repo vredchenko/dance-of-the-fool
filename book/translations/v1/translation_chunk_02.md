@@ -85,7 +85,7 @@ My hand hung for a moment a centimeter from the holographic buttons... Goodbye, 
 
 It's Vira.
 
-#### 3
+### 3
 
 I turned around, not having had time to press anything. Virka was squeamishly sniffing the package. I desperately wanted to yell at her. To scram back to bed with such a mood and not nag here! But I restrained myself.
 
@@ -111,7 +111,7 @@ Actually, it's time to take a pill, because her brain is already boiling with se
 
 I started to explain something about the call, but realized she wasn't listening. Virunka nodded, stirring my coffee and waiting for when she could insert a word. I fell silent without finishing.
 
-"You're just crazy, Gil. Sick in the head. Yelling at the computer. Soon you'll start attacking me and Elsa."
+"You're just crazy, Gil. Sick in the head. Yelling at the computer. Soon you'll start attacking me and Elza."
 
 This was also a joke. Vira even smiled slightly, but not cheerfully, rather—tiredly. Such a little joke with a moral. Like, I'm joking of course, but you be aware... So how do I tell her about "extreme remoteness"? So she'd scratch my eyes out?
 
@@ -123,7 +123,7 @@ Virunka put her heel on the el-puff seat, bending her knee to her very chin, and
 
 "How's your head?" I asked, not understanding myself what I wanted more—a normal morning conversation about nothing or a reason for a good fight...
 
-"Stunning! To ask about the head of someone who dies from migraines every morning! Plus you snored half the night like a horse, Elsa had some dream and she cried about ten times, so I dozed off only in the morning, but you decided to yell at Klava. And here I am—drinking this shitty coffee without cream."
+"Stunning! To ask about the head of someone who dies from migraines every morning! Plus you snored half the night like a horse, Elza had some dream and she cried about ten times, so I dozed off only in the morning, but you decided to yell at Klava. And here I am—drinking this shitty coffee without cream."
 
 You have to know Virka to understand—she almost didn't intend to reproach me for anything. This was a completely honest answer to the question "How are things?" in her style. But inside me everything was seething with irritation. Obviously, this is the line beyond which marriages fall apart. The word "divorce" still seemed like an impossible nightmare to me, but came to mind more and more often. I took a deep breath. I tried to remember how beautiful she seemed to me when I first saw her. I approached Vira and bent down to kiss her on the cheek.
 
@@ -149,7 +149,7 @@ I quickly went to the bathroom, continuing to be angry at her and at myself. Ete
 
 ...Walking away, I returned to our bedroom and furiously hurled her slippers that still lay in the middle of the room.
 
-#### 4
+### 4
 
 It was only two o'clock in the afternoon when I dryly said goodbye to the pimply HR manager of the Bioengineering Institute and stood confused in front of their main building, not knowing how to kill the rest of the day. I had failed the two previous interviews with exactly the same crash, and the thought of going home now and listening to Vira's whining seemed unbearable. Better to delay that moment. Ideally—let her already be asleep when I arrive. And, by the way, I really want a beer...
 
@@ -163,7 +163,7 @@ Sometimes mother said about father: "Better he had chosen alcohol!". Though, of 
 
 It occurred to me to see Djokhar. Haven't crossed paths in a hundred years. I pulled out my phone on the go and found the number in the list. He doesn't drink beer, and it's the middle of the workday... But at least we'll see each other. Djokhar served in the conquistadors for about eleven years. But that's beside the point—I've already decided everything anyway. I just missed an old friend.
 
-Above, in the transparent tube of the high-speed track, a gravicycle roared past with a muffled roar. Out of habit I tried to catch some detail with my eye to determine the model. However, I would recognize this one even in the dark. "Tsunami." The same as I had. Some incomprehensible longing ached in my chest with almost physical pain. "You're a father! And you can't afford to race around on a gravicycle!" —after Elsa's birth I heard this twice a day. It came to real fights... And after three years I told myself that Vira was right, and with my own hands wrote an ad for selling my dream.
+Above, in the transparent tube of the high-speed track, a gravicycle roared past with a muffled roar. Out of habit I tried to catch some detail with my eye to determine the model. However, I would recognize this one even in the dark. "Tsunami." The same as I had. Some incomprehensible longing ached in my chest with almost physical pain. "You're a father! And you can't afford to race around on a gravicycle!" —after Elza's birth I heard this twice a day. It came to real fights... And after three years I told myself that Vira was right, and with my own hands wrote an ad for selling my dream.
 
 ...I, as if mesmerized, watched what was happening at the range. Fighters from the police special unit were blasting massive cast structures that served as targets into splinters of molten metal. The characteristic smell of heated magnetic coils evoked memories of the army... Induction rifles—the pride of weapons manufacturing—using an electromagnetic field, accelerated a uranium bullet to insane speed, and it, piercing the air with a thunderous sound, could destroy any material known to mankind.
 
@@ -271,7 +271,7 @@ I finished my story by saying that I'm unlikely to dare to take my family to a c
 
 "Wait-wait, Gilelchik. So it's all behind you and you found a job? Or you can't fly because of your family and therefore gave up?"
 
-Djokhar's question, as always, hit the mark. Once I looked in the mirror in the morning, imagined myself in uniform, and said: "A bit more, and it will become reality." I knew their charter by heart, the history of missions, the names of bases and warships... Once... That was before Vira. Before my eternally life-weary Virusa, whom I was careless enough to fall in love with a year after submitting my application. But mainly, it was before Elsa.
+Djokhar's question, as always, hit the mark. Once I looked in the mirror in the morning, imagined myself in uniform, and said: "A bit more, and it will become reality." I knew their charter by heart, the history of missions, the names of bases and warships... Once... That was before Vira. Before my eternally life-weary Virusa, whom I was careless enough to fall in love with a year after submitting my application. But mainly, it was before Elza.
 
 "I don't know, Djokhar. That's probably why I came to you."
 
@@ -290,5 +290,3 @@ I wanted to answer quickly, but realized it wouldn't work. Djokhar noticed what 
 "What does your 'almost' mean?"
 
 "Did they already tell you where the planet is?"
-
-*End of Chunk 02*

@@ -1,0 +1,43 @@
+---
+// Translator's notes that follow one paragraph. Hidden unless the reader turns
+// notes on (html[data-notes="on"]). `show` is the paragraph's list of views, so
+// a note shows wherever the paragraph it follows does.
+interface Note {
+  page: number;
+  original: string;
+  question: string;
+  translation: string;
+  extra: { label: string; text: string }[];
+}
+
+interface Props {
+  notes: Note[];
+  show: string[];
+}
+
+const { notes, show } = Astro.props;
+---
+
+{notes.length > 0 && (
+  <aside class="translator-notes" data-show={show.length ? show.join(' ') : undefined} aria-label="Translator's notes">
+    {notes.map((note) => (
+      <div class="translator-note">
+        <p class="tn-head">Translator's note <span class="tn-page">p.&nbsp;{note.page}</span></p>
+        <dl>
+          <dt>Original</dt>
+          <dd set:html={note.original} />
+          <dt>Question</dt>
+          <dd set:html={note.question} />
+          <dt>Translation</dt>
+          <dd set:html={note.translation} />
+          {note.extra.map((field) => (
+            <Fragment>
+              <dt>{field.label}</dt>
+              <dd set:html={field.text} />
+            </Fragment>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </aside>
+)}

@@ -124,7 +124,7 @@ And then the thought that spun somewhere in the depths burst from the bowels of 
 
 The reapers are still here. I froze, afraid to breathe.
 
-**8**
+### 8
 
 Most animals from different planets fear attacking frozen prey. And vice versa—they attack if the prey starts moving too sharply. So I moved like a snail. Smoothly turned and raised my pitiful cleaver. Mentally I divided the room into firing sectors, examining every centimeter... Only there's nothing to shoot with... "Clear..." I say mentally. "Clear... Clear..."
 

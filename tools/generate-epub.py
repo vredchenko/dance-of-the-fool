@@ -4,7 +4,8 @@ Render the English translation as an EPUB 3 book.
 
 One file per chapter, navigation by part and chapter, a cover, title page, edition
 notice, dedication and contents page, and complete package metadata with an identifier
-per version. With --include-uncertainties the translator's notes follow each chapter.
+per version. With --include-uncertainties each translator's note follows the paragraph
+it refers to (placed by book_text.py).
 
 Usage:
     python3 tools/generate-epub.py --output dist/dance-of-the-fool.epub
@@ -38,9 +39,7 @@ p {
   -webkit-hyphens: auto; -epub-hyphens: auto; hyphens: auto;
   widows: 2; orphans: 2;
 }
-p.first, p.sign, p.lines, p.break { text-indent: 0; }
-p.sign { text-align: center; margin: 0.8em 0; -webkit-hyphens: none; -epub-hyphens: none; hyphens: none; }
-p.lines { text-align: left; margin: 0.6em 0; }
+p.first, p.break { text-indent: 0; }
 p.break { text-align: center; margin: 1em 0; letter-spacing: 0.5em; }
 .lead { font-variant: small-caps; letter-spacing: 0.03em; }
 
@@ -85,11 +84,10 @@ section.contents p.toc-chapters { font-size: 0.85em; line-height: 1.9; }
 section.contents p.toc-chapters a { margin-right: 0.9em; }
 section.contents a { color: inherit; text-decoration: none; }
 
-section.notes { margin-top: 2.5em; padding-top: 0.6em; border-top: 1px solid; font-size: 0.85em; }
-section.notes h3 { font-size: 0.8em; font-weight: normal; letter-spacing: 0.22em; text-transform: uppercase; margin: 0.4em 0 0.8em; }
-section.notes ol { list-style: none; margin: 0; padding: 0; }
-section.notes li { margin: 0 0 0.9em; }
-section.notes p { text-indent: 0; text-align: left; margin: 0; }
+div.notes { margin: 0.5em 0 1em 0.6em; padding-left: 0.7em; border-left: 1px solid; font-size: 0.8em; line-height: 1.4; }
+div.notes p { text-indent: 0; text-align: left; margin: 0; }
+div.notes p.note-head { font-size: 0.8em; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 0.6em; }
+div.notes p.note-head:first-child { margin-top: 0; }
 
 nav ol { list-style: none; }
 """
@@ -129,20 +127,13 @@ def lead_in(markup: str) -> str:
     return f'<span class="lead">{m.group(1)}</span>{m.group(2) or ""}'
 
 
-def blocks_html(blocks: list[bs.Block], lead: bool = True) -> str:
+def blocks_html(blocks: list[bs.Block], annotated: bool, lead: bool = True) -> str:
+    """Paragraphs and scene breaks; when annotated, each block's notes follow it."""
     out = []
     fresh = True
     for b in blocks:
         if b.kind == "break":
             out.append('<p class="break" role="separator">* * *</p>')
-            fresh = True
-        elif b.kind == "lines":
-            css = "sign" if not any(c.islower() for c in b.text) else "lines"
-            out.append(
-                f'<p class="{css}">'
-                + "<br/>".join(md(ln) for ln in b.text.split("\n"))
-                + "</p>"
-            )
             fresh = True
         else:
             markup = md(b.text)
@@ -152,24 +143,33 @@ def blocks_html(blocks: list[bs.Block], lead: bool = True) -> str:
                 f'<p class="first">{markup}</p>' if fresh else f"<p>{markup}</p>"
             )
             fresh = False
+        if annotated and b.notes:
+            out.append(notes_html(b.notes))
+            fresh = True
     return "\n".join(out)
 
 
-def notes_html(notes: list[bs.Note], label: str) -> str:
+def notes_html(notes: list[bs.Note]) -> str:
+    """Translator's notes in the flow of the text, after the paragraph they discuss.
+
+    A plain div rather than an epub:type footnote, which some reading systems hide.
+    """
     if not notes:
         return ""
     items = []
-    for n in sorted(notes, key=lambda n: n.page):
+    for n in notes:
+        fields = [("Original", n.original), ("Question", n.question)]
+        fields += [("Translation", n.translation), *n.extra]
         items.append(
-            "<li>"
-            f"<p><b>p.\u00a0{n.page}</b> <i>Original:</i> {md(n.original)}</p>"
-            f"<p><i>Question:</i> {md(n.question)}</p>"
-            f"<p><i>Chosen:</i> {md(n.translation)}</p>"
-            "</li>"
+            f'<p class="note-head">Translator’s note \u00b7 p.\u00a0{n.page}</p>'
+            + "".join(
+                f"<p><i>{label}:</i> {md(text)}</p>" for label, text in fields if text
+            )
         )
     return (
-        f'<section class="notes" role="doc-endnotes" epub:type="endnotes" aria-label="Translator\'s notes, {label}">'
-        "<h3>Translator’s notes</h3><ol>" + "".join(items) + "</ol></section>"
+        '<div class="notes" role="note" aria-label="Translator\'s notes">'
+        + "".join(items)
+        + "</div>"
     )
 
 
@@ -283,7 +283,10 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False) -> Non
     if model.annotation:
         body = (
             f'<section class="blurb" aria-label="About the book"><h1 class="kicker">{bs.TITLE}</h1>'
-            + "".join(f"<p>{md(b.text)}</p>" for b in model.annotation)
+            + "".join(
+                f"<p>{md(b.text)}</p>" + (notes_html(b.notes) if annotated else "")
+                for b in model.annotation
+            )
             + "</section>"
         )
         spine.append(xhtml(book, css, "blurb.xhtml", "About the book", body))
@@ -367,7 +370,9 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False) -> Non
             f'<section class="part" epub:type="part" role="doc-part" aria-labelledby="{p.key}">'
             f'<p class="kicker">{p.label}</p>'
             f'<h1 class="part-title" id="{p.key}">{bs.keep_last_words(md(p.title))}</h1>'
-            '<hr class="rule"/></section>',
+            '<hr class="rule"/>'
+            + (notes_html(p.notes) if annotated else "")
+            + "</section>",
         )
         spine.append(opener)
         if p.number == 1:
@@ -379,14 +384,15 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False) -> Non
             body = [
                 f'<section class="chapter" epub:type="chapter" role="doc-chapter" aria-label="{c.label}">',
                 f'<header class="opener"><h2 class="chapter-num">{c.number or ""}</h2></header>',
-                blocks_html(c.blocks),
+                blocks_html(c.blocks, annotated),
             ]
             if c is last_chapter and model.ending:
                 body.append('<p class="end">THE END</p>')
-                body += [f'<p class="end-place">{md(b.text)}</p>' for b in model.ending]
+                for b in model.ending:
+                    body.append(f'<p class="end-place">{md(b.text)}</p>')
+                    if annotated:
+                        body.append(notes_html(b.notes))
             body.append("</section>")
-            if annotated:
-                body.append(notes_html(c.notes, f"{p.label}, {c.label}"))
             item = xhtml(
                 book, css, chapter_file(c), f"{p.label}, {c.label}", "".join(body)
             )
@@ -404,11 +410,9 @@ def generate_epub(output_path: Path, include_uncertainties: bool = False) -> Non
             '<section class="afterword" epub:type="afterword" role="doc-afterword" aria-labelledby="afterword">'
             '<header class="opener"><p class="kicker">From the author</p>'
             f'<h2 class="section-title" id="afterword">{md(model.afterword_title)}</h2></header>'
-            + blocks_html(model.afterword)
+            + blocks_html(model.afterword, annotated)
             + "</section>"
         )
-        if annotated:
-            body += notes_html(model.afterword_notes, model.afterword_title)
         spine.append(xhtml(book, css, "afterword.xhtml", model.afterword_title, body))
         toc.append(
             epub.Link(
@@ -449,7 +453,7 @@ def main() -> None:
     parser.add_argument(
         "--include-uncertainties",
         action="store_true",
-        help="Add the translator's notes after each chapter",
+        help="Add each translator's note after the paragraph it refers to",
     )
     args = parser.parse_args()
     generate_epub(args.output, args.include_uncertainties)

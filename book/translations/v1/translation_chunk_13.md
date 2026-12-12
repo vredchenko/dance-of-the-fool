@@ -20,6 +20,8 @@ He was eating her or trying to eat her—I saw only the gaping mouth reaching fo
 
 ## Page 146
 
+### 12
+
 I'm aiming and holding my finger on the trigger. But something stops me. Miss—and the charge could blow them both to pieces!
 
 I roll over my back and aim again. No, still the wrong angle!
@@ -172,6 +174,8 @@ Virka suddenly approached me so rapidly, as if she was going to hit me, and, sta
 
 ## Page 151
 
+### 13
+
 "You scum! Scum!!!" she beat me with her palms on the shoulders and cried.
 
 I'd always wondered how in movies heroes can't just explain in two words that they're not guilty. But now I couldn't even open my mouth. I tried to hug her, but she wriggled out, running away from me three meters like from some maniac.
@@ -308,8 +312,6 @@ I drew breath again to object, but didn't have time.
 
 "You won't let me leave, then you leave. If you stay, I'll lock myself away from you in the toilet," she headed toward our bed with an exhausted gait.
 
-***
-
 ...The night was quiet. The sky would soon start turning gray. The first pre-dawn chill was getting under my jacket. Sleep, after the fight with Vira, was gone as if by magic, but the fatigue hadn't gone anywhere. I walked along the path with my eyes half-closed, and it felt good. Yes, you could probably wander like this till morning. I'd even say, for my own comfort, sorting everything out in my head one more time... Ah, to hell with it! Nothing to sort out—just walk. Like in childhood, when you could wander around without any purpose.
 
 ...And imagine yourself a shuttle above the unknown surface of an alien planet.
@@ -337,9 +339,3 @@ Then what kind of criterion is this factor "B," if for them it's more important 
 "Hey!!!" a sharp shout was followed by a short whistle.
 
 Everything inside me went cold. What do I tell them? That I fought with my wife? Like this, in the middle of the night? And what was I doing before, where was I? I won't get out of this... Or will I? I slowly turned my head toward the sound.
-
-## Page 157
-
-They weren't shouting at me, just calling to each other—two stormtroopers. But they were most likely looking for me. I carefully looked around. It seems no one's noticed me yet. And I quickly lay down right on the lawn. Safer this way, but for how long... If they find me like this, explaining everything with a fight with my wife will be even harder. And you can't lie on the cold ground for long. Now it became clear that walking around the camp was a completely idiotic idea. I cursed myself for completely forgetting about the patrols looking for suspicious people after the shooting in the hospital.
-
-Need to get home. I rolled onto my side, considering a possible route. Turns out I'd managed to walk quite far. Just then I heard distant metallic buzzing—as if someone had started a sawmill in the middle of the night. For about a second I still had a tiny hope it was something else,

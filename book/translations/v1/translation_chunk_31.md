@@ -1,4 +1,4 @@
-# Translation - Chunk 31 (Pages 361-372)
+# Translation: Pages 361-372 (Chunk 31/39)
 
 ## Page 361
 
@@ -36,13 +36,13 @@ This thought came very inopportunely. The image of a huge reaper immediately app
 
 The mechanism squealed, and a bright beam tore through the thick darkness of the basement. I almost screamed with horror. They were everywhere.
 
-## Page 364 (Section 17)
+## Page 364
+
+### 17
 
 Right above my head, prayerfully folding their half-meter claws, dozens of these creatures had clustered. Like giant meat flies, they densely covered the ceiling and walls. Only the floor was empty, if you don't count the mutilated corpses of those four who never became my executioners.
 
 It all lasted less than a second. I managed to notice the burly one's body and immediately threw away the flashlight and jumped back myself. Several carcasses plopped in the darkness where I'd been standing half a second ago, and, grinding chitin, rushed for the flashlight. Another reaper suddenly poked me from behind, pushed me aside and rushed there too. I lost my balance and fell. From the realization that right above my head there's a pack of monsters, I felt sick.
-
-## Page 364 (continued)
 
 The burly one is over there—three or four steps away. And since I'm still alive, it means the battery in my implant is too weak for them. So my only enemy is panic. If I don't give in to it—I can get out of this hell alive. I really want to believe that...
 
@@ -66,7 +66,7 @@ as soon as I looked further than at my feet, the horror became stronger than me.
 
 I returned to shore and didn't swim anymore that night. And even now I would hardly be cheered by a proposal to dive in the darkness...
 
-Perhaps part of my current fear I brought from there—from the shore of the Black Sea thirty years ago. Be that as it may, looking into the thick, tangible darkness in the basement of the hospital on planet Ish-Chel, I felt the same thing as in childhood. The difference was only that in the Black Sea there are no dangerous sharks or any other monsters that my childish imagination drew for me. Now, though, I stood surrounded by the most real monsters. My consciousness remained above the clacking stream of despair only because I clung with all my might to a single fact: the monsters still haven't attacked.
+Perhaps part of my current fear I brought from there—from the shore of the Black Sea thirty years ago. Be that as it may, looking into the thick, tangible darkness in the basement of the hospital on planet Ix-Chel, I felt the same thing as in childhood. The difference was only that in the Black Sea there are no dangerous sharks or any other monsters that my childish imagination drew for me. Now, though, I stood surrounded by the most real monsters. My consciousness remained above the clacking stream of despair only because I clung with all my might to a single fact: the monsters still haven't attacked.
 
 "So they won't attack!" I mentally shouted, afraid of losing control of the situation.
 
@@ -112,7 +112,7 @@ I know. And now I want to remember too.
 
 And I resolutely pressed the latch.
 
-## Page 367 (Section 18)
+### 18
 
 Flowering meadows swayed under gusts of hot wind like a lazy morning sea, and insects swarmed over them in large splashes. I looked out the window, which was strangely very close, right by my face. The glass was covered with dirty streaks. The loosely closed plastic frame, softly knocking, moved back and forth from the draft.
 
@@ -160,16 +160,15 @@ So there, in the ward, I wasn't happy. Didn't think "finally." I only thought ab
 
 Obviously, all my life since then I've lived with a subconscious conviction that everything is bad. After all, the episode in the booth, crossed out from the list of memories, actually didn't go anywhere. On the contrary: it sank deeper, to the bottom of the subconscious, and became the main and most terrible experience of my life. And this experience confidently said: no one will save you and no one will help, no matter how strongly you wait. Everything will end badly, even if you refuse to believe it to the last. Half a centimeter from freedom the window frame will crush you. And you'll die alone, even if you don't yet know the meaning of the word "death." Because rescue never came to the three-year-old boy in the booth.
 
-I understood all this as clearly as I understood that I'd come to in the dark basement of the hospital on planet Ish-Chel. So I know exactly where I am and what I'm doing here, even without opening my eyes. No disorientation or fear. I'm in a corridor full of reapers. And I intend to get out of it very soon. Because I won't be that boy who died anymore.
+I understood all this as clearly as I understood that I'd come to in the dark basement of the hospital on planet Ix-Chel. So I know exactly where I am and what I'm doing here, even without opening my eyes. No disorientation or fear. I'm in a corridor full of reapers. And I intend to get out of it very soon. Because I won't be that boy who died anymore.
 
 Now I'm the one who waited long enough.
 
 ## Page 371
 
-# Part 4
-## Time to Be Born
+# Part 4: Time to Be Born
 
-## Page 371 (Section 1)
+### 1
 
 The darkness was no longer solid.
 

@@ -1,4 +1,4 @@
-# Translation - Chunk 39 (Pages 457-468, FINAL)
+# Translation: Pages 457-468 (Chunk 39/39)
 
 ## Page 457
 
@@ -20,7 +20,7 @@ We didn't laugh.
 
 "Warn Vandlik," Irma advised. "Just in case."
 
-Vandlik didn't answer right away. I had to introduce myself twice, and she still asked: "Which Hillel?"
+Vandlik didn't answer right away. I had to introduce myself twice, and she still asked: "Which Gilel?"
 
 "The real one. No more copies."
 
@@ -152,7 +152,7 @@ He disappeared into the iron belly of the linkor and in half a minute returned w
 
 He held out the tester to me. I uncertainly shifted my gaze from Abu to Vandlik.
 
-"Only one flies, Hillel," Irma reminded. "No other way."
+"Only one flies, Gilel," Irma reminded. "No other way."
 
 I think. For a long time—several painful seconds, stretched out a hundred times. Alex and Irma seem not even to breathe. They're waiting. Bit their tongues so as not to rush. The radio comes alive: "Hurry up! There's a sea of them here!!!" And a stream of profanity. I close my eyes and count to five. Someone has to decide.
 
@@ -190,15 +190,15 @@ In the distance Vandlik's rifle rumbled—she was concentratedly burning beasts 
 
 Abu's tester beeped, glowing with green light. Alex and I, as if coming to our senses, dragged the major onto the linkor. Irma looked at the black scorched spot on the snow and cried. I had to grab her by the shoulders and forcibly drag her inside. The heavy ship hatch clanged shut. "Three Crowns of Cortez" trembled with its whole hull, breaking free from the mycelium's last embrace.
 
-**15**
+### 15
 
 We exited the transverse jump one-sixth of a light year from the Sun. Jeweler's precision. One short jump remained directly to Earth. Three weeks with acceleration and deceleration.
 
-Most were licking their wounds. Some physical, some emotional. The lion's share of the dead—conquistadors. Of the children not one died, and from this point of view the evacuation went excellently. Abu was recovering. But more than two hundred people we still lost. And weeping for those who remained on Ish-Chel didn't subside the whole first week. One of the cynologists lost his
+Most were licking their wounds. Some physical, some emotional. The lion's share of the dead—conquistadors. Of the children not one died, and from this point of view the evacuation went excellently. Abu was recovering. But more than two hundred people we still lost. And weeping for those who remained on Ix-Chel didn't subside the whole first week. One of the cynologists lost his
 
 ## Page 463
 
-beloved dog. Ridiculous, probably, against the general background... But the guy, besides the dog, had nobody. It seemed to him the dog was lost somewhere on the linkor, and to explain to him that there's nowhere to get lost here was useless, so everyone tolerated his mournful cries when at dawn he called for his beloved dog, wandering through all the ship's decks. The eight "secret biologists" walked gloomy and hid their eyes. I think in these three weeks they became maximally close acquainted with their own conscience. About Vandlik's feat everyone spoke everywhere. Sometimes a nasty thought pricked me, like, if you only knew why they brought you all to Ish-Chel...
+beloved dog. Ridiculous, probably, against the general background... But the guy, besides the dog, had nobody. It seemed to him the dog was lost somewhere on the linkor, and to explain to him that there's nowhere to get lost here was useless, so everyone tolerated his mournful cries when at dawn he called for his beloved dog, wandering through all the ship's decks. The eight "secret biologists" walked gloomy and hid their eyes. I think in these three weeks they became maximally close acquainted with their own conscience. About Vandlik's feat everyone spoke everywhere. Sometimes a nasty thought pricked me, like, if you only knew why they brought you all to Ix-Chel...
 
 The very first day after departure I climbed into the automatic medical module. Just to understand how much time I have. The result was like a miracle: the fraction of abnormal protein in which pathological changes began—zero percent! Zero! It turned out the hand numbness was caused by a cyst the size of an apricot pit in the elbow area. The apparatus successfully removed it. And here was a nuance, after which I struggled another hour and a half with the medical module, trying to understand how, just in case, to erase the data. Namely: the cyst was one hundred percent composed of so-called "wrong tissue"—a special combination of cells characteristic exclusively of fungi and lichens. Having scanned my main fear, the mycelium decided to somewhat speed up events. I guess the same story with Irma and her cancer, which during the time in the cocoon disappeared without a trace. Here's the mysterious mechanism that makes anxieties come alive...
 
@@ -224,7 +224,7 @@ And on the day when the main event was the appearance in the porthole of the ill
 
 Elza was playing with a tablet. Suddenly Irma came up from behind and hugged me. For the first time, if you don't count her clone (God, how wild that sounds now!).
 
-"Hillel... I didn't tell you, but I should have..." she whispered. "Thank you!"
+"Gilel... I didn't tell you, but I should have..." she whispered. "Thank you!"
 
 "For what?"
 
@@ -272,14 +272,13 @@ Kyiv, 2012–2018
 
 ## Page 466
 
-**DISCLAIMER**
-
+# DISCLAIMER
 
 I must admit, I made up this story. It's not excluded that it will actually happen in the future, but for now all characters are fictional, coincidences are accidental and all that. But...
 
-The syndrome Hillel suffers from exists in reality, though the real disease differs somewhat, particularly it's not purely hereditary. The real disease is called "Huntington's chorea." A child of someone with chorea has a 50-percent chance of inheriting the genetic defect—exactly this inspired me to create for Gil an eternally half-empty glass. The probability of drawing this ticket exists for everyone, but it's—somewhere one in eight hundred thousand.
+The syndrome Gilel suffers from exists in reality, though the real disease differs somewhat, particularly it's not purely hereditary. The real disease is called "Huntington's chorea." A child of someone with chorea has a 50-percent chance of inheriting the genetic defect—exactly this inspired me to create for Gil an eternally half-empty glass. The probability of drawing this ticket exists for everyone, but it's—somewhere one in eight hundred thousand.
 
-Twice I was ready to abandon this novel and finished "The Dance of the Underdog" only thanks to Mykhaylo Brynykh, whom I highly respect as a literary critic and to whom I first gave to read still very raw one hundred pages of unfinished manuscript. Mykhaylo unexpectedly colorfully praised the text and reminded me of the pantheon sacred to me consisting of Harry Harrison, Stephen King, and Ray Bradbury, which incredibly inspired me. To the question of how it is—to see the matter through to the end, he exclaimed in Russian, imitating a Caucasian accent (because he was convinced he was quoting a Soviet marathon champion from Georgia, whose name he forgot): "To run you must run!" And I'm infinitely grateful to him for this secret of writing technique that allows not waiting for inspiration and not suffering with doubts. Want to write—write.
+Twice I was ready to abandon this novel and finished "The Dance of the Fool" only thanks to Mykhaylo Brynykh, whom I highly respect as a literary critic and to whom I first gave to read still very raw one hundred pages of unfinished manuscript. Mykhaylo unexpectedly colorfully praised the text and reminded me of the pantheon sacred to me consisting of Harry Harrison, Stephen King, and Ray Bradbury, which incredibly inspired me. To the question of how it is—to see the matter through to the end, he exclaimed in Russian, imitating a Caucasian accent (because he was convinced he was quoting a Soviet marathon champion from Georgia, whose name he forgot): "To run you must run!" And I'm infinitely grateful to him for this secret of writing technique that allows not waiting for inspiration and not suffering with doubts. Want to write—write.
 
 The name of the linkor "Three Crowns of Cortez" comes from the three crowns on the coat of arms of the most famous conquistador Hernan Cortez. The right to create a personal coat of arms in addition to the family one he obtained from Spanish king Charles V as a reward for conquering the New World. The three crowns on it symbolize the three conquered Aztec kings, but there are other interpretations, about which they still argue.
 
@@ -293,9 +292,9 @@ The terrible synth-nuclear rifle "Shiva" I named not in honor of the Hindu godde
 
 The story about the doctor-hostage who quoted Ecclesiastes to terrorists—is real. It happened in the early nineties on Sakhalin Island, where I then lived with my parents. The paramedic knowledgeable in biblical texts was the father of my classmate. Him, because of obsessive preaching, they literally kicked out from the hostages (!) by four repeat offenders who were escaping from the local detention center. The continuation and resolution of this story are no less interesting, and someday I will definitely tell it.
 
-Everything about fungi and lichens in this book (except for the invented intelligent mycelium from planet Ish-Chel)—is true. I'm very grateful to my old friend-biologist Pavel Novikov for consultations. It's wonderful that he specialized exactly in fungi, and could tell me so much interesting about hyphae, giant multi-kilometer mycelia, predatory fungi and lichens, inside which in eternal fungal slavery live algae. Pavel not only helped me construct the ecosystem of planet Ish-Chel, but also gave several very interesting dramaturgical tips, closely connected with biology, biologists, and fantasies around this.
+Everything about fungi and lichens in this book (except for the invented intelligent mycelium from planet Ix-Chel)—is true. I'm very grateful to my old friend-biologist Pavel Novikov for consultations. It's wonderful that he specialized exactly in fungi, and could tell me so much interesting about hyphae, giant multi-kilometer mycelia, predatory fungi and lichens, inside which in eternal fungal slavery live algae. Pavel not only helped me construct the ecosystem of planet Ix-Chel, but also gave several very interesting dramaturgical tips, closely connected with biology, biologists, and fantasies around this.
 
-The story about two images of the Mayan goddess Ish-Chel—is true.
+The story about two images of the Mayan goddess Ix-Chel—is true.
 
 The chimeric dream about sun-moths and construction on a wasteland is also real (if you can say that about dreams). It was dreamed several times to my wife Svitlana Tykhonova. Just as real is the story about the half-mad baba Gorboshiya who chased children with an ax for innocent jokes. In reality that woman was called Tanka-Hunchback, and among the kids who fled from her at night on a deserted
 

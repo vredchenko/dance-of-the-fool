@@ -1,0 +1,97 @@
+---
+// Shared shell for one stop in reading order (the opening pages, a chapter or
+// the disclaimer): header, the pages themselves, and previous / next links.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import PageSpread from './PageSpread.astro';
+import BottomBar from './BottomBar.astro';
+import { contentsHref, href, neighbours, type Stop } from '../lib/book';
+
+interface Props {
+  stop: Stop;
+  title: string;
+}
+
+const { stop, title } = Astro.props;
+const { prev, next } = neighbours(stop.slug);
+const barPrev = prev ? { href: href(prev.slug), label: `Previous: ${prev.label}` } : null;
+const barNext = next ? { href: href(next.slug), label: `Next: ${next.label}` } : null;
+const lastPage = stop.pages[stop.pages.length - 1];
+---
+
+<BaseLayout title={title}>
+  <Header />
+
+  <main
+    class="reader-main max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8"
+    data-reading-label={stop.label}
+  >
+    <div class="mb-10 max-w-[40rem] mx-auto reader-lede">
+      <a
+        href={contentsHref}
+        class="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mb-6"
+      >
+        ← Contents
+      </a>
+      <slot name="heading" />
+    </div>
+
+    <div class="page-flow">
+      {stop.pages.map((page) => (
+        <PageSpread page={page} showDivider={page !== lastPage} />
+      ))}
+    </div>
+
+    <nav
+      class="chapter-nav mt-14 pt-8 border-t border-gray-300 dark:border-gray-700 max-w-[40rem] mx-auto reader-lede"
+      aria-label="Chapters"
+    >
+      {prev ? (
+        <a href={href(prev.slug)} rel="prev" data-nav="prev" class="chapter-nav-link">
+          <span class="chapter-nav-dir">← Previous</span>
+          <span class="chapter-nav-label">{prev.label}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <a href={href(next.slug)} rel="next" data-nav="next" class="chapter-nav-link text-right">
+          <span class="chapter-nav-dir">Next →</span>
+          <span class="chapter-nav-label">{next.label}</span>
+        </a>
+      ) : (
+        <a href={contentsHref} class="chapter-nav-link text-right">
+          <span class="chapter-nav-dir">The end</span>
+          <span class="chapter-nav-label">Back to contents</span>
+        </a>
+      )}
+    </nav>
+  </main>
+
+  <BottomBar prev={barPrev} next={barNext} />
+
+  <script>
+    // Keep the page in view in the address, for deep links
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.target.id) {
+            history.replaceState(null, '', `#${entry.target.id}`);
+          }
+        }
+      },
+      { threshold: 0.5, rootMargin: '-100px 0px -50% 0px' }
+    );
+    document.querySelectorAll('.page-spread[id^="page-"]').forEach((el) => observer.observe(el));
+
+    // ← / → move between chapters
+    document.addEventListener('keydown', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const dir = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : null;
+      const link = dir && document.querySelector<HTMLAnchorElement>(`a[data-nav="${dir}"]`);
+      if (link) window.location.href = link.href;
+    });
+  </script>
+</BaseLayout>

@@ -26,7 +26,7 @@ Vira turned pale with indignation and noisily drew air in through her nostrils.
 
 "What kind of reproach is that..."
 
-"So, when Elsa was born, he was 'for' me staying home with the child! His job is more important! Better paid! Interesting! When Elsa needed to be driven to all these clubs and pools, he didn't object either. Didn't ask if I wanted to stay home. Didn't ask if I was sick of running around the same circle day after day like a donkey! And now, when he screwed up, I'm to blame that I still haven't found a job?!"
+"So, when Elza was born, he was 'for' me staying home with the child! His job is more important! Better paid! Interesting! When Elza needed to be driven to all these clubs and pools, he didn't object either. Didn't ask if I wanted to stay home. Didn't ask if I was sick of running around the same circle day after day like a donkey! And now, when he screwed up, I'm to blame that I still haven't found a job?!"
 
 "Vira, who said you're to blame..."
 
@@ -42,7 +42,7 @@ After all, the choice was between the prospect of fighting but proving my point,
 
 My dinner stood on the table, covered with a transparent lid. The utensils lay neatly... For some reason I felt sorry for Vira who had prepared all this. I went to wash my hands and sat down at the table.
 
-"Thank you," I removed the cover from the plate. Vira, without turning around, nodded. "What time will they bring Elsa?"
+"Thank you," I removed the cover from the plate. Vira, without turning around, nodded. "What time will they bring Elza?"
 
 "Should be here any moment now... Take the vinaigrette. And sauce, I'll put it out now."
 
@@ -50,7 +50,7 @@ We always got along decently when it came to food. Vira cooks tolerably, and I'v
 
 How many times I wanted to talk with her about something or just take a walk together in the evening, or hold her hand, finally... But I constantly ran into an obstacle in the form of cooking food for me. That is, the reason she didn't have time to communicate with me was myself.
 
-"I'm not going to feed you the same thing for the second day!" —this Virka phrase meant that she and Elsa could calmly make do with yesterday's stew, but she wouldn't stoop to feeding her husband with it.
+"I'm not going to feed you the same thing for the second day!" —this Virka phrase meant that she and Elza could calmly make do with yesterday's stew, but she wouldn't stoop to feeding her husband with it.
 
 Or this:
 
@@ -72,11 +72,11 @@ What's interesting is that she didn't cook what I like (I don't think Virka ever
 
 Vira was silent and continued to sulk, but now a smile lurked in her eyes.
 
-The doorbell rang: the neighbor brought Elsa. She and Vira took turns driving the children to the pool. In half a minute, my daughter burst into the kitchen like a hurricane and threw herself at me, hugging my neck with her thin little arms. She was four. She was an extraordinarily beautiful, always smiling child.
+The doorbell rang: the neighbor brought Elza. She and Vira took turns driving the children to the pool. In half a minute, my daughter burst into the kitchen like a hurricane and threw herself at me, hugging my neck with her thin little arms. She was four. She was an extraordinarily beautiful, always smiling child.
 
 "She missed you," Vira smiled.
 
-"Daddy! Guess the riddle!" Elsa exclaimed with the look of a person who had a brilliant idea. "Who is like a hedgehog, but has one needle? Who?"
+"Daddy! Guess the riddle!" Elza exclaimed with the look of a person who had a brilliant idea. "Who is like a hedgehog, but has one needle? Who?"
 
 She adored making up riddles.
 
@@ -92,19 +92,19 @@ She adored making up riddles.
 
 "Because Baba Yaga stuck so many apples on him that all the needles—fell off, and one—remained!"
 
-Elsa was even dancing from delight.
+Elza was even dancing from delight.
 
 "Exactly!" I deliberately slapped my forehead.
 
 "And you didn't guess! And it was an easy riddle!"
 
-I picked up my daughter in my arms, and we began to silently rub noses according to the custom of New Zealand aborigines. Then I hugged Elsa tightly, thinking about what to say to Vira now.
+I picked up my daughter in my arms, and we began to silently rub noses according to the custom of New Zealand aborigines. Then I hugged Elza tightly, thinking about what to say to Vira now.
 
 Half an hour ago, on the roof, it seemed to me that the decision was made. I need to stop sending resumes to large companies and
 
 ## Page 40
 
-focus on simpler positions... Once, as a seventeen-year-old kid, I entered the biology department, dreaming of working at a dolphinarium. Money so-so... And no prestige at all (if you don't count the opinion of children)... But what a job! Once it seemed like the best in the world. Why not try now? I knew this would cause Vira to have a fit and probably even become a reason for threats to take Elsa and leave. But we both know she'll never do that. "You'd have to be a complete idiot to divorce your husband at thirty-two with a child in your arms"—those are her words.
+focus on simpler positions... Once, as a seventeen-year-old kid, I entered the biology department, dreaming of working at a dolphinarium. Money so-so... And no prestige at all (if you don't count the opinion of children)... But what a job! Once it seemed like the best in the world. Why not try now? I knew this would cause Vira to have a fit and probably even become a reason for threats to take Elza and leave. But we both know she'll never do that. "You'd have to be a complete idiot to divorce your husband at thirty-two with a child in your arms"—those are her words.
 
 So ended my reflections on the roof. And what I said to Vira the next second was somehow a surprise even to myself.
 
@@ -112,7 +112,7 @@ So ended my reflections on the roof. And what I said to Vira the next second was
 
 Vira looked at me attentively, raising an eyebrow.
 
-"Dad, let's go to my room!" Elsa jumped to the floor and pulled me by the hand.
+"Dad, let's go to my room!" Elza jumped to the floor and pulled me by the hand.
 
 "In a moment, daughter, I'll come..."
 
@@ -228,7 +228,7 @@ Insurance... This word stuck in my brain like a nail. Vira continued to say some
 
 ## Page 44
 
-What an idiot I am! That's the main thing! Not to die young, outsmarting the disease! The main thing is to protect my little Elsa! What could be worse than leaving this life, leaving them with Vira without a penny!
+What an idiot I am! That's the main thing! Not to die young, outsmarting the disease! The main thing is to protect my little Elza! What could be worse than leaving this life, leaving them with Vira without a penny!
 
 Worse—is without a penny to doom them to care for a dancing fool...
 
@@ -260,7 +260,7 @@ I shrugged. Vira suddenly hugged me, pressing her cheek to my chest.
 
 ## Page 45
 
-...At ten o'clock Elsa went to bed, Vira immersed herself in reading, and I unfolded the tablet on the table. I don't even remember at what moment I decided to search for "Ix-Chel."
+...At ten o'clock Elza went to bed, Vira immersed herself in reading, and I unfolded the tablet on the table. I don't even remember at what moment I decided to search for "Ix-Chel."
 
 The Maya Indians generally never depicted women as beautiful in our understanding, but I saw nothing bad in the image of the goddess: a sturdy busty girl with a well-fed rabbit on her lap. Solid prosperity. Quite a successful symbol of the rainbow prospects of the newly-minted colony... What happened on Hun-Ahau is, of course, horrific, but in my case the name promises no deceit. Unless we're in for some very dangerous oversized rabbits...
 
@@ -268,7 +268,7 @@ I looked through two more articles on Maya mythology, until I came across anothe
 
 In the image of an old woman with jaguar eyes.
 
-#### 7
+### 7
 
 The bus smoothly swayed on the magnetic cushion and started off, leaving behind the port of Tokyo, shining in the morning twilight. The largest transport hub that carries out any flights: from international within Earth to intergalactic—to any point of developed space. And if they accept me into the Conquistador Corps, then to distant Naosu, where, according to calculations, was the starting point of the main jump, and from there to the incredibly distant Large Magellanic Cloud—we'll also be launching from here. If, of course, I pass the exam...
 
@@ -278,7 +278,7 @@ The optimist in me said that since they paid for the flight both ways and issued
 
 calls them here?!" And then he'll turn to me and ask snidely: "Are you even aware that you can't be given weapons? Lord, with such a diagnosis you can't even be given a hair dryer in the bathroom!"
 
-Outside the window it was raining. The argon glow of advertising billboards in the pale light of the gray morning still seemed bright. Japan had changed little over these years. At least the highway connecting the spaceport located in the ocean with Honshu Island differed only in the content of advertising boards. I wanted to open the window to breathe in the moist air with the smell of the sea. I loved such weather. Loved it precisely here, where the sky is so often low and cloudy, and the air in the morning is so moist that even without rain tiny water droplets settle on your face. Perhaps I shouldn't have left. Shouldn't have gotten attached to such a cozy and carefree Kyiv. Tokyo is much better suited for someone who wants to race through life at full speed without touching the brakes. I shouldn't have met Vira. Then Elsa wouldn't have been born either, who suddenly broke my wonderful, ancient as the world, plan "live fast—die young"...
+Outside the window it was raining. The argon glow of advertising billboards in the pale light of the gray morning still seemed bright. Japan had changed little over these years. At least the highway connecting the spaceport located in the ocean with Honshu Island differed only in the content of advertising boards. I wanted to open the window to breathe in the moist air with the smell of the sea. I loved such weather. Loved it precisely here, where the sky is so often low and cloudy, and the air in the morning is so moist that even without rain tiny water droplets settle on your face. Perhaps I shouldn't have left. Shouldn't have gotten attached to such a cozy and carefree Kyiv. Tokyo is much better suited for someone who wants to race through life at full speed without touching the brakes. I shouldn't have met Vira. Then Elza wouldn't have been born either, who suddenly broke my wonderful, ancient as the world, plan "live fast—die young"...
 
 The large artificial island ended, and the bus smoothly plunged into the brightly lit throat of the tunnel laid along the seabed. The electric motors gradually raised their bass voices to a melodious tenor, and the bright spots of LED lamps outside the window merged into shining white stripes. We were accelerating to hypersonic speed. My shoulders were pressed to the seat, and my head became five times heavier. Looking out the window was now not easy, moreover, the flickering of light stripes caused dizziness, so I turned away, put the back of my head on the headrest and closed my eyes.
 
@@ -321,5 +321,3 @@ The Tokyo headquarters of the Conquistador Corps was located in a separate build
 I kept repeating to myself that nothing was decided yet. That they won't take me a hundred times and all that. And that it'll be for the better. But in my soul I couldn't get rid of the thought that now is my only chance to solve everything in one fell swoop: the loan, lack of work, protein mutation... and also the absence of sex with Vira for six months, her whining about loneliness, my depression...—Ix-Chel could become our El Dorado.
 
 ...The heavy doors of thick transparent macromolecular slid aside, and I found myself in the reception area. One of the reception areas... Where they met people like me. A familiar feeling gripped me... I call
-
-*End of Chunk 04*

@@ -20,6 +20,8 @@ I looked at Irma, trying to figure out what she was getting at.
 
 ## Page 170
 
+### 17
+
 She came around five. It seems to me, as soon as the entrance doors clicked, I already knew who it was. And at minimum, I was afraid it would be exactly her. And when the person who entered stopped behind my back, I immediately recognized this rare mixture of smells in the colony: tobacco and a delicate, barely perceptible aroma of perfume.
 
 "Good evening, Colonel Vandlik, ma'am!" I wanted to stand up to salute, but she slapped me on the shoulder, making it clear that all this formality wasn't needed.
@@ -176,6 +178,8 @@ And Vandlik briskly walked away.
 
 ## Page 176
 
+### 18
+
 Something woke me in the middle of the night.
 
 Vira was breathing evenly next to me... After a moment I understood—Elza. Her footsteps woke me. I listened. And indeed, the slapping of bare little feet sounded, and then suddenly some electronic "beep-beep"... What's that? Some toy?
@@ -193,8 +197,6 @@ And here she rapidly walked somewhere. I even had to run to keep up—so decisiv
 "Wait-wait-wait, where..." I said quietly to myself.
 
 I ran around Elza a few meters and stood in front of her. I'd read somewhere that you just need to gently hug a little sleepwalker, and she'll immediately go soft, falling asleep already, so to speak, normally. But three steps from me Elza, without slowing down, turned off the path and
-
-## Page 176
 
 went on the lawn. And suddenly stopped and dropped to her knees, as if examining something on the ground.
 
@@ -284,8 +286,6 @@ Inside me something unpleasantly snapped and spread through my body with a stick
 
 I shook my head and closed my eyes for a second, trying to get rid of the intrusive analogy, but it only got worse: under lowered eyelids huge bright-purple flowers whirled in a mad dance.
 
-***
-
 On the day of the funeral, it drizzled.
 
 Practically the whole camp lined up on the large clearing right by the Perimeter. Before this day they'd planned to make a stadium here. The dead were buried in ordinary, completely unceremonious plastic urns in which they'd previously sent ashes to relatives. "Stone" tombstones were printed on a 3D printer. And if they weren't being held by grim guys from internal security, you'd think they were real. The guys installed the slabs by neat square holes in the grass. Nineteen graves. Our new cemetery immediately surpassed the statistical forecast of possible casualties for all three years... Okamura's ashes weren't here—the commandant ordered him buried separately, on another day.
@@ -333,7 +333,5 @@ And she quickly walked ahead.
 Another time the upcoming raid would probably have excited me. But not today. Thoughts about the disease had crowded even the mysterious cocoon out of my head.
 
 I spent the rest of the day with Vira, pretending everything was normal, but probably it only came out worse. And I still didn't dare talk to her openly. I think lately she'd felt falseness in my behavior more than once and didn't understand what was happening. But she didn't say anything to me. Only asked from time to time how I was feeling. I didn't find the strength in myself to lie, mumbled some indistinct "more or less," and she frowned.
-
-***
 
 That night I slept poorly. In one of the nightmares I remembered, I dreamed that Elza was sleepwalking again. The eyeballs darted back and forth under lowered eyelids, and her face was

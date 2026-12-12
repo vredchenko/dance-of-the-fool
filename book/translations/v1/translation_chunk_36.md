@@ -1,4 +1,4 @@
-# Translation - Chunk 36 (Pages 421-432)
+# Translation: Pages 421-432 (Chunk 36/39)
 
 ## Page 421
 
@@ -24,7 +24,7 @@ But what she had from an earthly woman lost to the creature she truly was: risin
 
 I raised the rifle, and the world before my eyes drowned in a painful blue flash.
 
-**8**
+### 8
 
 The smell of burning. The fire suppression system hisses businesslike. Fine cold droplets fly onto my face. A black hole with ragged edges in the roof has exposed solitary stars. So the wind has dispersed the clouds. Yellow-hot tongues of flame, almost choked by the stream of air, suddenly flare up again, triumphantly cackling at the melted edges. Plastic gurgled, boiling, and a long viscous drop fell from the ceiling near my foot.
 
@@ -122,7 +122,7 @@ She says something again. I'm furious at Alex, no words. I bite my lip until I t
 
 "...aramu. Got it? Because ma-ra-mu!"
 
-**9**
+### 9
 
 In the darkness of the kennels, dogs are barking. Mournfully—nothing like the usual menacing barking of our shepherds. Some kind of high helpless yelping of frightened puppies. I pass by, and they howl mournfully after me.
 
@@ -332,7 +332,7 @@ He frowns. Silent. And he still hasn't lowered the barrel. Still hasn't lowered.
 
 I wanted to say "not everything is unambiguous," but at that moment the tester beeped—intermittently and anxiously—and flashed with a bright red light.
 
-**10**
+### 10
 
 I involuntarily flinched. Alex stared dumbly at the red dot.
 

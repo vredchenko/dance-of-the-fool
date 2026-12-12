@@ -1,39 +1,27 @@
 # Translation: Pages 1-12 (Chunk 01/39)
 
 ## Page 1
-*(Cover page - no text)*
 
 ## Page 2
 
-**Annotation**
+# Annotation
 
 Space biologist Gil, who has many military operations behind him, is going through tough times: unemployment, poverty, a family on the brink of divorce, plus a high probability that a hereditary genetic disease will manifest—one in which a quick death is perhaps the best outcome.
 
 And suddenly an unexpected job offer appears that seems to solve all problems at once: a scientific expedition to a distant planet. Good money, medical insurance, minimal risks. Will the decision to fly, driven by fear, turn out to be the right one? And are the risks really so minimal on the distant and bizarre planet Ix-Chel?
 
-**The Dance of the Fool**
-
-Part 1
-Part 2
-Part 3
-Part 4
-
-**DISCLAIMER**
-
 ## Page 3
 
-**The Dance of the Fool**
+# The Dance of the Fool
 
 *To my father.*
 *You inspired me.*
 
 ## Page 4
 
-**Part 1**
+# Part 1: Thirty-Five to Forty-Four
 
-**Thirty-Five to Forty-Four**
-
-#### 1
+### 1
 
 The heat hung like sticky, sickeningly sweet marmalade. It seemed that the air, moving back and forth in the trachea, didn't reach the lungs.
 
@@ -135,7 +123,7 @@ And then I'll become a fool.
 
 In the literal sense of the word. I might jump out a window, like my father. Or do something even worse... Like my great-grandfather.
 
-#### 2
+### 2
 
 That morning everything went a bit wrong. Starting with the alarm clock. Its signal seemed painfully loud. I jerked, sharply lifting my head from the pillow. I spent three seconds realizing what exactly woke me up. It can't be that morning came so quickly... Or can it? I hastily (and therefore clumsily and for a long time) felt for my phone. And only on the second try managed to press the right button and turn off the signal. This time it rang far too suddenly... Not that I had a habit of waking up ahead of time, but now it turned out completely... The word "tactless" was spinning in my head. A tactless alarm clock—isn't that funny?
 
@@ -153,7 +141,7 @@ I sat up jerkily. Suddenly it became stuffy, and my forehead was covered with ti
 
 From this thought, a hard lump formed in the pit of my stomach. As if I had swallowed something big, and now it corrosively crawls down my esophagus... Hangover, that's your whole illness. And the butterflies are because in half an hour you'll be crushed by a headache. Can't be so impressionable. After all, until forty-four—that's nine years. If I start seeing symptoms at every step, I'll go crazy.
 
-Quickly, not giving myself a chance to return to gloomy thoughts, I got up. Vira was breathing evenly, curled up in a ball. Elsa was sleeping in the next room. I tried to move quietly. I was pleased to note that I felt fine and yesterday's whiskey seemed to have passed without consequences for me... In the most unexpected place—almost in the middle of the room—I stumbled over something. Trying to keep my balance, I awkwardly stepped forward and with all my might hit my little toe on the shelf. Pain pierced me like a flash, reaching, it seemed, all the way to my thigh... I clenched my teeth to keep from crying out... Vira-Vira... Her slippers always lie as if someone, standing somewhere in the hallway, enthusiastically threw them into the room. Moreover, first threw one, and then tried to hit the first with the second... And what if she stubbed her toe because of my things? I can imagine what would happen...
+Quickly, not giving myself a chance to return to gloomy thoughts, I got up. Vira was breathing evenly, curled up in a ball. Elza was sleeping in the next room. I tried to move quietly. I was pleased to note that I felt fine and yesterday's whiskey seemed to have passed without consequences for me... In the most unexpected place—almost in the middle of the room—I stumbled over something. Trying to keep my balance, I awkwardly stepped forward and with all my might hit my little toe on the shelf. Pain pierced me like a flash, reaching, it seemed, all the way to my thigh... I clenched my teeth to keep from crying out... Vira-Vira... Her slippers always lie as if someone, standing somewhere in the hallway, enthusiastically threw them into the room. Moreover, first threw one, and then tried to hit the first with the second... And what if she stubbed her toe because of my things? I can imagine what would happen...
 
 Limping, I got to the bathroom. I liked, before turning on the light, to sense the smell of the bathroom. The light aroma of shampoo, remnants of the pungent smell of cleaning agent, very faint notes of my toilet water...
 
@@ -206,5 +194,3 @@ Be that as it may, I'm made of different stuff and prefer to entrust such a task
 The coffee maker beeped briefly, and I commanded to turn off the news. I put the milk jug in front of me and in eager anticipation took the cup. This was a kind of ritual—taking the first sips of espresso without adding cream yet, enjoying the acidity of the coffee foam and letting my thoughts wander where they please. Where associations can carry them, invariably starting with the chocolate-nutty aftertaste of coffee and ending anywhere...
 
 Now it seems to me that I had a premonition that morning. Though reason says: hardly. It's just that an unexpected sharp turn happened in my life... And over the years it began to seem that some premonition should have existed. But there wasn't one. The tone of the doorbell sounded sharp and unexpected.
-
-*End of Chunk 01*

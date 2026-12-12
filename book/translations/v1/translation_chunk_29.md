@@ -1,4 +1,4 @@
-# Translation: Chunk 29 (Pages 337-348)
+# Translation: Pages 337-348 (Chunk 29/39)
 
 ## Page 337
 
@@ -22,7 +22,7 @@ I hit my back so hard that it knocks the wind out of me. For a moment I unclench
 
 Impact.
 
-**13**
+### 13
 
 I came to... In the same place where the female forest devil slammed me against the floor for the last time... She's gone. By some miracle, she didn't finish me off. Maybe she decided to get the hell out of there... Or went to work up an appetite... But I'm not going to check... I get up. My head is a bit dizzy, but it seems I got really lucky...
 
@@ -38,9 +38,7 @@ It was... Like Siamese twins... Large, but smaller than an adult human. I don't 
 
 I threw up right there on the floor.
 
----
-
-It had been day for a long time. I have no idea what time it is, since I dumped all the electronics... But judging by the sun, around noon... So eight hours until evacuation. Maximum—eight... Around me, the lost sector sparkled carelessly with fresh snow. This part of the camp was completely empty, as it should be. Dead. I walked among the abandoned cottages with grim determination to do what Vandlyk had hinted at.
+It had been day for a long time. I have no idea what time it is, since I dumped all the electronics... But judging by the sun, around noon... So eight hours until evacuation. Maximum—eight... Around me, the lost sector sparkled carelessly with fresh snow. This part of the camp was completely empty, as it should be. Dead. I walked among the abandoned cottages with grim determination to do what Vandlik had hinted at.
 
 ## Page 339
 
@@ -69,8 +67,6 @@ But I have to do something! What? Maybe arrange an "accident"? Though that's eve
 Think, Gil, think... Run him over with an armored personnel carrier? Where would I get one? How to calculate everything? This is something from the realm of fantasy. He said something about an artificial heart—maybe it can be stopped somehow? How? I didn't even notice how I reached the populated part of the camp. I only came to when my way was blocked by a wire with yellow signs "Danger. Do not cross." And I was about to step over it when a solution flashed in my head like a match.
 
 And without letting myself doubt, I resolutely turned back.
-
----
 
 "One Mississippi, two Mississippi, three Mississippi," I count out loud and flip the reaper back to normal position.
 
@@ -194,7 +190,7 @@ I see how afraid he is of not catching it and with what relief he catches it. Th
 
 ...As if in a trance, I watch the disgusting picture. After a few seconds I come to and turn back to the door. Elza, my little Elza! I'll forget this horror when I can bury my face in your fragrant hair...
 
-**14**
+### 14
 
 Irma flung open the door. Like you open your eyes after a nightmare, when you can't free yourself from the suffocating embrace of sleep for a long time, and then finally you break free: jerkily sit up in bed and stare into emptiness, still not believing that reality is here, and not in the wild images that filled it just a second ago.
 
@@ -226,11 +222,11 @@ And then I pressed my nose to her head, inhaling the smell of her hair. I didn't
 
 "I ruined everything, Irma," I said. "I ruined everything."
 
-**15**
+### 15
 
 In my thoughts I was still embracing Elza. The warmth of her little body was stronger than anything in the world. Gradually it displaced even despair, shame, and awareness of the mistake I had made. She's alive! I blinked, emerging from memories. She's alive. This gave me strength. And seemed to sharpen the surrounding world. Added meaning.
 
-Vandlyk was silent. Obviously, giving me time to reconsider. Her faded eyes were as impenetrable as the mask she had been sitting in earlier.
+Vandlik was silent. Obviously, giving me time to reconsider. Her faded eyes were as impenetrable as the mask she had been sitting in earlier.
 
 "And what will happen?" I finally asked.
 
@@ -270,11 +266,11 @@ She smiled indulgently:
 
 "And what should be the reasons to kill a detainee? Do you realize that's a crime?"
 
-Vandlyk spoke convincingly. Weightily. As if she were an adult and I was a boy gaining life experience from movies based on comics. I don't know what stopped me. Perhaps the memory of the tall guy in the "Party or Die" T-shirt who lay in this same room and shrank like a punctured air mattress while his clothes melted, as if drawn... Or—about the enormous spider, elephant-sized, composed of the intertwined bodies of Rosalyn Dilan, killed half a century ago. They were like from comics. Dark, bloody comics marked "18+". And at the same time, they existed in reality.
+Vandlik spoke convincingly. Weightily. As if she were an adult and I was a boy gaining life experience from movies based on comics. I don't know what stopped me. Perhaps the memory of the tall guy in the "Party or Die" T-shirt who lay in this same room and shrank like a punctured air mattress while his clothes melted, as if drawn... Or—about the enormous spider, elephant-sized, composed of the intertwined bodies of Rosalyn Dilan, killed half a century ago. They were like from comics. Dark, bloody comics marked "18+". And at the same time, they existed in reality.
 
 "I don't know, Nicole," I answered, deciding it was time to acknowledge we're on familiar terms. "Probably, the reasons to kill must be as weighty as those for which you betrayed fifty people with whom you ate in the same cafeteria. And fled, stealing their last hope of salvation. Oh, I almost forgot—you left your best friend to be torn apart by chimeras!"
 
-"No!" bright red spots appeared on Vandlyk's cheeks.
+"No!" bright red spots appeared on Vandlik's cheeks.
 
 "It was she who persuaded me to flee! I would never have been offered such a thing, I didn't even have the required access level! They needed a biologist, and Rosalyn had died. And they offered it to Irma. That I flew and not her, they realized when I was already on board!"
 

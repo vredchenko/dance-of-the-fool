@@ -1,21 +1,21 @@
 """
-Read the English translation as a book: front matter, parts, chapters, back matter
-and translator's notes.
+Read the English translation as a book: front matter, parts, chapters and back matter.
 
-The PDF and EPUB generators both build from this model, so PDF bookmarks and EPUB
-navigation always agree. The translation Markdown stays page-structured
-(`## Page N` markers, one file per 12-page chunk); everything here is derived at
-build time and nothing is written back.
+The PDF and EPUB generators both build from this model, so the PDF bookmarks and the
+EPUB navigation always agree. It sits on top of the shared reading model in
+`book_text.py`: that module reads the page-structured Markdown, joins paragraphs split
+by a source-page seam and places each translator's note after the paragraph it refers
+to. This module adds the shape of the book, following the markup convention in
+`book_markup.py` (tools/README.md, "Markup convention"):
 
-Parts and chapters are recognised in every style the text uses, so the model does not
-depend on one markup convention:
+    # Annotation                  the blurb
+    # The Dance of the Fool       the title page, then the dedication in italics
+    # Part N: Title               a part
+    ### N                         a chapter
+    **T H E   E N D**             the end of the novel, then the place and years
+    # DISCLAIMER                  the author's afterword
 
-    Part:     **Part 1**  /  ## Part 2  /  # Part 4  /  Part 3: Title
-              (the part title is the inline title or the next heading or bold line)
-    Chapter:  #### 1  /  ### 1  /  **1**  /  ## Chapter 1  /  ## Page 371 (Section 1)
-
-Production scaffolding (chunk headers, cover placeholders, the flattened contents list,
-"End of Chunk" lines) is dropped, and paragraphs split by a source-page seam are joined.
+Nothing is written back to the Markdown.
 """
 
 from __future__ import annotations
@@ -28,8 +28,12 @@ import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import book_text
+from book_markup import ANNOTATION, CHAPTER, DISCLAIMER, PART
+from book_markup import TITLE as TITLE_HEADING
+from book_text import Note
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
-TRANSLATION_DIR = REPO_ROOT / "book" / "translations" / "v1"
 COVER_PATH = REPO_ROOT / "webui" / "public" / "book-cover.png"
 VERSION_FILE = REPO_ROOT / "VERSION"
 FONT_DIR = Path(__file__).resolve().parent / "fonts"
@@ -59,7 +63,6 @@ SUBJECTS = [
 ]
 
 PART_WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
-_WORD_NUMBERS = {w.lower(): n for n, w in PART_WORDS.items()}
 
 
 def book_version() -> str:
@@ -91,20 +94,16 @@ def edition_identifier(version: str, annotated: bool) -> str:
 
 @dataclass
 class Block:
-    """One paragraph-level unit of text, in inline Markdown (**bold**, *italic*)."""
+    """A paragraph or scene break of the continuous text, in inline Markdown."""
 
-    kind: str  # "para" | "lines" (line-broken, e.g. a sign) | "break" (scene break)
+    kind: str  # "para" | "break"
     text: str
-    page: int
-    after_seam: bool = False  # first block after a source-page marker
+    page: int  # source page the block starts on
+    notes: list[Note] = field(default_factory=list)  # follow the block when annotated
 
 
-@dataclass
-class Note:
-    page: int
-    original: str
-    question: str
-    translation: str
+def _notes_of(blocks: list[Block]) -> list[Note]:
+    return [n for b in blocks for n in b.notes]
 
 
 @dataclass
@@ -112,7 +111,6 @@ class Chapter:
     part: int
     number: int | None
     blocks: list[Block] = field(default_factory=list)
-    notes: list[Note] = field(default_factory=list)
 
     @property
     def key(self) -> str:
@@ -123,12 +121,8 @@ class Chapter:
         return f"Chapter {self.number}" if self.number else "Opening"
 
     @property
-    def first_page(self) -> int:
-        return self.blocks[0].page if self.blocks else 0
-
-    @property
-    def last_page(self) -> int:
-        return self.blocks[-1].page if self.blocks else 0
+    def notes(self) -> list[Note]:
+        return _notes_of(self.blocks)
 
 
 @dataclass
@@ -136,6 +130,7 @@ class Part:
     number: int
     title: str
     chapters: list[Chapter] = field(default_factory=list)
+    notes: list[Note] = field(default_factory=list)  # notes on the part title itself
 
     @property
     def key(self) -> str:
@@ -151,337 +146,119 @@ class Book:
     annotation: list[Block]
     dedication: list[str]
     parts: list[Part]
-    ending: list[Block]  # "The End" and the place and years of writing
+    ending: list[Block]  # the place and years of writing, after "The End"
     afterword_title: str
     afterword: list[Block]
-    afterword_notes: list[Note]
-    notes: list[Note]
-    seams_joined: int
     warnings: list[str]
 
     @property
     def chapters(self) -> list[Chapter]:
         return [c for p in self.parts for c in p.chapters]
 
-
-# --- Parsing -------------------------------------------------------------------------
-
-_PAGE_RE = re.compile(r"^#{1,6}\s*Page\s+(\d+)\b(.*)$", re.IGNORECASE)
-_SECTION_IN_PAGE_RE = re.compile(
-    r"\(\s*(?:Section|Chapter)\s+(\d+)\s*\)", re.IGNORECASE
-)
-_CHUNK_HEADER_RE = re.compile(r"^#\s*Translation\b", re.IGNORECASE)
-_SCAFFOLD_RE = re.compile(
-    r"^\*?\s*(?:\(Cover page[^)]*\)|End of Chunk\b.*|\(?continued\)?)\s*\*?$",
-    re.IGNORECASE,
-)
-_PART_RE = re.compile(
-    r"^(?:#{1,6}\s*)?(?:\*\*)?\s*Part\s+(\d+|one|two|three|four|five|six)\b\s*(?:\*\*)?"
-    r"\s*(?:[:.—–-]\s*(?P<title>.+?))?\s*(?:\*\*)?$",
-    re.IGNORECASE,
-)
-_CHAPTER_RE = re.compile(
-    r"^(?:#{1,6}\s*)?(?:\*\*)?\s*(?:Chapter\s+)?(\d{1,3})\s*(?:\*\*)?$", re.IGNORECASE
-)
-_BREAK_RE = re.compile(r"^(?:\*\s*\*\s*\*|-{3,}|_{3,}|⁂|•\s*•\s*•)$")
-_END_RE = re.compile(
-    r"^(?:#{1,6}\s*)?(?:\*\*)?\s*T\s*H\s*E\s+E\s*N\s*D\s*(?:\*\*)?$", re.IGNORECASE
-)
-_TITLE_LIKE_RE = re.compile(r"^(?:#{1,6}\s+(?P<h>.+)|\*\*(?P<b>[^*]+)\*\*)$")
+    @property
+    def notes(self) -> list[Note]:
+        """Every translator's note, in reading order."""
+        out = _notes_of(self.annotation)
+        for p in self.parts:
+            out += p.notes
+            for c in p.chapters:
+                out += c.notes
+        return out + _notes_of(self.ending) + _notes_of(self.afterword)
 
 
-def _strip_emphasis(text: str) -> str:
-    return re.sub(r"^[#\s]*|[*_]", "", text).strip()
+# --- Reading the stream --------------------------------------------------------------
+
+_END_RE = re.compile(r"^\*\*\s*T\s*H\s*E\s+E\s*N\s*D\s*\*\*$")
+_ITALIC_LINE_RE = re.compile(r"\*([^*]+)\*")
 
 
-def _title_text(block_text: str) -> str | None:
-    """The plain text of a single-line heading or bold-only block, else None."""
-    if "\n" in block_text:
-        return None
-    m = _TITLE_LIKE_RE.match(block_text.strip())
-    if not m:
-        return None
-    return _strip_emphasis(m.group("h") or m.group("b"))
+def _is_dedication(text: str) -> bool:
+    """A paragraph made only of italic lines, like the dedication."""
+    return bool(text.strip()) and not _ITALIC_LINE_RE.sub("", text).strip()
 
 
-def _raw_blocks() -> list[Block]:
-    """Read every chunk in order and split it into blocks, tracking source pages."""
-    blocks: list[Block] = []
-    page = 0
-    seam = False
-    pending: list[str] = []
-    pending_page = 0
-    pending_seam = False
-
-    def flush() -> None:
-        nonlocal pending, pending_seam
-        lines = [ln.rstrip() for ln in pending if ln.strip()]
-        pending = []
-        if not lines:
-            return
-        text = "\n".join(ln.strip() for ln in lines)
-        kind = "lines" if len(lines) > 1 else "para"
-        blocks.append(
-            Block(kind=kind, text=text, page=pending_page, after_seam=pending_seam)
-        )
-        pending_seam = False
-
-    files = sorted(TRANSLATION_DIR.glob("translation_chunk_[0-9][0-9].md"))
-    for path in files:
-        for line in path.read_text(encoding="utf-8").splitlines():
-            stripped = line.strip()
-            if _CHUNK_HEADER_RE.match(stripped):
-                flush()
-                continue
-            m = _PAGE_RE.match(stripped)
-            if m:
-                flush()
-                page = int(m.group(1))
-                seam = True
-                section = _SECTION_IN_PAGE_RE.search(m.group(2))
-                if section:
-                    # Chapter number carried in the page heading: emit it as a marker.
-                    blocks.append(
-                        Block(kind="para", text=f"#### {section.group(1)}", page=page)
-                    )
-                    seam = False
-                continue
-            if _SCAFFOLD_RE.match(stripped):
-                continue
-            if not stripped:
-                flush()
-                continue
-            if stripped.startswith("#"):
-                # A Markdown heading is a block of its own, even without blank lines around it.
-                flush()
-                blocks.append(
-                    Block(kind="para", text=stripped, page=page, after_seam=seam)
-                )
-                seam = False
-                continue
-            if not pending:
-                pending_page = page
-                pending_seam = seam
-                seam = False
-            pending.append(stripped)
-        flush()
-    return blocks
-
-
-def _ends_open(text: str) -> bool:
-    """True if a paragraph ends mid-sentence (so the next page continues it)."""
-    tail = text.rstrip().rstrip("*_").rstrip()
-    return bool(tail) and (tail[-1].isalnum() or tail[-1] in ",;(")
-
-
-def _starts_lower(text: str) -> bool:
-    head = text.lstrip().lstrip("*_\"'“‘(").lstrip()
-    return bool(head) and head[0].islower()
-
-
-def _join_seams(blocks: list[Block]) -> tuple[list[Block], int]:
-    """Join paragraphs that a source-page seam cut in two."""
-    out: list[Block] = []
-    joined = 0
-    for b in blocks:
-        prev = out[-1] if out else None
-        if (
-            prev is not None
-            and b.after_seam
-            and prev.kind == "para"
-            and b.kind == "para"
-            and _classify(prev.text) == "text"
-            and _classify(b.text) == "text"
-            and _title_text(prev.text) is None
-            and _title_text(b.text) is None
-            and (_ends_open(prev.text) or _starts_lower(b.text))
-        ):
-            sep = (
-                "" if prev.text.endswith("-") and not prev.text.endswith(" -") else " "
-            )
-            prev.text = prev.text.rstrip() + sep + b.text.lstrip()
-            joined += 1
-            continue
-        out.append(b)
-    return out, joined
-
-
-def _classify(text: str) -> str:
-    if "\n" in text:
-        return "text"
-    s = text.strip()
-    if _BREAK_RE.match(s):
-        return "break"
-    if _END_RE.match(s):
-        return "end"
-    if _PART_RE.match(s):
-        return "part"
-    if _CHAPTER_RE.match(s):
-        return "chapter"
-    return "text"
-
-
-def _part_number(token: str) -> int:
-    return int(token) if token.isdigit() else _WORD_NUMBERS[token.lower()]
-
-
-_NOTE_RE = re.compile(
-    r"\*\*Original:\*\*\s*(?P<o>.+?)\s*\n\s*\*\*Question:\*\*\s*(?P<q>.+?)\s*\n\s*"
-    r"\*\*Current translation:\*\*\s*(?P<t>.+?)\s*(?=\n\s*\n|\n\s*\*\*[^*\n]{1,40}:\*\*|\n#|\Z)",
-    re.DOTALL,
-)
-
-
-def _unquote(s: str) -> str:
-    s = s.strip()
-    if (
-        len(s) >= 2
-        and s[0] in '"“'
-        and s[-1] in '"”'
-        and s.count('"') + s.count("“") + s.count("”") == 2
-    ):
-        return s[1:-1].strip()
-    return s
-
-
-def _parse_notes() -> list[Note]:
-    """Every Original / Question / Current translation entry, with the page it sits under."""
-    notes: list[Note] = []
-    for path in sorted(
-        TRANSLATION_DIR.glob("translation_chunk_[0-9][0-9]_uncertainty.md")
-    ):
-        sections = re.split(
-            r"^#{1,6}\s*Page\s+(\d+)",
-            path.read_text(encoding="utf-8"),
-            flags=re.MULTILINE,
-        )
-        for i in range(1, len(sections) - 1, 2):
-            page = int(sections[i])
-            for m in _NOTE_RE.finditer(sections[i + 1]):
-                notes.append(
-                    Note(page, _unquote(m["o"]), m["q"].strip(), _unquote(m["t"]))
-                )
-    return notes
-
-
-def _normalise(s: str) -> str:
-    s = re.sub(r"[*_\"“”‘’'«»]", "", s).lower()
-    return re.sub(r"\s+", " ", s).strip()
-
-
-def _assign_notes(book: Book) -> None:
-    chapters = book.chapters
-    if not chapters:
-        book.afterword_notes.extend(book.notes)
-        return
-    after_start = book.afterword[0].page if book.afterword else 10**9
-    for note in book.notes:
-        if note.page >= after_start:
-            book.afterword_notes.append(note)
-            continue
-        candidates = [c for c in chapters if c.first_page <= note.page <= c.last_page]
-        target = None
-        if len(candidates) > 1:
-            needle = _normalise(note.translation)[:40]
-            for c in candidates:
-                hay = _normalise(
-                    " ".join(b.text for b in c.blocks if b.page == note.page)
-                )
-                if needle and needle in hay:
-                    target = c
-                    break
-        if target is None and candidates:
-            target = candidates[-1]
-        if target is None:
-            earlier = [c for c in chapters if c.first_page <= note.page]
-            target = earlier[-1] if earlier else chapters[0]
-        target.notes.append(note)
-
-
-def load_book() -> Book:
-    blocks, joined = _join_seams(_raw_blocks())
-    warnings: list[str] = []
-
-    # Front matter: everything before the first part marker.
-    first_part = next(
-        (i for i, b in enumerate(blocks) if _classify(b.text) == "part"), None
+def load_book(pages: list[book_text.Page] | None = None) -> Book:
+    """The book in parts and chapters, from book_text's continuous reading stream."""
+    stream = book_text.reading_stream(
+        pages if pages is not None else book_text.load_pages()
     )
-    if first_part is None:
-        raise SystemExit(
-            "No part markers found in the translation; cannot build a table of contents."
-        )
-    front, body = blocks[:first_part], blocks[first_part:]
-
+    warnings: list[str] = []
     annotation: list[Block] = []
     dedication: list[str] = []
-    in_annotation = False
-    for b in front:
-        title = _title_text(b.text)
-        if title is not None:
-            in_annotation = title.lower() in ("annotation", "about the book", "blurb")
-            continue
-        lines = b.text.split("\n")
-        if all(re.fullmatch(r"[*_].+[*_]", ln) for ln in lines):
-            dedication.extend(_strip_emphasis(ln) for ln in lines)
-            in_annotation = False
-            continue
-        if in_annotation and b.kind == "para":
-            annotation.append(b)
-
     parts: list[Part] = []
     ending: list[Block] = []
     afterword: list[Block] = []
     afterword_title = "Disclaimer"
-    state = "body"  # body -> end -> afterword
-    i = 0
-    while i < len(body):
-        b = body[i]
-        kind = _classify(b.text)
-        if state == "body":
-            if kind == "part":
-                m = _PART_RE.match(b.text.strip())
-                assert m
-                number = _part_number(m.group(1))
-                title = _strip_emphasis(m.group("title") or "")
-                if not title and i + 1 < len(body) and _title_text(body[i + 1].text):
-                    nxt = _title_text(body[i + 1].text) or ""
-                    if _classify(body[i + 1].text) == "text":
-                        title = nxt
-                        i += 1
-                parts.append(Part(number=number, title=title))
-            elif kind == "chapter":
-                number = int(_CHAPTER_RE.match(b.text.strip()).group(1))  # type: ignore[union-attr]
-                parts[-1].chapters.append(Chapter(part=parts[-1].number, number=number))
-            elif kind == "end":
-                state = "end"
-            else:
-                if not parts[-1].chapters:
-                    parts[-1].chapters.append(
-                        Chapter(part=parts[-1].number, number=None)
-                    )
-                block_kind = "break" if kind == "break" else b.kind
-                parts[-1].chapters[-1].blocks.append(
-                    Block(block_kind, b.text, b.page, b.after_seam)
-                )
-        elif state == "end":
-            title = _title_text(b.text)
-            if title is not None:
-                afterword_title = title.title() if title.isupper() else title
-                state = "afterword"
-            else:
-                ending.append(b)
-        else:
-            afterword.append(b)
-        i += 1
+    carried: list[Note] = []  # notes on a heading go with the next paragraph
+    stray: list[int] = []  # pages of paragraphs that belong nowhere
+    expected = sum(len(b.notes) for b in stream)
 
-    # Sanity checks: four parts, chapter numbers without gaps.
+    section = "front"  # front -> annotation | title -> body -> end -> afterword
+    for sb in stream:
+        heading = "#" * int(sb.kind[1]) + " " + sb.text if sb.kind[:1] == "h" else ""
+        if heading:
+            if m := PART.match(heading):
+                parts.append(Part(int(m.group(1)), m.group(2).strip(), notes=sb.notes))
+                section = "body"
+                continue
+            if section == "body" and (m := CHAPTER.match(heading)):
+                part = parts[-1]
+                part.chapters.append(Chapter(part.number, int(m.group(1))))
+            elif heading == ANNOTATION and section == "front":
+                section = "annotation"
+            elif heading == TITLE_HEADING and section in ("front", "annotation"):
+                section = "title"
+            elif heading == DISCLAIMER and section in ("body", "end"):
+                section = "afterword"
+            else:
+                warnings.append(
+                    f"page {sb.page}: heading outside the convention: {heading[:60]!r}"
+                )
+            carried += sb.notes
+            continue
+
+        block = Block(
+            "break" if sb.kind == "break" else "para",
+            sb.text,
+            sb.page,
+            carried + list(sb.notes),
+        )
+        carried = []
+        if section == "body" and _END_RE.match(sb.text.strip()):
+            section = "end"
+            carried = block.notes
+        elif section == "annotation":
+            annotation.append(block)
+        elif section == "title" and _is_dedication(sb.text):
+            dedication += [s.strip() for s in _ITALIC_LINE_RE.findall(sb.text)]
+            carried = block.notes
+        elif section == "body":
+            part = parts[-1]
+            if not part.chapters:
+                part.chapters.append(Chapter(part.number, None))
+            part.chapters[-1].blocks.append(block)
+        elif section == "end":
+            ending.append(block)
+        elif section == "afterword":
+            afterword.append(block)
+        else:
+            stray.append(sb.page)
+
+    if stray:
+        warnings.append(
+            f"{len(stray)} paragraph(s) outside the annotation, dedication or any part "
+            f"are left out (first on page {stray[0]})"
+        )
+
+    # Sanity checks: parts 1..n with titles, chapters 1..n without gaps, every note kept.
     numbers = [p.number for p in parts]
-    if numbers != list(range(1, len(parts) + 1)):
+    if not parts:
+        warnings.append("no part headings found")
+    elif numbers != list(range(1, len(parts) + 1)):
         warnings.append(f"part numbers are {numbers}, expected 1..{len(parts)}")
     for p in parts:
         nums = [c.number for c in p.chapters if c.number is not None]
-        expected = list(range(1, (max(nums) if nums else 0) + 1))
-        missing = sorted(set(expected) - set(nums))
+        missing = sorted(set(range(1, max(nums, default=0) + 1)) - set(nums))
         if missing:
             warnings.append(f"{p.label}: no marker for chapter(s) {_ranges(missing)}")
         dupes = sorted({n for n in nums if nums.count(n) > 1})
@@ -489,6 +266,8 @@ def load_book() -> Book:
             warnings.append(f"{p.label}: duplicate chapter marker(s) {dupes}")
         if not p.title:
             warnings.append(f"{p.label}: no title found")
+    if not afterword:
+        warnings.append("no afterword found after THE END")
 
     book = Book(
         annotation=annotation,
@@ -497,25 +276,24 @@ def load_book() -> Book:
         ending=ending,
         afterword_title=afterword_title,
         afterword=afterword,
-        afterword_notes=[],
-        notes=_parse_notes(),
-        seams_joined=joined,
         warnings=warnings,
     )
-    _assign_notes(book)
+    if carried:
+        (afterword or ending or [Block("para", "", 0)])[-1].notes.extend(carried)
+    kept = len(book.notes)
+    if kept != expected:
+        warnings.append(f"{expected - kept} translator's note(s) left out of the book")
     return book
 
 
 def _ranges(nums: list[int]) -> str:
-    out, start, prev = [], None, None
-    for n in nums + [None]:  # type: ignore[list-item]
-        if start is None:
-            start = prev = n
-        elif n is not None and n == prev + 1:  # type: ignore[operator]
-            prev = n
+    """[11, 12, 13, 15] -> "11-13, 15"."""
+    out: list[str] = []
+    for n in nums:
+        if out and n == int(out[-1].rsplit("-", 1)[-1]) + 1:
+            out[-1] = f"{out[-1].split('-')[0]}-{n}"
         else:
-            out.append(f"{start}" if start == prev else f"{start}-{prev}")
-            start = prev = n
+            out.append(str(n))
     return ", ".join(out)
 
 
@@ -652,16 +430,12 @@ def compressed_cover(
 def describe(book: Book) -> str:
     chapters = book.chapters
     lines = [
-        (
-            f"{len(book.parts)} parts, {len(chapters)} chapters, {len(book.notes)} notes, "
-            f"{book.seams_joined} paragraphs joined across page seams"
-        )
+        f"{len(book.parts)} parts, {len(chapters)} chapters, {len(book.notes)} notes"
     ]
     for p in book.parts:
         nums = [c.number for c in p.chapters if c.number]
-        lines.append(
-            f"  {p.label}: {p.title} ({len(p.chapters)} chapters, {nums[0] if nums else '-'}-{nums[-1] if nums else '-'})"
-        )
+        span = f"{nums[0]}-{nums[-1]}" if nums else "-"
+        lines.append(f"  {p.label}: {p.title} ({len(p.chapters)} chapters, {span})")
     lines += [f"  warning: {w}" for w in book.warnings]
     return "\n".join(lines)
 
@@ -677,7 +451,8 @@ if __name__ == "__main__":
         "--strict",
         action="store_true",
         help="exit non-zero if the structure has warnings (missing or duplicate "
-        "chapter markers, untitled parts), so a release cannot ship a broken contents",
+        "chapter markers, untitled parts, lost notes), so a release cannot ship a "
+        "broken contents",
     )
     args = parser.parse_args()
     book = load_book()

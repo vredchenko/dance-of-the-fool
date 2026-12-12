@@ -31,6 +31,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Check book structure
+        run: python3 tools/check-structure.py
+
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:

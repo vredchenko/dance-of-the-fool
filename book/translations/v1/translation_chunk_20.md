@@ -72,7 +72,7 @@ I sighed uncertainly:
 
 I almost saw them, wrapped in spacesuits, surrounded by wary, nervous soldiers of the escort group. How they stand at the edge of the city carved into earth and no one dares speak first.
 
-**28**
+### 28
 
 Cold rain was falling. Irma looked at the dead city cut into rock—silently, like all the others. "Miracles don't happen"—this thought insistently spun in her head while she, together with the rest of the team, slowly realized that the most distant mission in the history of space expeditions had failed.
 
@@ -236,7 +236,7 @@ I surveyed the eerie morgue with identical bodies.
 
 "No. There are several varieties of chimeras. That same Rosalyn, who you already know as mold, lies here in about twenty copies. But Nathan is, of course, more popular... Oh God, what am I saying... But if I don't joke I'll just go insane..."
 
-**29**
+### 29
 
 GOVERNMENT SPACE RESEARCH AGENCY.
 OBJECT № 00
@@ -294,7 +294,7 @@ I didn't answer, looking at the black surface of the extinguished monitor. Befor
 
 And this woman was crawling into the room along the ceiling.
 
-**30**
+### 30
 
 "How are you doing?" Irma asked.
 

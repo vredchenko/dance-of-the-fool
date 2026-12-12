@@ -2,8 +2,8 @@
 
 ## Page 193
 **Original:** "Іш-Чель"
-**Question:** Mayan goddess name (Ix Chel - goddess of moon, fertility, medicine)
-**Current translation:** "Ix Chel" (kept Mayan deity name, relevant to jaguar reference)
+**Question:** Mayan goddess name (Ix-Chel - goddess of moon, fertility, medicine)
+**Current translation:** "Ix-Chel" (kept Mayan deity name, relevant to jaguar reference)
 
 ## Page 195
 **Original:** "клюв носом"

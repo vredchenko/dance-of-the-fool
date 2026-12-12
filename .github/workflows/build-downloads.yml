@@ -36,8 +36,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-dejavu-core
 
-      - name: Show the book structure
-        run: python3 tools/book_structure.py
+      - name: Check book structure
+        run: |
+          python3 tools/check-structure.py
+          python3 tools/book_structure.py --strict
 
       - name: Build
         run: |

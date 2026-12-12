@@ -2,6 +2,24 @@
 
 ## Page 193
 
+### 21
+
+Irma drove the rover herself. I sat on the armor. It was around ten.
+
+The quadrant where Okamura had set up the video traps was long left behind, and now we were driving through a relatively narrow strip of forest between a ridge of hills and a swamp. By logic, this was the only direction the corporal could have driven.
+
+But as soon as the rover climbed a low hill, Irma hit the brakes. Ahead stood a tall wire fence.
+
+Nickel-plated metal gleamed through the branches of some climbing plant that had braided the fence so densely it turned into a solid green barrier. Irma leaned out of the hatch. Holding the rifle, I jumped off the rover and approached the fence.
+
+"Careful," Irma warned. "This vine is a predator."
+
+Keeping my distance, I tried to make out at least something on the other side in the gap between branches. But I saw nothing except taiga.
+
+"Interesting, why they put a fence here... Any ideas?"
+
+Irma shook her head. I noticed something through the vine's leaves: two steps from me on the fence hung a bright yellow-hot sign.
+
 I carefully moved apart the branches with the rifle barrel.
 
 "Irma..."
@@ -56,7 +74,7 @@ I expected her to ask why I was interested, but Irma didn't ask.
 
 If they kick me out of the Corps, then by the time I again step on the surface of Mother Earth, I'll have a wagon of debts, and soon—a set of reflexes instead of brains... And if I go back now... Go back and don't tell anyone anything...
 
-You can just go to work and live like it was a week ago! But do you need that life, the finale of which will be the dance of a fool, if salvation is possibly right now in Irma's pocket? Do you need life when you'll see how Ix Chel will justify her name, turning into a woman with jaguar eyes? Do you want to stand among relatives at some nth funeral ceremony? Just imagine you see your daughter in a coffin...
+You can just go to work and live like it was a week ago! But do you need that life, the finale of which will be the dance of a fool, if salvation is possibly right now in Irma's pocket? Do you need life when you'll see how Ix-Chel will justify her name, turning into a woman with jaguar eyes? Do you want to stand among relatives at some nth funeral ceremony? Just imagine you see your daughter in a coffin...
 
 "Let's go!" I hurried to exclaim, to shut up this voice in my head.
 
@@ -129,6 +147,8 @@ In a shaky half-sleep it seemed to me I was again on Proxima, sitting inside a t
 the smell of some unbearable evening perfume and tobacco. "Cheer up, soldier!" Vandlik rehearsed, as if she's not a control officer but a sergeant overheated in the sun. "We'll kick those spiders' asses!" Here Vandlik insistently shoves a bottle of pollen under my nose, and I pull back in fright, hit the back of my head on the rack (already in reality, not in the dream) and wake up. But I don't have time to examine in detail what's happening around before sticky, exhausting sleep again wraps around my head, like that predatory ivy around the surveillance camera... Crash—and the head hangs helplessly on wire, fallen on my chest and dangling from merciless shaking. "The camera hangs," I correct myself, "not the head, but the camera." And I'm glad I managed to preserve crumbs of sound mind even in a dream. For now I managed. Haven't yet gone out a window or crashed into a bridge support. Haven't yet locked myself in the bathroom, pressing a thermobaric grenade to my chest... "You'll never have the courage for that!" I say (for some reason in Virka's voice) with reproach and realize I'm sitting astride a fence with yellow-hot signs "Danger! Prohibited Zone." I can't get down because my right arm has become completely plastic and no longer obeys me. "It's not scary to pull the pin—no! It's scary when you want to pull it, but you—have nothing to do it with!" flashed through my head, and this thought for some reason amuses me greatly. "Fear is cocaine," suddenly a phrase pronounced in Vandlik's voice surfaces in memory. "And you're hooked, buddy. Badly hooked."
 
 ## Page 198
+
+### 22
 
 "Fear is cocaine," Vandlik once told me in training.
 
@@ -226,8 +246,6 @@ Now Vandlik smiled, satisfied with such an apt comparison.
 
 At that second I saw before me Father's face when he took a step into the open window. One of his legs still stood on the windowsill, and his hands reflexively tried to grab at least something, but his body had already tilted too strongly over the abyss... On his lips still played the remnants of a foolish smile... But in his eyes were already pleading and horror. This imaginary picture surfaced in my consciousness often. More often than many real memories. But then, reasoning with Vandlik about the similarity of fear and cocaine, I first understood that actually Father's face I imagined had always been my own...
 
-***
-
 ## Page 203
 
 "Hey!"
@@ -273,6 +291,8 @@ Irma leaned back in her seat and closed her eyes.
 "Go crazy..." I muttered and climbed out of the rover.
 
 ## Page 204
+
+### 23
 
 We stood in the center of some valley or... Maybe once it was the bed of a wide river: trees grew on both sides of a passage overgrown with low shrubs that resembled a clearing. Just in case I closed my helmet visor and jumped off the rover.
 

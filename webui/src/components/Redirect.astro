@@ -1,0 +1,57 @@
+---
+// A retired address. Sends the reader to the chapter page that now holds what
+// they were looking for: the page in the URL's #page-N if there is one, else
+// `defaultPage`.
+import BookIndex from './BookIndex.astro';
+import { href, pageIndex } from '../lib/book';
+
+interface Props {
+  defaultPage: number;
+  title: string;
+}
+
+const { defaultPage, title } = Astro.props;
+let target = pageIndex[0];
+for (const entry of pageIndex) {
+  if (entry[0] > defaultPage) break;
+  target = entry;
+}
+const fallback = href(target[1], target[0]);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <link rel="canonical" href={fallback} />
+    <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
+    <BookIndex />
+    <script is:inline define:vars={{ defaultPage, fallback }}>
+      (function () {
+        try {
+          var index = JSON.parse(document.getElementById('book-index').textContent);
+          var m = /^#page-(\d+)$/.exec(window.location.hash);
+          var page = m ? parseInt(m[1], 10) : defaultPage;
+          var hit = null;
+          for (var i = 0; i < index.pages.length; i++) {
+            if (index.pages[i][0] > page) break;
+            hit = index.pages[i];
+          }
+          if (hit) {
+            window.location.replace(index.base + hit[1] + '/#page-' + hit[0]);
+            return;
+          }
+        } catch (e) {
+          /* fall through */
+        }
+        window.location.replace(fallback);
+      })();
+    </script>
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem;">
+    <p>This page has moved. <a href={fallback}>Continue reading</a>.</p>
+  </body>
+</html>

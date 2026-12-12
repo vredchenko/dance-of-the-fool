@@ -1,10 +1,23 @@
 ---
-import UncertaintyPanel from './UncertaintyPanel.astro';
+import TranslatorNotes from './TranslatorNotes.astro';
 
-interface Uncertainty {
+interface Note {
+  page: number;
   original: string;
   question: string;
   translation: string;
+  extra: { label: string; text: string }[];
+}
+
+// One block of English as prepared by tools/book_text.py. `show` lists the
+// modes that display it (en for continuous English, par for side by side);
+// empty means both. A paragraph that crosses a page seam appears whole in
+// English mode, on the page where it ends, and split as written side by side.
+interface Block {
+  tag: string;
+  show: string[];
+  html: string;
+  notes: Note[];
 }
 
 interface Page {
@@ -13,7 +26,10 @@ interface Page {
   english_text: string;
   char_count: number;
   word_count: number;
-  uncertainties: Uncertainty[];
+  blocks: Block[];
+  uncertainties: Note[];
+  /** Set when this page's Ukrainian is shown with the neighbouring chapter. */
+  ukrainian_with?: 'previous' | 'next';
 }
 
 interface Props {
@@ -29,25 +45,26 @@ function splitIntoLines(text: string): string[] {
   return text.split('\n').filter((line) => line.trim() || line === '');
 }
 
-// Minimal, safe markdown -> HTML for the English translation.
-function simpleMarkdownToHtml(text: string): string {
-  return text
-    .replace(/^#### (.+)$/gm, '<h4>$1</h4>')
-    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .split('\n\n')
-    .map((para) => (para.trim() ? `<p>${para}</p>` : ''))
-    .join('\n');
-}
+const showAttr = (show: string[]) => (show.length ? ` data-show="${show.join(' ')}"` : '');
+
+// A scene break's html is the page reference it may carry; the break itself is
+// drawn by CSS, so a page that opens with one keeps its margin number.
+const blockHtml = (block: Block) =>
+  block.tag === 'break'
+    ? `<div class="scene-break" role="separator"${showAttr(block.show)}>${block.html}</div>`
+    : `<${block.tag}${showAttr(block.show)}>${block.html}</${block.tag}>`;
 
 const hasUk = Boolean(page.ukrainian_text && page.ukrainian_text.trim());
+// A page whose English all belongs to the neighbouring chapter is hidden in English mode.
+const hasEn = page.blocks.length > 0;
 ---
 
-<article id={`page-${page.page_number}`} class="page-spread scroll-mt-24" data-page={page.page_number}>
-  <!-- Subtle page marker (small; not a heading-sized banner) -->
+<article
+  id={`page-${page.page_number}`}
+  class:list={['page-spread scroll-mt-24', { 'is-en-empty': !hasEn }]}
+  data-page={page.page_number}
+>
+  <!-- Page label for side-by-side mode; English mode uses margin references instead -->
   <div class="page-marker">
     <span class="page-marker-num">p.&nbsp;{page.page_number}</span>
     {page.uncertainties.length > 0 && (
@@ -70,8 +87,12 @@ const hasUk = Boolean(page.ukrainian_text && page.ukrainian_text.trim());
       <div class="ukrainian-text">
         {hasUk ? (
           splitIntoLines(page.ukrainian_text).map((line) => (
-            <div class="ukrainian-text-line">{line || ' '}</div>
+            <div class="ukrainian-text-line">{line || ' '}</div>
           ))
+        ) : page.ukrainian_with ? (
+          <em class="empty-page">
+            — the original of this page is shown with the {page.ukrainian_with} chapter —
+          </em>
         ) : (
           <em class="empty-page">— no text on this page —</em>
         )}
@@ -84,14 +105,15 @@ const hasUk = Boolean(page.ukrainian_text && page.ukrainian_text.trim());
         <span class="lang-chip">🇬🇧 English</span>
       </div>
       <div class="english-text">
-        <Fragment set:html={simpleMarkdownToHtml(page.english_text)} />
+        {page.blocks.map((block) => (
+          <Fragment>
+            <Fragment set:html={blockHtml(block)} />
+            <TranslatorNotes notes={block.notes} show={block.show} />
+          </Fragment>
+        ))}
       </div>
     </section>
   </div>
-
-  {page.uncertainties.length > 0 && (
-    <UncertaintyPanel uncertainties={page.uncertainties} pageNumber={page.page_number} />
-  )}
 
   {showDivider && <div class="page-divider" aria-hidden="true"></div>}
 </article>

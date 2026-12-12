@@ -1,4 +1,4 @@
-# Translation - Chunk 32 (Pages 373-384)
+# Translation: Pages 373-384 (Chunk 32/39)
 
 ## Page 373
 
@@ -184,7 +184,9 @@ And I instantly throw up my hand:
 
 With one precise movement Irma throws me the rifle. Right—we're too close for her to shoot from there. I managed to notice his face kept an impassive expression even when I raised the weapon, almost pressing the barrel to his nose. And pulled the trigger.
 
-## Page 379 (Section 2)
+## Page 379
+
+### 2
 
 We were in Irma's kitchen. Since she'd pulled me out of the hospital, several hours had passed. Elza didn't leave my side even for a step, and now she'd fallen asleep right in my arms. I tried to ask her about what happened to her when she disappeared. But she immediately cried, saying nothing at all. Nothing whatsoever.
 

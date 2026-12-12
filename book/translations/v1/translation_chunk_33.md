@@ -1,4 +1,4 @@
-# Translation - Chunk 33 (Pages 385-396)
+# Translation: Pages 385-396 (Chunk 33/39)
 
 ## Page 385
 
@@ -92,7 +92,7 @@ Irma... How is she enduring this...
 
 A persistent, irrational feeling arose that it would get easier if I shook my head and freed myself from her fingers. The feeling was so strong, impossible to resist. I clenched my teeth and squinted, trying to concentrate on Elza. On how tightly my fingers block her auditory canals, how reliably I hold her head with my palms...
 
-## Page 388 (Section 3)
+### 3
 
 A sound sharp as the crack of a dry branch rang out, and in a moment everything fell silent. I opened my eyes. Right above us hovered a combat drone, raising a light breeze with its propellers. The muzzle of the suspended cannon anxiously turned here and there. The chimera sprawled her arms amid dirty snow in a large bloody stain. All around everyone lay. Someone was struggling, trying to get up, someone didn't move. Elza was frightened, but that's all. I jumped up and turned around. Irma was terrible to look at. Pale, she barely stood on her feet.
 
@@ -330,7 +330,9 @@ It seems the next second I just silently ran through her answer in my head again
 
 "You would have thought I was crazy!" bitterness appeared in Irma's look. "Yes, I wasn't in the infirmary even one day. I was afraid they'd remove me from raids and make me spend the rest of my life in bed—on drugs that make you vomit your own guts, but there's no benefit anyway... Nobody knew about the disease. Not even my Natan. The diagnosis was given by an automatic module—I deliberately climbed in at night. Then hid the scans from Natan... When it became unbearable, I'd gorge on painkillers... Thank God, medications were also dispensed by automation... Remember, I told you about my mother? Most of all in the world I was afraid I'd someday repeat her fate. And so, when it happened, I wasn't ready. Not at all. I understood I was dying, and couldn't accept it. And then I started having a dream... The same one... Very strange... In it was a strawberry flower.
 
-## Page 396 (Section 4)
+## Page 396
+
+### 4
 
 The dream came every night with the same terrifying realism, leaving a strange, persistent aftertaste for the whole day. In it Irma went out the gates of the research complex and walked through a dead city. Wind threw itself at her feet in small whirlwinds of dry leaves—like a dog trying not to let its master into a dangerous place. Threw handfuls of dust in her face, shouted vague threats, tugged at her clothes, pushed at her chest. Irma squinted, tightly pressed her lips, but sand still gritted on her teeth. And she stubbornly walked forward—among combat machines that lost power, along streets that lost bustle. Walked confidently, like a person who knows the destination exactly, but at the same time is an indifferent passenger in her own body, not having the slightest idea about the goal.
 

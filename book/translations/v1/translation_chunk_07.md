@@ -285,5 +285,3 @@ I stealthily looked at my fingers again. Now my hand was trembling even harder â
 She smiled at me, showing her dizzying dimples.
 
 ## Page 75
-
-*End of Chunk 07 (Pages 73-84)*
