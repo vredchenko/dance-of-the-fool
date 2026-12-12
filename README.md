@@ -82,10 +82,12 @@ See [Building the outputs](#building-the-outputs) to generate them locally.
 
 - **Spotted a mistake?** [Open an issue](https://github.com/vredchenko/dance-of-the-fool/issues/new/choose)
   and pick a form: *Translation*, *Typo* or *Website*. Quote the passage and say where it is.
-- **Want to talk about the story?** Use [Discussions](https://github.com/vredchenko/dance-of-the-fool/discussions),
-  under *The story (spoilers)*. Spoilers live there and nowhere else.
-- **Curious how it was made?** Discussions, under *The translation method*.
-- **Not sure it's a mistake?** Discussions, under *Corrections*.
+- **Want to talk about the story?** Discussions, under
+  [*The story (spoilers)*](https://github.com/vredchenko/dance-of-the-fool/discussions/categories/the-story-spoilers). Spoilers live there and nowhere else.
+- **Curious how it was made?** Discussions, under [*The translation method*](https://github.com/vredchenko/dance-of-the-fool/discussions/categories/the-translation-method).
+- **Not sure it's a mistake?** Discussions, under [*Corrections*](https://github.com/vredchenko/dance-of-the-fool/discussions/categories/corrections).
+
+Or [browse all discussions](https://github.com/vredchenko/dance-of-the-fool/discussions).
 
 ## Repository layout
 
