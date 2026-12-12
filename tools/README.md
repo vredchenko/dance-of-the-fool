@@ -52,18 +52,18 @@ python3 tools/check-structure.py --toc    # every chapter with its page
 
 **`book_text.py`**
 - Imported by `build-webui-data.py`, `generate-pdf.py` and `generate-epub.py`; not run directly
-- Parses `translation_chunk_NN.md` into pages in reading order. Sections that repeat a page
-  number are merged, so no text is dropped
+- Parses `translation_chunk_NN.md` (the markup convention above) into pages in reading order
 - **Joins paragraphs across page seams at build time.** The Markdown stays page-structured
   (side-by-side reading needs it); the outputs read straight through. A page's last paragraph
   runs on into the next page's first paragraph when it stops without ending a sentence, or
   trails off with an ellipsis before a lower-case continuation. It does not join after a
-  colon that introduces a quotation or a capital, or across headings, scene breaks
-  (`***`) and fully emphasised lines (`*End of Chunk 04*`, `**27**`)
+  colon that introduces a quotation or a capital, across headings or fully emphasised lines
+  (the dedication), or across a page with no English text
 - Reads every `**Original:**` entry of the uncertainty files (all 619), with any extra fields
   such as `**Note:**`, and places each note after the paragraph that contains a phrase it
   quotes from the translation (own page first, then up to three pages either side); a note
-  that quotes nothing findable follows the last paragraph of its page
+  that quotes nothing findable follows the last paragraph of its page, or of the nearest
+  earlier page with text
 - Tests: `uv run pytest tests/test_book_text.py`
 
 ### Data Aggregation

@@ -124,13 +124,16 @@ def test_each_view_shows_every_note_and_page_ref_once(
     every = [p.number for p in pages]
     for view in ("book-en", "book-par"):
         assert sum(len(b.notes) for b in _shown(reader, view, every)) == 619
+    # A page with no English text (the cover, empty page markers) has no
+    # paragraph to carry its number.
+    with_text = {p.number for p in pages if p.blocks}
     for view in ("book-en", "chunk-en"):
         refs = collections.Counter(
             int(m.group(1))
             for b in _shown(reader, view, every)
             for m in bt._REF_TOKEN.finditer(b.text)
         )
-        assert set(refs) == set(every) and set(refs.values()) == {1}, view
+        assert set(refs) == with_text and set(refs.values()) == {1}, view
 
 
 def test_english_views_cover_their_own_text(
@@ -189,3 +192,10 @@ def test_page_ref_survives_a_leading_scene_break() -> None:
     first = reader[7][0]
     assert first.kind == "break" and bt.page_ref_token(7) in first.text
     assert first.show == bt.EVERYWHERE
+
+
+def test_note_on_an_empty_page_follows_the_last_text_before_it() -> None:
+    pages = [_page(74, 7, p("She smiled."), p("Dimples.")), _page(75, 7)]
+    note = bt.Note(80, "x", "y", "nothing quoted")
+    bt._place_note(pages, 1, note)
+    assert pages[0].blocks[-1].notes == [note]
