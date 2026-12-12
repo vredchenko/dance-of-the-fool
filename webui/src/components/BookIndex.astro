@@ -1,0 +1,8 @@
+---
+// Embeds the page -> chapter index used by src/lib/resolve.ts.
+import { pageIndex, labelsBySlug } from '../lib/book';
+
+const index = { base: import.meta.env.BASE_URL, pages: pageIndex, labels: labelsBySlug };
+---
+
+<script id="book-index" type="application/json" is:inline set:html={JSON.stringify(index)} />

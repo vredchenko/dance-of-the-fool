@@ -1,0 +1,10 @@
+---
+import ReadingPage from '../components/ReadingPage.astro';
+import { readingOrder } from '../lib/book';
+
+const stop = readingOrder[0];
+---
+
+<ReadingPage stop={stop} title={`${stop.label} — The Dance of the Fool`}>
+  <h1 slot="heading" class="sr-only">{stop.label}</h1>
+</ReadingPage>

@@ -1,10 +1,7 @@
 ---
-const { currentChunk, searchData } = Astro.props;
-
 // Repo URL for the header backlink (set during CI; falls back to the public repo).
 const repoUrl = import.meta.env.PUBLIC_REPO_URL || 'https://github.com/vredchenko/dance-of-the-fool';
 const base = import.meta.env.BASE_URL;
-const total = 39;
 ---
 
 <header class="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 shadow-sm">
@@ -23,8 +20,7 @@ const total = 39;
       </div>
 
       <!-- Search Box -->
-      {searchData && (
-        <div class="flex-1 max-w-md mx-4 relative">
+      <div class="flex-1 max-w-md mx-4 relative">
           <div class="relative">
             <input
               type="text"
@@ -55,42 +51,9 @@ const total = 39;
             <div id="searchResultsContent" class="py-2"></div>
           </div>
         </div>
-      )}
 
       <!-- Navigation -->
       <div class="flex items-center gap-4">
-        {currentChunk && (
-          <div class="flex items-center gap-2">
-            <a
-              href={`${base}chunk/${String(currentChunk - 1).padStart(2, '0')}`}
-              class={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
-                currentChunk > 1
-                  ? 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'
-                  : 'bg-gray-50 dark:bg-gray-900 text-gray-400 cursor-not-allowed'
-              }`}
-              aria-disabled={currentChunk <= 1}
-            >
-              ← Prev
-            </a>
-
-            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-              Chunk {String(currentChunk).padStart(2, '0')}
-            </span>
-
-            <a
-              href={`${base}chunk/${String(currentChunk + 1).padStart(2, '0')}`}
-              class={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
-                currentChunk < 39
-                  ? 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'
-                  : 'bg-gray-50 dark:bg-gray-900 text-gray-400 cursor-not-allowed'
-              }`}
-              aria-disabled={currentChunk >= 39}
-            >
-              Next →
-            </a>
-          </div>
-        )}
-
         <!-- GitHub repo backlink -->
         <a
           href={repoUrl}
@@ -126,30 +89,6 @@ const total = 39;
           >
             <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700">
               <h3 class="font-semibold text-gray-900 dark:text-white">Settings</h3>
-            </div>
-
-            <!-- View Mode -->
-            <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                View Mode
-              </label>
-              <div class="grid grid-cols-2 gap-2">
-                <a
-                  href={base}
-                  class="px-3 py-2 text-center text-sm rounded-md border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                >
-                  📑 Chunk View
-                </a>
-                <a
-                  href={`${base}book`}
-                  class="px-3 py-2 text-center text-sm rounded-md border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                >
-                  📖 Full Book
-                </a>
-              </div>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                Switch between chunked navigation or continuous reading
-              </p>
             </div>
 
             <!-- Reading Mode (English only / Parallel) -->
@@ -382,9 +321,19 @@ const total = 39;
     const searchResults = document.getElementById('searchResults') as HTMLDivElement;
     const searchResultsContent = document.getElementById('searchResultsContent') as HTMLDivElement;
 
-    // Load search data from the page
-    const searchDataEl = document.getElementById('search-data');
-    const searchData = searchDataEl ? JSON.parse(searchDataEl.textContent || '[]') : [];
+    // The whole-book index is fetched once, on first use.
+    type SearchEntry = { s: string; l: string; p: number; uk: string; en: string };
+    const siteBase = import.meta.env.BASE_URL;
+    let searchData: SearchEntry[] | null = null;
+    let searchDataPromise: Promise<SearchEntry[]> | null = null;
+    const loadSearchData = () => {
+      searchDataPromise ??= fetch(`${siteBase}search-index.json`)
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => [])
+        .then((entries: SearchEntry[]) => (searchData = entries));
+      return searchDataPromise;
+    };
+    searchInput.addEventListener('focus', () => { loadSearchData(); }, { once: true });
 
     let searchTimeout: number | null = null;
 
@@ -425,59 +374,43 @@ const total = 39;
     }
 
     // Perform search
-    function performSearch(query: string) {
+    async function performSearch(query: string) {
       if (!query || query.length < 2) {
         searchResults.classList.add('hidden');
         return;
       }
+      if (!searchData) {
+        searchResultsContent.innerHTML = `
+          <div class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">Searching…</div>`;
+        searchResults.classList.remove('hidden');
+        await loadSearchData();
+        if (searchInput.value !== query) return; // superseded while loading
+      }
 
       const lowerQuery = query.toLowerCase();
       const results: Array<{
+        href: string;
+        label: string;
         pageNumber: number;
-        text: string;
         language: 'uk' | 'en';
         snippet: string;
       }> = [];
 
-      // Determine base URL for page links (BASE_URL respects the site's base path)
-      const siteBase = import.meta.env.BASE_URL;
-      const currentPath = window.location.pathname;
-      const isIndexPage = currentPath === siteBase || currentPath === siteBase + 'index.html';
-      const pageBaseUrl = isIndexPage ? siteBase + 'book' : '';
-
-      // Search through all pages
-      searchData.forEach((page: any) => {
-        // Search Ukrainian text
-        if (page.ukrainian_text && page.ukrainian_text.toLowerCase().includes(lowerQuery)) {
-          results.push({
-            pageNumber: page.page_number,
-            text: page.ukrainian_text,
-            language: 'uk',
-            snippet: getSnippet(page.ukrainian_text, query)
-          });
-        }
-
-        // Search English text
-        if (page.english_text && page.english_text.toLowerCase().includes(lowerQuery)) {
-          // Only add if not already added from Ukrainian
-          if (!results.find(r => r.pageNumber === page.page_number)) {
+      for (const entry of searchData || []) {
+        const href = `${siteBase}${entry.s}/#page-${entry.p}`;
+        for (const language of ['en', 'uk'] as const) {
+          const text = entry[language];
+          if (text && text.toLowerCase().includes(lowerQuery)) {
             results.push({
-              pageNumber: page.page_number,
-              text: page.english_text,
-              language: 'en',
-              snippet: getSnippet(page.english_text, query)
-            });
-          } else {
-            // Add English match as separate result
-            results.push({
-              pageNumber: page.page_number,
-              text: page.english_text,
-              language: 'en',
-              snippet: getSnippet(page.english_text, query)
+              href,
+              label: entry.l,
+              pageNumber: entry.p,
+              language,
+              snippet: getSnippet(text, query),
             });
           }
         }
-      });
+      }
 
       // Display results
       if (results.length === 0) {
@@ -493,13 +426,13 @@ const total = 39;
         searchResultsContent.innerHTML = `
           ${displayResults.map(result => `
             <a
-              href="${pageBaseUrl}#page-${result.pageNumber}"
+              href="${result.href}"
               class="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-b-0"
               onclick="document.getElementById('searchResults').classList.add('hidden')"
             >
               <div class="flex items-center justify-between mb-1">
                 <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">
-                  Page ${result.pageNumber}
+                  ${escapeHtml(result.label)} · p.&nbsp;${result.pageNumber}
                 </span>
                 <span class="text-xs text-gray-500 dark:text-gray-400">
                   ${result.language === 'uk' ? '🇺🇦 Ukrainian' : '🇬🇧 English'}

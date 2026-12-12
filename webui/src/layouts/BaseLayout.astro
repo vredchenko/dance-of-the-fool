@@ -107,11 +107,13 @@ const coverUrl = `${site.replace(/\/$/, '')}${base}book-cover.png`;
 
         // Remember the last page in view so the landing page can offer "Resume".
         const path = window.location.pathname;
+        const label = document.querySelector('[data-reading-label]')?.getAttribute('data-reading-label') || '';
         let ticking = false;
         const saveProgress = () => {
           // Find the spread nearest the top of the viewport
           let current = spreads[0] as HTMLElement;
           for (const el of spreads) {
+            if ((el as HTMLElement).offsetParent === null) continue; // hidden in this mode
             const rect = (el as HTMLElement).getBoundingClientRect();
             if (rect.top <= window.innerHeight * 0.4) current = el as HTMLElement;
             else break;
@@ -120,7 +122,7 @@ const coverUrl = `${site.replace(/\/$/, '')}${base}book-cover.png`;
           if (page) {
             localStorage.setItem(
               'lastRead',
-              JSON.stringify({ path, page: Number(page), at: Date.now() })
+              JSON.stringify({ path, page: Number(page), label, at: Date.now() })
             );
           }
         };
@@ -160,7 +162,7 @@ const coverUrl = `${site.replace(/\/$/, '')}${base}book-cover.png`;
           if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
             return;
           }
-          console.log('Keyboard shortcuts: D = toggle dark mode, ← = previous chunk, → = next chunk');
+          console.log('Keyboard shortcuts: D = toggle dark mode, ← = previous chapter, → = next chapter');
         }
       });
     </script>

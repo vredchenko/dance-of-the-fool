@@ -1,27 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import translationData from '../data/translation-data.json';
+import BookIndex from '../components/BookIndex.astro';
+import { book, parts, frontMatter, backMatter, href, chapters } from '../lib/book';
 
-const { book_title, author, total_chunks, total_pages, total_uncertainties, chunks } = translationData;
-
-// Flatten all pages for the header search index
-const allPages = chunks
-  .flatMap((chunk) => chunk.pages)
-  .sort((a, b) => a.page_number - b.page_number);
-
+const { book_title, author, total_pages } = book;
 const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title={`${book_title} — The Dance of the Fool`}>
-  <!-- Search data for Header component -->
-  <script id="search-data" type="application/json" is:inline set:html={JSON.stringify(allPages.map(p => ({
-    page_number: p.page_number,
-    ukrainian_text: p.ukrainian_text,
-    english_text: p.english_text
-  })))} />
-
-  <Header searchData={true} />
+  <BookIndex />
+  <Header />
 
   <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
     <!-- Hero -->
@@ -58,7 +47,7 @@ const base = import.meta.env.BASE_URL;
 
         <div class="mt-6 flex flex-wrap gap-3 justify-center md:justify-start">
           <a
-            href={`${base}book`}
+            href={href(frontMatter.slug)}
             class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-sm transition-colors"
           >
             📖 Start reading
@@ -67,12 +56,13 @@ const base = import.meta.env.BASE_URL;
             href="#contents"
             class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 font-medium transition-colors"
           >
-            Browse by section
+            Contents
           </a>
         </div>
 
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-5">
-          {total_pages} pages · {total_chunks} sections · English with the Ukrainian original alongside
+          {total_pages} pages · {parts.length} parts · {chapters.length} chapters · English with the
+          Ukrainian original alongside
         </p>
       </div>
     </section>
@@ -84,62 +74,119 @@ const base = import.meta.env.BASE_URL;
       are off to begin with; turn them on there to see them after the passages they concern.
     </div>
 
-    <!-- Contents / Browse by section (de-emphasized) -->
-    <section id="contents" class="scroll-mt-20">
-      <div class="flex items-baseline justify-between mb-5">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white">Contents</h2>
-        <span class="text-sm text-gray-500 dark:text-gray-400">{total_chunks} sections</span>
+    <!-- Contents: parts and chapters -->
+    <section id="contents" class="scroll-mt-20" aria-labelledby="contents-heading">
+      <div class="flex items-baseline justify-between flex-wrap gap-3 mb-6">
+        <h2 id="contents-heading" class="text-xl font-bold text-gray-900 dark:text-white">Contents</h2>
+        <form id="goToPage" class="flex items-center gap-2 text-sm">
+          <label for="goToPageInput" class="text-gray-500 dark:text-gray-400">Go to page</label>
+          <input
+            id="goToPageInput"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max={total_pages}
+            placeholder={`1–${total_pages}`}
+            class="w-24 px-2 py-1 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </form>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-        {chunks.map((chunk) => (
-          <a
-            href={`${base}chunk/${String(chunk.chunk_number).padStart(2, '0')}`}
-            class="group rounded-lg p-4 border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/60 hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-md transition-all"
-          >
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-gray-400 dark:text-gray-500">
-                {String(chunk.chunk_number).padStart(2, '0')}
-              </span>
-              {chunk.uncertainty_count > 0 && (
-                <span class="uncertainty-badge note-only text-[0.65rem]">
-                  {chunk.uncertainty_count}
+      <a
+        href={href(frontMatter.slug)}
+        class="inline-flex items-baseline gap-3 mb-8 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+      >
+        <span class="font-medium">{frontMatter.title}</span>
+        <span class="text-xs text-gray-400 dark:text-gray-500">p. {frontMatter.start_page}</span>
+      </a>
+
+      <div class="space-y-10">
+        {parts.map((part) => (
+          <section id={`part-${part.number}`} class="scroll-mt-20" aria-labelledby={`part-${part.number}-heading`}>
+            <div class="flex items-baseline justify-between gap-4 mb-3 border-b border-gray-200 dark:border-gray-700 pb-2">
+              <h3 id={`part-${part.number}-heading`} class="text-lg text-gray-900 dark:text-white">
+                <span class="block sm:inline text-xs uppercase tracking-widest font-semibold text-gray-500 dark:text-gray-400 sm:mr-2">
+                  Part {part.number}
                 </span>
-              )}
+                <span class="font-serif">{part.title}</span>
+              </h3>
+              <span class="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap">
+                pp. {part.start_page}–{part.end_page}
+              </span>
             </div>
-            <div class="mt-1 font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              Pages {chunk.page_range}
-            </div>
-          </a>
+            <ol class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-11 gap-2">
+              {part.chapters.map((chapter) => (
+                <li>
+                  <a
+                    href={href(chapter.slug)}
+                    aria-label={`Part ${part.number}, Chapter ${chapter.number}, page ${chapter.start_page}`}
+                    class="group flex flex-col items-center rounded-md py-2 border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/60 hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-sm transition-all"
+                  >
+                    <span class="font-serif text-lg leading-tight text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                      {chapter.number}
+                    </span>
+                    <span class="text-[0.65rem] text-gray-400 dark:text-gray-500">p. {chapter.start_page}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
         ))}
       </div>
 
-      <p class="text-xs text-gray-400 dark:text-gray-500 mt-4">
-        Sections are the translation's working units ({total_uncertainties} translator's notes across the book).
-        For a continuous read, use <a href={`${base}book`} class="underline hover:text-blue-600 dark:hover:text-blue-400">Start reading</a>.
-      </p>
+      <a
+        href={href(backMatter.slug)}
+        class="inline-flex items-baseline gap-3 mt-10 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+      >
+        <span class="font-medium">{backMatter.title}</span>
+        <span class="text-xs text-gray-400 dark:text-gray-500">p. {backMatter.start_page}</span>
+      </a>
     </section>
   </main>
 
   <script>
-    // Offer "Resume reading" if the reader has progress saved.
+    import { readBookIndex, chapterUrl, locatePage, slugFromPath } from '../lib/resolve';
+
+    const index = readBookIndex();
+
+    // Offer "Resume reading" if the reader has progress saved. Progress saved
+    // by the old one-page and per-section readers is mapped to its chapter.
     (() => {
       const slot = document.getElementById('resumeSlot');
-      if (!slot) return;
+      if (!slot || !index) return;
       try {
         const raw = localStorage.getItem('lastRead');
         if (!raw) return;
         const { path, page } = JSON.parse(raw);
         if (!path || !page) return;
-        const href = `${path}#page-${page}`;
-        slot.innerHTML =
-          '<a href="' + href + '" class="inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg border border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">↩ Resume reading — page ' +
-          page +
-          '</a>';
+        let slug = slugFromPath(index, path);
+        let anchor = Number(page);
+        if (!slug) {
+          const hit = locatePage(index, anchor);
+          if (!hit) return;
+          slug = hit.slug;
+          anchor = hit.page;
+        }
+        const link = document.createElement('a');
+        link.href = chapterUrl(index, slug, anchor);
+        link.className =
+          'inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg border border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors';
+        link.textContent = `↩ Resume reading — ${index.labels[slug]} · p. ${anchor}`;
+        slot.replaceChildren(link);
         slot.classList.remove('hidden');
       } catch (e) {
         /* ignore malformed storage */
       }
     })();
+
+    // Go to page: open the chapter that holds it
+    document.getElementById('goToPage')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('goToPageInput') as HTMLInputElement | null;
+      const page = parseInt(input?.value || '', 10);
+      if (!index || !Number.isFinite(page)) return;
+      const hit = locatePage(index, page);
+      if (hit) window.location.href = chapterUrl(index, hit.slug, hit.page);
+    });
   </script>
 </BaseLayout>

@@ -411,6 +411,76 @@
     @apply bg-blue-600 text-white border-blue-600;
   }
 
+  /* ---- Chapter openings ---- */
+  .chapter-head {
+    text-align: center;
+  }
+  .part-head {
+    margin: 1rem 0 2.5rem;
+  }
+  .part-kicker,
+  .chapter-word {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    @apply text-gray-500 dark:text-gray-400;
+  }
+  .part-title {
+    font-family: var(--reading-font, 'Noto Serif'), Georgia, serif;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin-top: 0.5rem;
+    @apply text-gray-900 dark:text-white;
+  }
+  .chapter-kicker {
+    font-size: 0.8rem;
+    margin-bottom: 1.25rem;
+    @apply text-gray-500 dark:text-gray-400;
+  }
+  .chapter-kicker a:hover {
+    @apply text-blue-600 dark:text-blue-400;
+  }
+  .chapter-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .chapter-numeral {
+    font-family: var(--reading-font, 'Noto Serif'), Georgia, serif;
+    font-size: 3rem;
+    line-height: 1;
+    font-weight: 400;
+    @apply text-gray-900 dark:text-white;
+  }
+
+  /* ---- Previous / next chapter ---- */
+  .chapter-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .chapter-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.75rem 1rem;
+    @apply rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 transition-colors;
+  }
+  .chapter-nav-link.text-right {
+    align-items: flex-end;
+  }
+  .chapter-nav-dir {
+    font-size: 0.75rem;
+    @apply text-gray-500 dark:text-gray-400;
+  }
+  .chapter-nav-label {
+    font-weight: 600;
+    @apply text-gray-900 dark:text-white;
+  }
+
   /* Top reading-progress bar */
   #reading-progress {
     position: fixed;
@@ -428,13 +498,12 @@
 /* ---- Blocks shown in some views only ----
    Outside @layer for the same reason as the page references below: the
    data-show values come from the generated data. A paragraph that crosses a
-   page seam is rendered whole for continuous English and split as written for
-   side by side; a chunk page cannot join across a chunk boundary, so there it
-   keeps the split. Blocks without data-show appear in every view. */
-html:not([data-lang-mode='parallel']) .page-flow[data-view='book'] [data-show]:not([data-show~='book-en']),
-html[data-lang-mode='parallel'] .page-flow[data-view='book'] [data-show]:not([data-show~='book-par']),
-html:not([data-lang-mode='parallel']) .page-flow[data-view='chunk'] [data-show]:not([data-show~='chunk-en']),
-html[data-lang-mode='parallel'] .page-flow[data-view='chunk'] [data-show]:not([data-show~='chunk-par']) {
+   page seam is rendered whole for continuous English (en) and split as written
+   for side by side (par). Blocks without data-show appear in both. A page whose
+   English all sits with a neighbouring chapter is left out of English mode. */
+html:not([data-lang-mode='parallel']) .page-flow [data-show]:not([data-show~='en']),
+html[data-lang-mode='parallel'] .page-flow [data-show]:not([data-show~='par']),
+html[data-lang-mode='en'] .page-flow .page-spread.is-en-empty {
   display: none;
 }
 

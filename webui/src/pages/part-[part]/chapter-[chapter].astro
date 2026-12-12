@@ -1,0 +1,38 @@
+---
+import ReadingPage from '../../components/ReadingPage.astro';
+import { readingOrder, type Stop } from '../../lib/book';
+
+export function getStaticPaths() {
+  return readingOrder
+    .filter((stop) => stop.chapter)
+    .map((stop) => ({
+      params: { part: String(stop.chapter!.part), chapter: String(stop.chapter!.number) },
+      props: { stop },
+    }));
+}
+
+const { stop } = Astro.props as { stop: Stop };
+const chapter = stop.chapter!;
+const part = stop.part!;
+const opensPart = chapter.number === 1;
+const partHref = `${import.meta.env.BASE_URL}#part-${part.number}`;
+---
+
+<ReadingPage stop={stop} title={`${stop.label} — The Dance of the Fool`}>
+  <header slot="heading" class="chapter-head">
+    {opensPart ? (
+      <div class="part-head">
+        <p class="part-kicker">Part {part.number}</p>
+        <p class="part-title">{part.title}</p>
+      </div>
+    ) : (
+      <p class="chapter-kicker">
+        <a href={partHref}>Part {part.number} · {part.title}</a>
+      </p>
+    )}
+    <h1 class="chapter-title">
+      <span class="chapter-word">Chapter</span>
+      <span class="chapter-numeral">{chapter.number}</span>
+    </h1>
+  </header>
+</ReadingPage>
