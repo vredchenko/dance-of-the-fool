@@ -667,4 +667,23 @@ def describe(book: Book) -> str:
 
 
 if __name__ == "__main__":
-    print(describe(load_book()))
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(
+        description="Print how the translation reads as parts and chapters."
+    )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="exit non-zero if the structure has warnings (missing or duplicate "
+        "chapter markers, untitled parts), so a release cannot ship a broken contents",
+    )
+    args = parser.parse_args()
+    book = load_book()
+    print(describe(book))
+    if book.warnings:
+        for w in book.warnings:
+            print(f"::warning title=Book structure::{w}")
+        if args.strict:
+            sys.exit(f"{len(book.warnings)} structure warning(s); refusing to build")

@@ -69,6 +69,11 @@ jobs:
           cache: npm
           cache-dependency-path: webui/package-lock.json
 
+      # Refuses to release when a chapter marker is missing or duplicated:
+      # the text would still build, but the contents and bookmarks would be wrong.
+      - name: Check the book structure
+        run: python3 tools/book_structure.py --strict
+
       - name: Build PDF exports
         run: |
           mkdir -p release

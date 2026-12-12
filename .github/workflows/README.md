@@ -23,7 +23,9 @@ Because the asset names are stable, `releases/latest/download/<name>` always
 resolves to the newest build. See [`docs/VERSIONING.md`](../../docs/VERSIONING.md)
 for the version scheme and how to cut a release.
 
-Before publishing, it runs EPUBCheck on both EPUBs and stops on any error.
+Before building, it runs `tools/book_structure.py --strict` and stops if a chapter
+marker is missing or duplicated, so a release cannot ship a broken contents. Before
+publishing, it runs EPUBCheck on both EPUBs and stops on any error.
 
 ### `build-downloads.yml` — Build downloads (pull requests)
 

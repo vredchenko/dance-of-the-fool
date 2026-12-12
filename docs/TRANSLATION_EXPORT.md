@@ -16,6 +16,9 @@ uv run python3 tools/generate-epub.py --output dist/dance-of-the-fool-annotated.
 
 # Print the structure the generators will use, with any warnings
 uv run python3 tools/book_structure.py
+
+# The same, but exit non-zero on any warning (the release workflow runs this)
+uv run python3 tools/book_structure.py --strict
 ```
 
 Dependencies: ReportLab, pyphen (hyphenation), Pillow (cover), ebooklib. Each build takes a

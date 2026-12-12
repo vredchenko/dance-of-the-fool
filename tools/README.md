@@ -33,7 +33,8 @@ Utility scripts for processing and exporting translation data.
 **`book_structure.py`**
 - Shared by both generators: reads the chunks as front matter, parts, chapters and back
   matter, drops scaffolding, joins paragraphs split by page seams, attaches notes to chapters
-- Run it on its own to print the structure and any warnings: `python3 tools/book_structure.py`
+- Run it on its own to print the structure and any warnings: `python3 tools/book_structure.py`;
+  add `--strict` to exit non-zero on a warning, as the release workflow does
 - Details: [`docs/TRANSLATION_EXPORT.md`](../docs/TRANSLATION_EXPORT.md)
 
 ## Quick Start
