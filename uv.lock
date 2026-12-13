@@ -355,7 +355,7 @@ wheels = [
 
 [[package]]
 name = "dance-of-the-fool"
-version = "2.5.1"
+version = "2.6.0"
 source = { editable = "." }
 
 [package.optional-dependencies]
