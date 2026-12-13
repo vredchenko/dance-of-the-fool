@@ -1,0 +1,67 @@
+name: Build downloads
+
+# Builds the four downloadable books for a pull request that touches the text or the
+# tools, checks the EPUBs with EPUBCheck, and attaches the files to the run so a
+# reviewer can open them. Nothing is published.
+
+on:
+  pull_request:
+    paths:
+      - 'book/translations/**'
+      - 'tools/**'
+      - 'VERSION'
+      - '.github/workflows/build-downloads.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  downloads:
+    name: Build PDF and EPUB
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install build dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install reportlab==4.4.4 ebooklib==0.20 pyphen==0.19.0 pillow==12.0.0 epubcheck==5.4.0
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+
+      - name: Check book structure
+        run: |
+          python3 tools/check-structure.py
+          python3 tools/book_structure.py --strict
+
+      - name: Build
+        run: |
+          mkdir -p downloads
+          python3 tools/generate-pdf.py  --output downloads/dance-of-the-fool.pdf
+          python3 tools/generate-pdf.py  --output downloads/dance-of-the-fool-annotated.pdf --include-uncertainties
+          python3 tools/generate-epub.py --output downloads/dance-of-the-fool.epub
+          python3 tools/generate-epub.py --output downloads/dance-of-the-fool-annotated.epub --include-uncertainties
+          ls -la downloads
+
+      - name: Check EPUBs with EPUBCheck
+        run: |
+          JAR="$(python3 -c 'import epubcheck, os; print(os.path.join(os.path.dirname(epubcheck.__file__), "epubcheck.jar"))')"
+          for f in downloads/*.epub; do
+            echo "::group::EPUBCheck $f"
+            java -jar "$JAR" "$f"
+            echo "::endgroup::"
+          done
+
+      - name: Attach the files to the run
+        uses: actions/upload-artifact@v7
+        with:
+          name: downloads-${{ github.sha }}
+          path: downloads/
+          retention-days: 30
