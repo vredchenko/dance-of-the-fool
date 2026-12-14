@@ -86,7 +86,20 @@ const lastPage = stop.pages[stop.pages.length - 1];
       },
       { threshold: 0.5, rootMargin: '-100px 0px -50% 0px' }
     );
-    document.querySelectorAll('.page-spread[id^="page-"]').forEach((el) => observer.observe(el));
+    // Start only once the page has settled. Safari applies the address's
+    // #page-N late; rewriting the hash before then sent it to #page-1.
+    const arrival = location.hash.startsWith('#page-') ? document.getElementById(location.hash.slice(1)) : null;
+    const startTracking = () => {
+      if (arrival) {
+        const r = arrival.getBoundingClientRect();
+        if (r.bottom < 60 || r.top > window.innerHeight - 60) arrival.scrollIntoView({ block: 'start' });
+      }
+      window.setTimeout(() => {
+        document.querySelectorAll('.page-spread[id^="page-"]').forEach((el) => observer.observe(el));
+      }, 500);
+    };
+    if (document.readyState === 'complete') startTracking();
+    else window.addEventListener('load', startTracking, { once: true });
 
     // ← / → move between chapters
     document.addEventListener('keydown', (e) => {
