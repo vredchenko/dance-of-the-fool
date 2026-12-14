@@ -276,32 +276,6 @@ to come here with promises of minimal risks! I don't care what wasp's nest you s
 
 "No," he cut me off. "If these crustaceans break through here, we won't be able to prepare for evacuation. And it's not a fact we'll hold out at all. I'll leave a squad for round-the-clock sweeping of the camp. That's all I can do for you. And that's more than enough, if they're still alive."
 
-He went to his fighters to give them orders. Armored personnel carriers rumbled off. About ten people, breaking into pairs, dispersed to sweep the camp. Irma turned back to me and looked into my eyes with an unbearably mournful gaze. I didn't know what to do or what to say. My daughter disappeared. She was kidnapped by her mother, with whom monstrous changes happened that nobody fully understood. Maybe Elza's somewhere here, in the camp... But they didn't find her and, in fact, won't look anymore. There's a minuscule chance she's really somewhere in the controlled territory. But more likely not. Purely mathematically... Suddenly I had an epiphany, and hope flared with new force.
-
-"He's not the only one who decides," I told Irma, "there's also the control officer! And she's the one who represents the Corps command, not the commandant. That is, for all these promises of minimal risks she's also responsible!"
-
-Irma wanted to say something, but I stopped her with a gesture.
-
-"And our safety is directly her duty! After all, she's a woman and..."
-
-"She was arrested!" Irma couldn't hold back.
-
-I fell silent mid-word, as if choking.
-
-"This morning," she explained, "by the commandant's order. We hacked the system under her name, remember?"
-
-With a sickening feeling I found the windows of the commandant's office. They're lit.
-
-"He already told you everything," Irma noted, catching my gaze.
-
-to come here with promises of minimal risks! I don't care what wasp's nest you stir up. Go and find her. Sir."
-
-"I understand your feelings," he nodded. "And in general you're right. This is the Corps' responsibility, therefore mine personally. But we're all in this situation. And your daughter isn't the only child in the colony. I can't, while rescuing your loved ones, risk the lives of others."
-
-"Listen, General, surely..."
-
-"No," he cut me off. "If these crustaceans break through here, we won't be able to prepare for evacuation. And it's not a fact we'll hold out at all. I'll leave a squad for round-the-clock sweeping of the camp. That's all I can do for you. And that's more than enough, if they're still alive."
-
 He went to his fighters to give them orders. Armored personnel carriers rumbled off, roaring. About ten people, breaking into pairs, dispersed to sweep the camp. Irma turned back to me and looked into my eyes with an unbearably mournful gaze. I didn't know what to do or what to say. My daughter disappeared. She was kidnapped by her mother, with whom monstrous changes happened that nobody fully understood. Maybe Elza's somewhere here, in the camp... But they didn't find her and, in fact, won't look anymore. There's a minuscule chance she's really somewhere in the controlled territory. But more likely not. Purely mathematically... Suddenly I had an epiphany, and hope flared with new force.
 
 "He's not the only one who decides," I told Irma, "there's also the control officer! And she's the one who represents the Corps command, not the commandant. That is, for all these promises of minimal risks she's also responsible!"
