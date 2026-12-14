@@ -357,3 +357,21 @@ Five minutes later the "black sleeves" were leading Okamura through the back ent
 also performed the functions of the local pathologist. It was he who yesterday had brought the corporal's neighbor Jenkins for identification. Probably due to his mindset, the medic was not so struck by the very fact of the deceased Japanese man's resurrection as by the unthinkable, from the point of view of mechanics, fact of his independent release from the section in the morgue—that section had from outside a simple but reliable bolt. So, seeing the corporal in the company of "black sleeves," the medic first of all headed to the morgue, located in the basement, to clarify this strange circumstance.
 
 The bolt of the needed section was absolutely intact. Confused by this fact, our medic mechanically unlocked and locked the door again, and then, without any sense, opened it. Inside, on a pull-out metal shelf, lay Corporal Okamura's corpse, the front part of whose head remained quite recognizable, while the back was completely absent. Not relying on the death-distorted features of the face, the medic took the corporal by the shoulder and slightly raised him—on the back of the deceased two black tattooed dragons intertwined in a fanciful dance.
+
+### 21
+
+Irma drove the rover herself. I sat on the armor. It was around ten.
+
+The quadrant where Okamura had set up the video traps was long left behind, and now we were driving through a relatively narrow strip of forest between a ridge of hills and a swamp. By logic, this was the only direction the corporal could have driven.
+
+But as soon as the rover climbed a low hill, Irma hit the brakes. Ahead stood a tall wire fence.
+
+Nickel-plated metal gleamed through the branches of some climbing plant that had braided the fence so densely it turned into a solid green barrier. Irma leaned out of the hatch. Holding the rifle, I jumped off the rover and approached the fence.
+
+"Careful," Irma warned. "This vine is a predator."
+
+Keeping my distance, I tried to make out at least something on the other side in the gap between branches. But I saw nothing except taiga.
+
+"Interesting, why they put a fence here... Any ideas?"
+
+Irma shook her head. I noticed something through the vine's leaves: two steps from me on the fence hung a bright yellow-hot sign.
