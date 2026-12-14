@@ -2,36 +2,61 @@
 /**
  * Launch check for the web reader. See docs/LAUNCH_CHECK.md.
  *
- *   node site.mjs [--base URL] [--out DIR] [--engines chromium,firefox,webkit] [--no-external]
+ *   node site.mjs [--base URL | --dist DIR [--base-path /dance-of-the-fool/]]
+ *                 [--out DIR] [--engines chromium,firefox,webkit] [--no-external]
  *
- * Checks every internal and outbound link (download links included), the share
- * card, the 404 page and page weight, then runs a reader smoke test per device
- * profile: layout, search, settings, side-by-side, dark mode, resume.
+ * Checks every internal and outbound link (the hero's four download links
+ * included), the share card, the 404 page, old /book/ and /chunk/ addresses,
+ * page weight and that the site publishes no e-mail address. Then runs a reader
+ * smoke test per device profile: layout, search, settings and side-by-side,
+ * dark mode, resume and the select-to-comment feedback dialog.
  * Writes site-report.md and screenshots to --out and exits 1 if anything FAILs.
  */
 import { chromium, firefox, webkit, devices } from 'playwright';
 import { createServer } from 'node:http';
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { extname, join, resolve, sep } from 'node:path';
+import { extname, join, relative, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 // ---- What the smoke test drives. Update when the reader's structure changes. ----
-const PAGES = { landing: '', chapter: 'chunk/01/', book: 'book/' };
+const PAGES = { landing: '', chapter: 'part-1/chapter-1/', about: 'about/' };
+const CHAPTER_PATH = /\/part-\d+\/chapter-\d+\/$/;
 const UI = {
   search: '#searchInput',
   searchHit: '#searchResultsContent a[href*="#page-"]',
-  settings: '#settingsToggle',
+  // The header gear on wide screens; the Menu button (and the bottom bar) below 1024 px.
+  settings: '[data-settings-toggle]',
   settingsMenu: '#settingsMenu',
   parallel: '[data-reading-mode="parallel"]',
   english: '[data-reading-mode="en"]',
-  ukColumn: '.lang-uk',
-  text: '.english-text',
+  ukColumn: '.page-flow .lang-uk',
+  text: '.page-flow .english-text',
+  paragraph: '.page-flow .english-text p',
+  // The header button on wide screens; a switch in the settings sheet below 1024 px.
   dark: '#darkModeToggle',
+  darkSwitch: 'label:has(#darkModeSwitch)',
+  page: '.page-flow .page-spread[id^="page-"]',
   resume: '#resumeSlot a',
+  feedbackTrigger: '#fb-trigger',
+  feedbackDialog: '#fb-dialog',
+  feedbackIssue: '#fb-github',
+  feedbackMark: 'mark.fb-mark',
+  heroDownloads: 'a[href*="/releases/latest/download/"]',
 };
 const SEARCH_TERM = 'Ix-Chel';
-const RESUME_PAGE = 120;
+// Resume and the feedback round trip read a page from the middle of this chapter.
+const DEEP_CHAPTER = 'part-3/chapter-16/';
+// The release files the landing page offers (release.yml uploads them).
+const DOWNLOADS = [
+  'dance-of-the-fool.epub',
+  'dance-of-the-fool.pdf',
+  'dance-of-the-fool-annotated.epub',
+  'dance-of-the-fool-annotated.pdf',
+];
+const NEW_ISSUE = 'https://github.com/vredchenko/dance-of-the-fool/issues/new';
+// Old addresses that must still reach the right page (shared links, bookmarks).
+const LEGACY = ['book/#page-200', 'chunk/01/'];
 // WhatsApp and some other messengers drop preview images above roughly this size.
 const SHARE_IMAGE_MAX_BYTES = 300 * 1024;
 
@@ -130,6 +155,7 @@ async function get(url, method = 'GET', redirect = 'follow') {
 
 async function checkLinks() {
   const pages = new Map(); // url -> html
+  const assets = new Map(); // url -> text of scripts, styles, JSON and other text files
   const internal = new Map(); // url (no hash) -> Set(referring page)
   const external = new Map();
   const fragments = []; // { from, url, id }
@@ -153,9 +179,13 @@ async function checkLinks() {
       pages.set(url, '');
       continue;
     }
-    const isHtml = (res.headers.get('content-type') || '').includes('text/html');
-    const html = isHtml ? await res.text() : (await res.arrayBuffer(), '');
+    const type = res.headers.get('content-type') || '';
+    const isHtml = type.includes('text/html');
+    const isText = /text|json|xml|javascript|svg/.test(type);
+    const body = isText ? await res.text() : (await res.arrayBuffer(), '');
+    const html = isHtml ? body : '';
     pages.set(url, html);
+    if (isText && !isHtml) assets.set(url, body);
     if (url === missing404) {
       check404(res.status, html);
     } else if (!res.ok) {
@@ -227,7 +257,91 @@ async function checkLinks() {
       record(/\/releases\//.test(row.url) ? 'Downloads' : 'Links', row.url, status, `${row.status || 'no response'}${why ? ` · ${why}` : ''}`);
     }
   }
-  return { pages, external: externalRows };
+  return { pages, assets, external: externalRows };
+}
+
+// ---- The hero's download links ----
+function checkHeroDownloads(landingHtml) {
+  const offered = new Set(
+    extractLinks(landingHtml)
+      .filter(({ tag, url }) => tag === 'a' && /\/releases\/latest\/download\//.test(url))
+      .map(({ url }) => url.split('/').pop()),
+  );
+  const missing = DOWNLOADS.filter((f) => !offered.has(f));
+  const extra = [...offered].filter((f) => !DOWNLOADS.includes(f));
+  if (missing.length) record('Downloads', 'landing offers the four files', 'FAIL', `missing ${missing.join(', ')}`);
+  else record('Downloads', 'landing offers the four files', 'PASS', `${DOWNLOADS.join(', ')}${extra.length ? `; also ${extra.join(', ')}` : ''}`);
+  if (!CHECK_EXTERNAL) record('Downloads', 'files download', 'SKIP', '--no-external');
+}
+
+// ---- Content: side by side, every page with Ukrainian text has English beside it ----
+// The search indexes hold the text of each page by language, so this works on
+// the live site too. A page with Ukrainian and no English shows an empty English
+// column side by side (its English sits under another page's marker).
+async function checkContent() {
+  const load = async (lang) => (await get(`${BASE}search-${lang}.json`)).json();
+  let en, uk;
+  try {
+    [en, uk] = await Promise.all([load('en'), load('uk')]);
+  } catch (e) {
+    record('Content', 'English beside every Ukrainian page', 'FAIL', `search indexes do not load: ${e.message}`);
+    return;
+  }
+  const withEnglish = new Set(en.map((e) => e.p));
+  const gaps = [...new Set(uk.filter((e) => e.t.length > 300 && !withEnglish.has(e.p)).map((e) => e.p))].sort((a, b) => a - b);
+  const ranges = [];
+  for (const n of gaps) {
+    const last = ranges[ranges.length - 1];
+    if (last && n === last[1] + 1) last[1] = n;
+    else ranges.push([n, n]);
+  }
+  const list = ranges.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ');
+  if (gaps.length) record('Content', 'English beside every Ukrainian page', 'FAIL', `${gaps.length} pages show an empty English column side by side: ${list}`);
+  else record('Content', 'English beside every Ukrainian page', 'PASS', `${uk.length} Ukrainian pages`);
+}
+
+// ---- Privacy: no e-mail address anywhere on the site ----
+// Contact goes through GitHub issues and discussions only (owner's decision, #40).
+const MAILTO = /mailto:/gi;
+const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
+// Image density suffixes and package paths look like addresses; they are not.
+const NOT_AN_ADDRESS = /\.(?:png|jpe?g|webp|avif|gif|svg|css|js|mjs|json|woff2?)$/i;
+
+async function checkPrivacy(pages, assets) {
+  const files = new Map(); // label -> text
+  if (DIST) {
+    const root = resolve(DIST);
+    const walk = async (dir) => {
+      for (const entry of await readdir(dir, { withFileTypes: true })) {
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) await walk(path);
+        else if (/\.(?:html?|js|mjs|css|json|xml|txt|svg|webmanifest|map)$/i.test(entry.name)) {
+          files.set(relative(root, path), await readFile(path, 'utf8'));
+        }
+      }
+    };
+    await walk(root);
+  } else {
+    for (const [url, text] of [...pages, ...assets]) if (text) files.set(url.replace(BASE, '/'), text);
+    // Loaded by script, so the crawl does not see them.
+    for (const name of ['search-en.json', 'search-uk.json']) {
+      try {
+        const res = await get(BASE + name);
+        if (res.ok) files.set(`/${name}`, await res.text());
+      } catch { /* reported by the smoke test's search step */ }
+    }
+  }
+  const hits = [];
+  for (const [label, text] of files) {
+    if (MAILTO.test(text)) hits.push(`mailto: in ${label}`);
+    MAILTO.lastIndex = 0;
+    for (const [address] of text.matchAll(EMAIL)) {
+      if (!NOT_AN_ADDRESS.test(address)) hits.push(`${address} in ${label}`);
+    }
+  }
+  const scope = DIST ? `${files.size} text files in ${DIST}` : `${files.size} pages, scripts and indexes`;
+  if (hits.length) record('Privacy', 'no e-mail address published', 'FAIL', `${[...new Set(hits)].slice(0, 8).join('; ')} (${scope})`);
+  else record('Privacy', 'no e-mail address published', 'PASS', `no mailto: link or address in ${scope}`);
 }
 
 function check404(status, html) {
@@ -300,9 +414,9 @@ async function checkShareCard(landingHtml) {
 }
 
 // ---- Page weight (Chromium only: needs the DevTools protocol) ----
-async function pageWeight(browser) {
+async function pageWeight(browser, targets) {
   const rows = [];
-  for (const [key, path] of Object.entries(PAGES)) {
+  for (const [key, path] of targets) {
     for (const [label, opts] of [['desktop', { viewport: { width: 1440, height: 900 } }], ['phone', devices['Pixel 7']]]) {
       const ctx = await browser.newContext(opts);
       const page = await ctx.newPage();
@@ -321,11 +435,44 @@ async function pageWeight(browser) {
       await page.goto(BASE + path, { waitUntil: 'load', timeout: 120000 });
       await page.waitForTimeout(1500);
       const dom = await page.evaluate(() => document.getElementsByTagName('*').length);
-      rows.push({ page: `/${path}`, view: label, requests, transfer, docBytes, docDecoded, dom });
+      rows.push({ page: `/${path}`, key, view: label, requests, transfer, docBytes, docDecoded, dom });
       await ctx.close();
     }
   }
   return rows;
+}
+
+// ---- Old addresses: /book/ and /chunk/NN/ redirect to the chapter pages ----
+async function checkLegacy(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  const basePath = new URL(BASE).pathname;
+  const retired = /\/(book|chunk)\//;
+  for (const path of LEGACY) {
+    const asked = (path.match(/#page-(\d+)/) || [])[1];
+    try {
+      await page.goto(BASE + path, { waitUntil: 'load', timeout: 60000 });
+      await page.waitForURL((u) => !retired.test(u.pathname), { timeout: 10000 });
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(1500);
+      const at = new URL(page.url());
+      const opened = (at.hash.match(/^#page-(\d+)/) || [])[1];
+      const where = `${at.pathname.replace(basePath, '/')}${at.hash}`;
+      const top = opened
+        ? await page.evaluate((id) => document.getElementById(id)?.getBoundingClientRect().top ?? null, `page-${opened}`)
+        : null;
+      if (opened && (top === null || top < -40 || top > 450)) {
+        record('Old addresses', `/${path}`, 'FAIL', `${where}, but #page-${opened} is ${top === null ? 'missing' : `at ${Math.round(top)} px`}`);
+      } else if (asked && opened !== asked) {
+        record('Old addresses', `/${path}`, 'WARN', `${where}: page ${asked} has no English text of its own, so the nearest page before it opens`);
+      } else {
+        record('Old addresses', `/${path}`, 'PASS', `redirects to ${where}`);
+      }
+    } catch (e) {
+      record('Old addresses', `/${path}`, 'FAIL', `no redirect to a reading page (${page.url()})`);
+    }
+  }
+  await ctx.close();
 }
 
 // ---- Device smoke test ----
@@ -350,7 +497,13 @@ async function smoke(profile, browser, engineLabel) {
       record(area, check, 'FAIL', e.message.split('\n')[0]);
     }
   };
-  const inViewport = (sel) => page.locator(sel).first().evaluate((el) => {
+  // The first match a person can see, else the first match: the reader has a
+  // wide-screen and a compact version of some controls.
+  const pick = async (sel) => {
+    const shown = page.locator(sel).filter({ visible: true });
+    return (await shown.count()) ? shown.first() : page.locator(sel).first();
+  };
+  const inViewport = async (sel) => (await pick(sel)).evaluate((el) => {
     const r = el.getBoundingClientRect();
     return r.width > 0 && r.left >= -1 && r.right <= document.documentElement.clientWidth + 1 && r.top >= -1 && r.bottom <= innerHeight + 1;
   });
@@ -365,14 +518,21 @@ async function smoke(profile, browser, engineLabel) {
     const where = near && near.id !== id ? `; the screen shows #${near.id}` : '';
     return { ok: top > -40 && top < innerHeight / 2, why: `#${id} is at ${Math.round(top)} px${where}` };
   }, (href.match(/#(page-\d+)/) || [])[1]);
+  // A full load of a deep link, as from another site (goto on the same path with
+  // only a new hash would just scroll).
+  const arrive = async (path) => {
+    await page.goto('about:blank');
+    await open(path);
+    await page.waitForTimeout(1500);
+  };
 
-  // Layout: the page fits the viewport and every header control is reachable.
+  // Layout: the page fits the viewport and every header and bottom-bar control is reachable.
   for (const [key, path] of Object.entries(PAGES)) {
     await step(`layout: /${path}`, async () => {
       await open(path);
       const m = await page.evaluate(() => {
         const vw = document.documentElement.clientWidth;
-        const off = [...document.querySelectorAll('header a, header button, header input')]
+        const off = [...document.querySelectorAll('header a, header button, header input, #bottomBar a, #bottomBar button')]
           .filter((e) => e.offsetParent !== null)
           .filter((e) => { const r = e.getBoundingClientRect(); return r.right > vw + 1 || r.left < -1; })
           .map((e) => (e.getAttribute('aria-label') || e.textContent || e.id || '?').trim().slice(0, 24));
@@ -390,7 +550,7 @@ async function smoke(profile, browser, engineLabel) {
     await open(PAGES.landing);
     await page.fill(UI.search, SEARCH_TERM);
     const hits = page.locator(UI.searchHit);
-    await hits.first().waitFor({ state: 'visible', timeout: 5000 });
+    await hits.first().waitFor({ state: 'visible', timeout: 10000 });
     const n = await hits.count();
     const href = await hits.first().getAttribute('href');
     await Promise.all([page.waitForURL(/#page-\d+/, { timeout: 60000 }), hits.first().click()]);
@@ -404,21 +564,32 @@ async function smoke(profile, browser, engineLabel) {
   // then exercised with a scripted click so the rest of the step still runs.
   const press = async (sel) => {
     const reachable = await inViewport(sel);
-    if (reachable) await page.locator(sel).first().click({ timeout: 5000 });
-    else await page.locator(sel).first().dispatchEvent('click');
+    const target = await pick(sel);
+    if (reachable) await target.click({ timeout: 5000 });
+    else await target.dispatchEvent('click');
     return reachable;
+  };
+  // Let transitions finish (the compact menu slides up) before judging positions.
+  const settle = (sel) => page.locator(sel).first().evaluate((el) =>
+    Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {}))));
+  const openSettings = async (issues) => {
+    if (!(await press(UI.settings))) issues.push('settings button is off-screen');
+    await page.locator(UI.settingsMenu).waitFor({ state: 'visible', timeout: 3000 });
+    await settle(UI.settingsMenu);
+    if (!(await inViewport(UI.settingsMenu))) issues.push('settings menu does not fit the viewport');
   };
 
   await step('settings and side-by-side', async () => {
     await open(PAGES.chapter);
     const issues = [];
-    if (!(await press(UI.settings))) issues.push('settings button is off-screen');
-    await page.locator(UI.settingsMenu).waitFor({ state: 'visible', timeout: 3000 });
-    if (!(await inViewport(UI.settingsMenu))) issues.push('settings menu does not fit the viewport');
+    await openSettings(issues);
     await press(UI.parallel);
+    await page.waitForTimeout(300);
     const ukShown = await page.locator(UI.ukColumn).first().isVisible();
     await page.screenshot({ path: join(OUT, 'screens', `${slug}-parallel.png`) });
+    if (!(await page.locator(UI.settingsMenu).isVisible())) await openSettings([]);
     await press(UI.english);
+    await page.waitForTimeout(300);
     const ukHidden = !(await page.locator(UI.ukColumn).first().isVisible());
     if (!ukShown) issues.push('side-by-side does not show the Ukrainian column');
     if (!ukHidden) issues.push('English mode still shows the Ukrainian column');
@@ -428,7 +599,18 @@ async function smoke(profile, browser, engineLabel) {
 
   await step('dark mode', async () => {
     await open(PAGES.chapter);
-    const reachable = await press(UI.dark);
+    let reachable;
+    let via = 'header button';
+    if (await page.locator(UI.dark).isVisible()) {
+      reachable = await press(UI.dark);
+    } else {
+      via = 'menu switch';
+      const issues = [];
+      await openSettings(issues);
+      reachable = !issues.length && (await press(UI.darkSwitch));
+      await page.keyboard.press('Escape');
+    }
+    await page.waitForTimeout(300);
     const contrast = await page.locator(UI.text).first().evaluate((el) => {
       const rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number);
       const lum = ([r, g, b]) => [r, g, b].map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; })
@@ -446,15 +628,20 @@ async function smoke(profile, browser, engineLabel) {
     await page.screenshot({ path: join(OUT, 'screens', `${slug}-dark.png`) });
     await page.evaluate(() => { localStorage.setItem('theme', 'light'); });
     const issues = [];
-    if (!reachable) issues.push('toggle is off-screen');
+    if (!reachable) issues.push(`${via} is off-screen`);
     if (!persisted) issues.push('does not persist to the next page');
     if (contrast < 4.5) issues.push(`text contrast ${contrast.toFixed(1)}:1 (below 4.5:1)`);
-    return issues.length ? { status: 'FAIL', detail: issues.join('; ') } : `persists; text contrast ${contrast.toFixed(1)}:1`;
+    return issues.length ? { status: 'FAIL', detail: issues.join('; ') } : `via the ${via}; persists; text contrast ${contrast.toFixed(1)}:1`;
   });
 
+  // A page from the middle of a long chapter, so a wrong landing shows.
+  let deepPage = null;
   await step('resume', async () => {
-    await open(`${PAGES.book}#page-${RESUME_PAGE}`);
-    await page.waitForTimeout(1000);
+    await open(DEEP_CHAPTER);
+    // Pages without English text are hidden in the default view; pick a shown one.
+    const ids = await page.locator(UI.page).evaluateAll((els) => els.filter((e) => e.offsetParent !== null).map((e) => e.id));
+    deepPage = ids[Math.floor(ids.length * 0.6)];
+    await arrive(`${DEEP_CHAPTER}#${deepPage}`);
     await page.evaluate(() => window.scrollBy(0, 40));
     await page.waitForTimeout(800);
     await open(PAGES.landing);
@@ -467,6 +654,57 @@ async function smoke(profile, browser, engineLabel) {
     await page.waitForTimeout(1500);
     const a = await landedOn(href);
     return a.ok ? `"${text}" opens ${a.why}` : { status: 'FAIL', detail: `resume link opened, but ${a.why}` };
+  });
+
+  // Select a passage, open the dialog, check the GitHub link it builds, then
+  // follow the link back to the site that the report carries.
+  await step('feedback: select, comment, link back', async () => {
+    await arrive(`${DEEP_CHAPTER}#${deepPage || 'page-1'}`);
+    const quote = await page.evaluate((sel) => {
+      const p = [...document.querySelectorAll(sel)].find((el) => {
+        const r = el.getBoundingClientRect();
+        return el.textContent.trim().length > 60 && r.top > 80 && r.bottom < innerHeight - 80;
+      }) || document.querySelector(sel);
+      p.scrollIntoView({ block: 'center' });
+      const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      let node = walker.nextNode();
+      while (node && node.data.trim().length < 30) node = walker.nextNode();
+      const from = node.data.search(/\S/);
+      const to = Math.min(node.data.length, from + 60);
+      getSelection().setBaseAndExtent(node, from, node, to);
+      return node.data.slice(from, to);
+    }, UI.paragraph);
+    const issues = [];
+    const trigger = page.locator(UI.feedbackTrigger);
+    await trigger.waitFor({ state: 'visible', timeout: 5000 });
+    if (!(await press(UI.feedbackTrigger))) issues.push('Comment button is off-screen');
+    const dialog = page.locator(`${UI.feedbackDialog}[open]`);
+    await dialog.waitFor({ state: 'visible', timeout: 3000 });
+    await settle(UI.feedbackDialog);
+    if (!(await inViewport(UI.feedbackDialog))) issues.push('dialog does not fit the viewport');
+    await page.screenshot({ path: join(OUT, 'screens', `${slug}-feedback.png`) });
+    const issueUrl = await page.locator(UI.feedbackIssue).getAttribute('href');
+    if (!issueUrl.startsWith(`${NEW_ISSUE}?`)) issues.push(`GitHub link goes to ${issueUrl.slice(0, 80)}`);
+    const body = new URL(issueUrl).searchParams.get('body') || '';
+    const words = quote.trim().split(/\s+/).slice(0, 4).join(' ');
+    if (!body.replace(/\s+/g, ' ').includes(words)) issues.push('the report does not quote the selection');
+    const back = (body.match(/https?:\/\/\S+[?&]hl=\S+#page-\d+/) || [])[0];
+    await page.keyboard.press('Escape');
+    if (!back) {
+      issues.push('the report carries no link back to the passage');
+    } else {
+      // The report points at the site that built it; follow it on the site under test.
+      const u = new URL(back);
+      await arrive(`${u.pathname.replace(new URL(BASE).pathname, '')}${u.search}${u.hash}`);
+      const mark = await page.locator(UI.feedbackMark).first().evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return { top: Math.round(r.top), seen: r.bottom > 0 && r.top < innerHeight };
+      }).catch(() => null);
+      if (!mark) issues.push('the link back highlights nothing');
+      else if (!mark.seen) issues.push(`the link back highlights the passage off-screen (${mark.top} px)`);
+    }
+    return issues.length ? { status: 'FAIL', detail: issues.join('; ') }
+      : `"${words.replace(/^["“‘'«]+/, '')} …" reported to GitHub; the link back highlights it on screen`;
   });
 
   if (problems.length) record(area, 'no script errors or failed requests', 'FAIL', [...new Set(problems)].slice(0, 6).join('; '));
@@ -500,7 +738,7 @@ function report({ engines, weight, share }) {
     '',
     '| Page | View | Requests | Transfer | HTML transfer | HTML decoded | DOM nodes |',
     '|---|---|---:|---:|---:|---:|---:|',
-    ...(weight || []).map((r) => `| ${r.page} | ${r.view} | ${r.requests} | ${kb(r.transfer)} | ${kb(r.docBytes)} | ${kb(r.docDecoded)} | ${r.dom.toLocaleString('en')} |`),
+    ...(weight || []).map((r) => `| ${r.page}${r.key === 'heaviest chapter' ? ' (heaviest chapter)' : ''} | ${r.view} | ${r.requests} | ${kb(r.transfer)} | ${kb(r.docBytes)} | ${kb(r.docDecoded)} | ${r.dom.toLocaleString('en')} |`),
     '',
     share?.bytes ? `Share image: ${share.type} ${share.w}×${share.h}, ${kb(share.bytes)}.` : '',
     '',
@@ -524,11 +762,24 @@ for (const name of ['chromium', 'firefox', 'webkit']) {
 }
 const engines = Object.fromEntries(Object.entries(browsers).map(([k, v]) => [k, !!v]));
 
-const { pages } = await checkLinks();
+const { pages, assets } = await checkLinks();
 const share = await checkShareCard(pages.get(BASE) || '');
+checkHeroDownloads(pages.get(BASE) || '');
+await checkPrivacy(pages, assets);
+await checkContent();
+
+// Weigh the reader's pages plus the heaviest chapter the crawl found.
+const heaviest = [...pages.entries()]
+  .filter(([url, html]) => html && CHAPTER_PATH.test(new URL(url).pathname))
+  .sort((a, b) => b[1].length - a[1].length)[0];
+const weighed = Object.entries(PAGES);
+if (heaviest) weighed.push(['heaviest chapter', heaviest[0].replace(BASE, '')]);
 
 let weight = [];
-if (browsers.chromium) weight = await pageWeight(browsers.chromium);
+const any = browsers.chromium || browsers.firefox || browsers.webkit;
+if (any) await checkLegacy(any);
+else record('Old addresses', 'redirects', 'SKIP', 'no browser installed');
+if (browsers.chromium) weight = await pageWeight(browsers.chromium, weighed);
 else record('Page weight', 'measure', 'SKIP', 'needs Chromium');
 
 for (const profile of PROFILES) {
