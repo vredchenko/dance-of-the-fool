@@ -56,7 +56,7 @@ jobs:
           (cd tools/launch-check && npm ci && npx playwright install --with-deps chromium firefox webkit)
           # The book builders' versions as in release.yml, plus PyMuPDF to read the PDFs.
           # The epubcheck package bundles the EPUBCheck jar; Java is preinstalled.
-          pip install pymupdf==1.26.6 reportlab==4.4.4 ebooklib==0.20 pyphen==0.19.0 pillow==12.0.0 epubcheck==5.4.0
+          pip install pymupdf==1.28.2 reportlab==4.4.4 ebooklib==0.20 pyphen==0.19.0 pillow==13.0.0 epubcheck==5.4.0
           echo "EPUBCHECK_JAR=$(python3 -c 'import epubcheck, os; print(os.path.join(os.path.dirname(epubcheck.__file__), "epubcheck.jar"))')" >> "$GITHUB_ENV"
 
       - name: Build the branch (pull requests)

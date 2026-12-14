@@ -17,7 +17,7 @@ Static website for proofreading the Ukrainian-to-English translation of "Тан�
 
 ### Prerequisites
 
-- Node.js 18+ (for Astro)
+- Node.js 22.23.4+ (for Astro 7)
 - Python 3.11+ (for data aggregation script)
 
 ### Setup

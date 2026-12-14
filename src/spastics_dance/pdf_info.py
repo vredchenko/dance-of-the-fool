@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf
 except ImportError:
     print("Error: PyMuPDF not installed. Install with: pip install PyMuPDF", file=sys.stderr)
     sys.exit(1)
@@ -37,7 +37,7 @@ def get_pdf_info(pdf_path: Path) -> dict[str, Any]:
         raise FileNotFoundError(f"PDF file not found: {pdf_path}")
 
     try:
-        doc = fitz.open(pdf_path)
+        doc = pymupdf.open(pdf_path)
     except Exception as e:
         raise Exception(f"Failed to open PDF: {e}") from e
 

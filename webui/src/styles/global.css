@@ -619,8 +619,10 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     padding-bottom: env(safe-area-inset-bottom, 0px);
     @apply bg-white/95 dark:bg-gray-900/95 border-t border-gray-200 dark:border-gray-700;
-    backdrop-filter: blur(8px);
+    /* Prefix first: the CSS minifier keeps only the last of the pair, and
+       Chrome and Firefox read only the unprefixed one. */
     -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
     transition: transform 200ms ease;
   }

@@ -14,7 +14,7 @@ dependencies = [
 [project.optional-dependencies]
 # PDF processing tools
 pdf-tools = [
-    "PyMuPDF>=1.23.0",      # Fast PDF processing, splitting, text extraction
+    "PyMuPDF>=1.24.3",      # Fast PDF processing, splitting, text extraction
     "pypdf>=4.0.0",          # Pure Python PDF manipulation
     "pdfplumber>=0.11.0",    # Advanced text/table extraction
     "pikepdf>=8.0.0",        # PDF repair and manipulation
