@@ -46,6 +46,8 @@ When the all-terrain vehicle stopped in the camp, the sun was already floating t
 
 We left the heavy equipment and suits. Irma unbuttoned her tunic. The wide belt of her army pants beautifully emphasized her waist, and I involuntarily thought that she was still insanely beautiful.
 
+## Page 98
+
 Inside the warehouses, Irma led us through some corridors with a hostess's air. The huge hangars were piled with so much of everything in the world that it seemed we could live autonomously for ten years, not experiencing the slightest need for anything. Then we entered some utility room where a hugely tall fat man sat in a chair. Although "fat man" — that's unfair of me. The guy was by no means thin, but had significantly more muscle than fat.
 
 "Salut, Irma!" and he stuck out a huge fist.
@@ -92,6 +94,8 @@ Okamura squeezed out a stupid smile.
 
 "I actually have a black belt..."
 
+## Page 99
+
 "Anthem in your suit!" Alex cut him off. "Nobody here gives a shit about your karate. Capybara there smashes people against the cage — heard of that style?"
 
 "Capybara will lose," Irma stated for some reason and headed for the exit. "Should have bet on the girl."
@@ -118,7 +122,11 @@ The place we found ourselves in had a strange appearance. It was one of the hang
 
 "Questions later," she shouted in my ear, shouting over the music. "Just watch!"
 
-Meanwhile the hangar was quickly filling with people. Conquistadors gathered in groups. We ended up in the center of the crowd. Irma was soon pushed aside. After some time, applause and welcoming shouts rang out. I saw a barefoot guy, naked to the waist in camouflage pants. He was short and very broad-shouldered, almost square, his large bald head sat on a thick short neck, and his arms above the elbows were smeared with yellow paint. Then the far edge of the hangar exploded with applause, and the crowd parted, letting the second fighter through. Only when he came closer did I see that the muscular torso and stunning biceps painted red belonged to a girl. Also barefoot and in army pants. Her breasts were covered by a khaki tank top. I cringed inside. I hate women's fights.
+Meanwhile the hangar was quickly filling with people. Conquistadors gathered in groups. We ended up in the center of the crowd. Irma was soon pushed aside. After some time, applause and welcoming shouts rang out. I saw a barefoot guy, naked to the waist in camouflage pants. He was short and very broad-shouldered, almost square, his large bald head sat on a thick short neck, and his arms above the elbows were smeared with yellow paint. Then the far edge of the hangar exploded with applause, and the crowd parted, letting the second fighter through. Only when he came closer did I see that the muscular torso and stunning biceps painted red belonged to a girl. Also barefoot and in
+
+## Page 100
+
+army pants. Her breasts were covered by a khaki tank top. I cringed inside. I hate women's fights.
 
 From somewhere Alex appeared and grabbed me by the shoulders:
 
@@ -144,7 +152,11 @@ A deathly silence fell. I involuntarily stepped forward.
 
 The sound of a gong rang from the speakers.
 
-The first seconds everything was as usual. Like at any similar competitions on Earth or anywhere. They circled around each other, as if sizing each other up. And then Capybara moved forward and down, trying to grab the girl by the legs. The throw was swift, like a mongoose. She managed to jump back, but the opponent still grabbed her right thigh and immediately with a jerk tore her from the ground and arched his back, throwing the girl over himself. The hall roared a sympathetic "Oh-h!" — she landed on her head. The blow was one of those after which you don't get up anymore, honestly! The thought flashed that this was it, but flipping over, the girl instantly bounced up. Like a spring. And then — I couldn't even properly track it. It seems Capybara had just managed to turn when she struck him in the face with her knee in a high jump. Something crunched loudly. He seemed not to feel it, grabbed his opponent in an armful, spun with his whole body and hurled her at the cage wall.
+The first seconds everything was as usual. Like at any similar competitions on Earth or anywhere. They circled around each other, as if sizing each other up. And then Capybara moved forward and down, trying to grab the girl by the legs. The throw was swift, like a mongoose. She managed to jump back, but the opponent still grabbed her right thigh and immediately with a jerk tore her from the ground and arched his back, throwing the girl over himself. The hall roared a sympathetic "Oh-h!" — she landed on her head. The blow was one of those after which you don't get up anymore, honestly! The thought flashed that this was it, but flipping over, the girl instantly bounced up. Like a spring. And then — I couldn't even properly track it. It seems Capybara had just managed to turn when
+
+## Page 101
+
+she struck him in the face with her knee in a high jump. Something crunched loudly. He seemed not to feel it, grabbed his opponent in an armful, spun with his whole body and hurled her at the cage wall.
 
 "Yes, little brother, a-a-a-a-h!" Alex roared, slapping me on the back with his palm.
 
@@ -154,11 +166,11 @@ Want to earn — bet on the girl...
 
 Capybara went gray and froze. His opponent with a victorious cry does a somersault over her head, and the hall explodes with enthusiastic shouts. I turned to look at Alex, but he wasn't there — he was towering over the crowd already somewhere near the exit...
 
-## Page 98
-
 When I ran out into the corridor, Alex was turning the corner. Excited spectators poured out of the hall, discussing the fight. I ran after him, pushing through the crowd. And suddenly ran into Okamura, naked to the waist. Above the elbows his arms were in blue paint.
 
 "I'm next!" he shouted to me. "Tell Irma, she wanted to watch!"
+
+## Page 102
 
 I nodded and ran on.
 
@@ -202,6 +214,8 @@ Irma just shrugged and turned to me.
 
 "But you knew in advance he'd lose! So you know how to influence it!"
 
+## Page 103
+
 She thought about something, looking at her feet. Then looked at the big guy, tilting her head back.
 
 "Need leave for a whole week. Not three days. Can you do it?"
@@ -242,7 +256,11 @@ And the next moment she swung the wrench and hit the guy on the shin with all he
 
 "What are you doing?!" I screamed.
 
-The gladiator howled in pain, instinctively trying to sit up. Though I was stunned by what happened, I didn't dare let go of his shoulders — if he damages his spinal cord, he'll most likely die. I even had to lie with my cheek on his forehead so he couldn't lift his head. Alex was silent, but from his bulging eyes I understood he was in the same shock as me.
+The gladiator howled in pain, instinctively trying to sit up. Though I was stunned by what happened, I didn't dare let go of his shoulders — if he damages his spinal cord, he'll most likely die. I even had to
+
+## Page 104
+
+lie with my cheek on his forehead so he couldn't lift his head. Alex was silent, but from his bulging eyes I understood he was in the same shock as me.
 
 "Pollen perfects the imperfect," Irma answered calmly. "Accordingly, more damage — more improvements."
 
@@ -266,7 +284,11 @@ He howled again and arched. This time I'll manage... I looked at Irma. Her gaze 
 
 Then I walked around Alex and headed for the exit. No one tried to stop me. The big guy leaned on the fighter's shoulders instead of me. Irma swung the wrench. I left the room, not understanding what was happening. Behind my back the wrench descended on the unfortunate man's arm with a crunch.
 
-Somewhere nearby enthusiastic shouts of spectators rang out. I tried to orient myself where the exit was. Then quickly moved in the chosen direction. At first I even recognized the rooms I was walking through, and then found myself in front of an unfamiliar and completely dark hangar we definitely didn't pass through. Then I returned to the nearest turn and chose another direction. But also made a mistake: in a few minutes I was already standing at the gates behind which music thundered and the crowd raged. Damn...
+Somewhere nearby enthusiastic shouts of spectators rang out. I tried to orient myself where the exit was. Then quickly moved in the chosen direction. At first I even recognized the rooms I was walking through, and then found myself in front of an unfamiliar and completely dark hangar we definitely didn't pass through. Then I returned to the nearest turn and
+
+## Page 105
+
+chose another direction. But also made a mistake: in a few minutes I was already standing at the gates behind which music thundered and the crowd raged. Damn...
 
 I really didn't want to return to Irma... I thought that the music might mean the end of the fight... And as if in confirmation, the gates opened. I stepped aside, letting out a group of conquistadors carrying someone bloodied on their shoulders.
 
@@ -284,8 +306,6 @@ He noticed me and jumped to the floor.
 
 Okamura went to the shower. I stood in the corridor thinking about where this damn raid with Irma had dragged me. Why did she decide to choose me specifically? But on the other hand — who? Anton — the eternally gloomy technician? Or offer to sell drugs to biocontrol commander Abu Asad? Oh right, it's not drugs, it's the greatest something-or-other. I remembered with what impassive expression Irma broke poor Capybara's leg, and I felt sick.
 
-## Page 99
-
 The corridor emptied — the next fight had started. Okamura wasn't coming out. All I needed now was for Irma to come and start feeding me all this delirium about a cure for all diseases again... Even if Okamura really did get on his feet after a spinal injury... And that still needs to be checked, what kind of injury it was... Where is he anyway?
 
 I knocked.
@@ -295,6 +315,8 @@ I knocked.
 No answer. Water was still running. He could be faster.
 
 "You didn't forget about me?"
+
+## Page 106
 
 I don't know how I guessed something was wrong. Probably because the shower was running completely monotonously. It's not like that when you're standing under it. And I jerked the door open.
 
@@ -331,6 +353,8 @@ Judging by the sound, he vomited again. Irma cursed.
 The door opened. Okamura was still naked and, swaying, stood in the middle of the shower. Irma's tunic was unbuttoned, the T-shirt from neck to waist was flooded with black — the corporal had vomited right on her. Taking off the relatively clean tunic, Irma threw it at me.
 
 "Hold this!"
+
+## Page 107
 
 In one movement she removed the T-shirt, not paying attention to the soldiers in the corridor. Someone whistled — she wasn't wearing a bra — but Irma didn't bat an eye. With the clean part of the crumpled T-shirt she carefully wiped the black liquid from her skin. I stared stupidly at her breasts. Nice. Somewhere in the back of my consciousness flashed the thought that it would be polite to turn away. Irma took the tunic from my hands.
 
@@ -374,6 +398,8 @@ Irma stopped the all-terrain vehicle near the bio-company barracks.
 
 "Got it... I'll load up on energy drinks..."
 
+## Page 108
+
 Okamura climbed out the hatch — clumsily, like an old codger. I wanted to help him, but Irma stopped me.
 
 "Sit."
@@ -407,5 +433,3 @@ I clenched my hand and rubbed my palm with my fingertips. The numbness in my fin
 "Come on," she insisted, "I'll show you the research results, and you'll understand everything."
 
 "You're sick in the head, Irma. In case no one's told you that yet."
-
-## Page 100

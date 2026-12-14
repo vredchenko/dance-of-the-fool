@@ -14,6 +14,8 @@ I reached for the rifle on my back, and the sensors in the suit, guessing my int
 
 Wow!
 
+## Page 62
+
 I was pleased as punch. And even hummed inside my suit. Especially since this combat outing was truly a formality for us — the "fourth wave" conquistadors on the planet.
 
 I have to admit, after that damned test I was very offended at the Corps... If you can call it that — the feeling of a person who died and then learned that the death was fake... Getting into the neuroconstructor is very close to what, in my imagination, awaits us in hell. So after the trial, I even had a thought to spitefully reject their offer... But then it turned out that I didn't just pass the test, but did it somehow incredibly well and all that. A special commission concluded that I sufficiently possessed the mysterious factor "B," and the Corps offered me a contract... And everything was decided. Hell knows how, but they managed to get a person with a fifty-fifty chance of becoming a fool into the corps... Probably just got lucky.
@@ -22,11 +24,11 @@ A sharp siren blared. Following protocol, we cheerfully jumped out of the hatch 
 
 Well, greetings, Ix-Chel.
 
-## Page 62
-
 "March! March! March!"
 
 The commanding voice with a metallic note belonged to a woman. Short, with an almost boyish build, sharp facial features, and quick, somewhat nervous movements. She wore a well-fitted uniform adorned with colonel's insignia. With a gesture, she indicated where and at what pace we should move. The lady colonel, whoever she was, had obviously come out to demonstrate that this wasn't a resort and we were conquistadors, not girls on the beach. But from the fact that she herself was in an ordinary field uniform without a combat suit, with only an induction pistol at her side, and stood carelessly on a height, it was quite clear that this was ordinary military farce. There was no danger, of course. But we, like idiots, up to our ears in armor and with heavy rifles at the ready, obediently rushed in the indicated direction as if we were in the crosshairs of a dozen enemy snipers... The army. That's its charm and its eternal stupidity: orders trump common sense.
+
+## Page 63
 
 Through the black volcanic sand, everything around had a rather gloomy appearance, organically complemented by a low overcast sky. We lined up and froze. I looked around. The camp was quite large, surrounded by a high dense forest. At least from here it looked like a forest. A protective perimeter was already visible. The huge landing module of our ship was lost in the spacious territory of the colony.
 
@@ -48,7 +50,11 @@ And froze for a second, wondering if I'd get chewed out. But apparently, I'd don
 
 "One out of twenty has a brain! Could have been worse!" she looked at me approvingly and briefly commanded the squad to open their helmets.
 
-Behind her, the rest of the conquistadors and civilians were exiting the module. I spotted my people in the crowd — Vira and Elza, they were walking hand in hand. An unpleasant feeling sucked at my chest — I should be with them now, helping them settle in here, thousands of light years from home, but I couldn't. Now I was an indentured person. A small and so unusual nuance of life in a colony with family — they're nearby, and at the same time I'm far from them. And if Elza saw me now and ran up, I would have to stand like an idiot, waiting for orders. And then I'd get it for my family disrupting the routine...
+Behind her, the rest of the conquistadors and civilians were exiting the module. I spotted my people in the crowd — Vira and Elza, they were walking hand in hand. An unpleasant feeling sucked at my chest — I should be with them now,
+
+## Page 64
+
+helping them settle in here, thousands of light years from home, but I couldn't. Now I was an indentured person. A small and so unusual nuance of life in a colony with family — they're nearby, and at the same time I'm far from them. And if Elza saw me now and ran up, I would have to stand like an idiot, waiting for orders. And then I'd get it for my family disrupting the routine...
 
 "I am Colonel Nicole Angela Vandlik," the lady with faded eyes introduced herself, "senior control officer of the Ix-Chel mission!"
 
@@ -61,6 +67,8 @@ She paused, as if trying to understand what impression her words had made on us.
 "On this planet — there are two worlds. One — inside the protective perimeter erected around the camp," Vandlik gestured around. "This is where category 'A' awaits you, successful service, and a happy departure day in three years. But the world beyond the perimeter is different! It demands attention and caution!"
 
 At these words, Vandlik pulled a holographic pointer from her pocket and ran it in front of her. A volumetric two-meter image of a strange primate-like creature appeared, its hairless skin lying in massive, rhinoceros-like folds, and its face adorned with powerful tusks. The creature was sniffing something on the ground, occasionally listening alertly.
+
+## Page 65
 
 "This is a forest devil," Vandlik said. "Video taken the day before yesterday just a hundred meters from the Perimeter. Males weigh about half a ton. Very fast and incredibly strong. They jump on prey from ambush."
 
@@ -76,11 +84,13 @@ There were no questions.
 
 "Welcome to Ix-Chel! Now — dismissed!" and without waiting for the command to be executed, Vandlik walked off somewhere into the depths of the camp, marking her step in a masculine way.
 
-## Page 63
-
 The residential blocks were located further away. The barracks too. But my position allowed me to live outside the barracks. So I hurried to help my people settle in. I couldn't wait to change into field uniform. The combat suit made me look like a cross between a robot and a medieval knight.
 
-I caught up with the family at the residential block. Separate entrance for each family, large window next to the door. Just like a vacation bungalow on the islands. If not for the twenty-centimeter-thick armored door and armored shutters on the window...
+I caught up with the family at the residential block. Separate entrance for each family, large window next to the door. Just like a vacation bungalow
+
+## Page 66
+
+on the islands. If not for the twenty-centimeter-thick armored door and armored shutters on the window...
 
 I gallantly picked up Vira's suitcase right at the entrance, with my other hand — Elza. Another time, my wife would certainly have muttered something caustic, hinting that help was no longer needed. But not now.
 
@@ -120,6 +130,8 @@ Virka snorted with laughter.
 
 And Elza ran off to her future bedroom. All the furniture we'd chosen and even arranged in advance in a special app was already in place.
 
+## Page 67
+
 "You'll wear your armor to bed tonight," Virunchik playfully tapped on my breastplate.
 
 Our apartment consisted of two tiny bedrooms, a small living room, kitchen, bathroom, and toilet. The entrance door was double, a small vestibule between them equipped as a sort of disinfection airlock, where if necessary a person in a suit could be treated with a special solution. But now the inner door was constantly open, which once again confirmed — the planet had been studied and declared safe.
@@ -140,7 +152,11 @@ Vira went to unpack the suitcases. I approached the armor storage niche and bega
 
 "After the neuroconstructor you should really have taken about three months off."
 
-The neuroconstructor... After the entrance exam to the Corps, I shuddered at the very word. The most disgusting invention of humanity. It generated infrasound of a certain frequency that caused uncontrollable fear in a person. The subconscious, trying to explain this fear, immediately found images. Something this person fears most in the world. The neuroconstructor read these images and generated a phantom. A controlled hallucination. But the most terrifying thing — the brain readily accepted this phantom as reality... In simpler terms, the neuroconstructor brought your worst nightmares to life.
+The neuroconstructor... After the entrance exam to the Corps, I shuddered at the very word. The most disgusting invention of humanity. It generated infrasound of a certain frequency that caused uncontrollable fear in a person. The subconscious, trying to explain this fear, immediately found images. Something this person fears most in the world.
+
+## Page 68
+
+The neuroconstructor read these images and generated a phantom. A controlled hallucination. But the most terrifying thing — the brain readily accepted this phantom as reality... In simpler terms, the neuroconstructor brought your worst nightmares to life.
 
 This was supposed to become a weapon of mass destruction: a person who, for example, was torn apart by an imaginary monster, according to the creators' plan, should have died, since their brain was convinced of the reality of the fatal wounds. But in practice, the neuroconstructor's victim lost consciousness, got post-traumatic disorder, but didn't think of dying. What's more, it turned out that the constructor couldn't transmit a signal even a hundred meters — the person had to be inside the generating circuit. So even just scaring enemies wouldn't work. Unless kidnapping them one by one. And the military closed the project. And the Corps — bought it. And this unrealized weapon of mass destruction became an examination simulator.
 
@@ -152,7 +168,11 @@ How they tore off my leg. How they gouged out my eye. How they ripped open my be
 
 When one of the spiders tore off the arm with the weapon, I managed to stick the thumb of my other hand in its eye... I don't remember anything after that — I died.
 
-And the Corps specialists, sitting later in front of monitors, carefully analyzed the recording, studying how long I resisted, comparing my behavior with the pain intensity chart...
+And the Corps specialists, sitting later in front of monitors, carefully analyzed the recording, studying how long I resisted, comparing my
+
+## Page 69
+
+behavior with the pain intensity chart...
 
 Corps medics give a hundred percent guarantee of complete recovery. Physically, the body doesn't suffer. Except for bruises or burns — everything the brain can create on its own. You come to and find yourself alive and completely healthy. Except extremely exhausted. But what you went through dying, giving up your life drop by drop, you can never forget...
 
@@ -178,6 +198,8 @@ Vira folded her arms across her chest, showing she wasn't going to hug back.
 
 "You'll like this word too much."
 
+## Page 70
+
 "Then say it!"
 
 "You haven't earned it," she tried to slip out of my embrace, but I didn't let her. "Okay, bore, I'll tell you, just don't get cocky. Participants in TV programs are called 'heroes,' darling. But it has nothing to do with heroism."
@@ -196,6 +218,8 @@ Her figure, despite its miniature size, had all the necessary virtues of an attr
 
 "So..." she waved her hand over the vanity, where in perfect order, like torture instruments, brushes, sponges, tweezers, combs, and who knows what else were laid out...
 
+## Page 71
+
 Probably noticing how intently my gaze followed her every movement, she smiled indulgently:
 
 "Don't worry, I'll just lightly powder your face so you don't shine... And here, under the eyes, I'll apply a little tone..."
@@ -209,6 +233,8 @@ In reality, it was just an appraising look from a makeup artist who was in a goo
 With a sharp movement she removed the napkin that covered my uniform collar, and turned away with such a look as if I'd ceased to exist (this seemed simply unfair after such glances).
 
 "The administrator will pick you up in the corridor, wait there," she informed me matter-of-factly, without turning around.
+
+## Page 72
 
 A few seconds later, noticing that I wasn't going to get up, she turned again:
 
@@ -243,5 +269,3 @@ She didn't immediately understand the meaning of my new joke, but then unexpecte
 There's no point in describing the first month in the Ix-Chel colony in detail. Generally, it was routine work at the biostation. But considering we were in another galaxy, it's hard to think of anything more interesting than such a routine!
 
 For example, amino acids: on Ix-Chel in all living organisms they were right-handed — and this was so exciting! I'm serious now: nowhere else had biologists encountered this. And they even thought that if life from right-handed amino acids was possible, then it would be completely different. Opposite. At one time this idea was very popular among science fiction writers — "life opposite to life"! In reality, life on Ix-Chel was rather ordinary. The right-handedness of amino acids...
-
-## Page 64

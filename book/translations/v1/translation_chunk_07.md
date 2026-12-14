@@ -12,7 +12,11 @@ Besides me, two other military biologists and a technician worked at the biostat
 
 Usually we divided all the work equally, regardless of rank, and our atmosphere was more scientific than military. In a month I'd gotten so used to our team, it was as if we'd worked together for years.
 
-The camp was completely autonomous. If you didn't count the water, which we purified and then enriched with salts brought from Earth, we consumed nothing from outside at all. Except air. We had our own livestock farm with cows, pigs, chickens, and turkeys, we had our own fruit trees and a rice field. And even the lawns in the camp were sown with Earth grass. The security service had German shepherds, and their nighttime barking made our colony completely resemble a backwater Earth town.
+The camp was completely autonomous. If you didn't count the water, which we purified and then enriched with salts brought from Earth, we consumed nothing from outside at all. Except air. We had our own livestock farm with cows, pigs, chickens, and turkeys, we had our own
+
+## Page 74
+
+fruit trees and a rice field. And even the lawns in the camp were sown with Earth grass. The security service had German shepherds, and their nighttime barking made our colony completely resemble a backwater Earth town.
 
 In orbit hung our mother ship — a huge star battleship with the pompous name "Three Crowns of Cortez." It arrived at Ix-Chel first, and it would be the last to depart for Earth, taking all of us from here after the mission ended. On the "Three Crowns" there was plenty of everything, including scientific laboratories, a hospital, reserve supplies, and so on. The two other ships — smaller ones — had already left, taking with them the engineering battalion that built the camp and the rest of the temporary mission participants.
 
@@ -22,7 +26,7 @@ And also nothing rotted here. Incredible! Nothing at all. We still hadn't figure
 
 Vira attended courses for civilian specialists, after which she was to take some position in administration or logistics. Elza went to kindergarten. By and large, the dream I'd unexpectedly formulated for myself in infinitely distant Kyiv had come true — "to live happily near Elza." And I was living. For the first time in a long time I was living, so to speak, "breathing deeply." Elza, my little sunshine, made this life truly happy. Relations with Virka, by the way, had also improved. Although the change of scenery wasn't a panacea: Virunchik, no matter how you turned it, remained herself. And yet our family crisis had stayed somewhere back there, a hundred and sixty-three thousand light years away.
 
-## Page 74
+## Page 75
 
 That morning I, as usual, was making myself coffee. It was seven o'clock or somewhere close to that. Vira was still sleeping. I was listening to the local radio station, where, as it should be in the morning, they were just reading statistical forecasts. The probability of rain, equipment failure, migraine attacks, and even unexpected pregnancy precisely today. People adore all this nonsense, believing they can outwit fate. I know a person who changed his mind about getting married after hearing about a five percent probability of intrauterine pathology in his and his fiancée's not-yet-conceived child...
 
@@ -30,7 +34,11 @@ That morning I, as usual, was making myself coffee. It was seven o'clock or some
 
 I had a different situation. Completely different. A fifty-fifty probability, from the point of view of statistical forecasting, is fantastically high! There they rarely talk about anything more than fractions of a percent. By the way, this doesn't stop space liners from exploding from time to time. So a flipped coin, on which at any moment a dancing fool could come up, in my place many would take as a death sentence. And I'm definitely not the worst example. Though, I have to admit, not the best either...
 
-The coffee maker busily hummed, and two tight honey-brown streams struck the rounded bottom of a carefully warmed porcelain cup. The crema turned out wonderful. I took the cup from the machine and set it on the table. If you love coffee as I love it, then you know that in such moments every second matters. Every microgram of volatile essential oils. I hastily took a chocolate bar from the refrigerator, poured a bit of warmed milk into a creamer, lifted the cup to place it on the saucer... And then there arose a sensation as if something stuck to the fingers of my right hand. Something thin, like a film. I looked — nothing. I rubbed my fingertips, and they responded somewhere deep inside with a weak tingling. I worked my hand well. Really such a feeling, as if my fingers were wrapped in film. I feverishly searched for some explanation for the strange sensation. Some other explanation — one that wouldn't include the phrase "abnormal protein"... I'll admit, somewhere in my chest an invisible breeze of fright immediately whirled up a vortex of prickly snowflakes and drove them down, first into my stomach, then through my thighs below my knees and, finally, dispersed them with a lingering unpleasant sensation along my calves. But no... Probably just slept on my arm. At worst — pinched a nerve.
+The coffee maker busily hummed, and two tight honey-brown streams struck the rounded bottom of a carefully warmed porcelain cup. The crema turned out wonderful. I took the cup from the machine and set it on the table. If you love coffee as I love it, then you know that in such moments every second matters. Every microgram of volatile essential oils. I hastily took a chocolate bar from the refrigerator, poured a bit of warmed milk into a creamer, lifted the cup to place it on the saucer... And then there arose a sensation as if something stuck to the fingers of my right hand. Something thin, like a film. I looked — nothing. I rubbed my fingertips, and they responded somewhere deep inside with a weak tingling. I worked my hand well. Really such a feeling, as if my fingers were wrapped in film. I feverishly searched for some explanation for the strange sensation. Some other explanation — one that wouldn't include the phrase "abnormal protein"... I'll admit, somewhere in my chest an invisible breeze of fright immediately whirled up a vortex of prickly snowflakes and drove them down, first into my stomach, then through my thighs below my
+
+## Page 76
+
+knees and, finally, dispersed them with a lingering unpleasant sensation along my calves. But no... Probably just slept on my arm. At worst — pinched a nerve.
 
 The announcer with a beautiful contralto voice reminded that on Ix-Chel there were category "A" risks, which means the probability of death for each person individually is estimated at zero-point-zero-something-or-other percent. But since I'd long ago calculated that in practice this means at least eight people who will find their death here on Ix-Chel over the next three years, my mood was completely ruined.
 
@@ -48,7 +56,11 @@ Virka sat on the stool, as always tucking her knees right under her chin. After 
 
 "Why?" I asked as gently as possible. "Nightmares again?"
 
-This was probably also a feature of Ix-Chel: here people often had vivid and emotional dreams. And usually unpleasant, and sometimes truly frightening. Probably "nightmares" is the most accurate definition. Probably due to oversaturation of the atmosphere with ozone. At first it was worrying, but then everyone got used to it one way or another, and some even liked it. Nightmares became a common topic of conversation, like discussing the weather. Unless those dreams were very personal. After all, for example, I from time to time dreamed again of terrible butterflies. Or variations on the theme of "dancing fools." So I didn't discuss my dreams with anyone.
+This was probably also a feature of Ix-Chel: here people often had vivid and emotional dreams. And usually unpleasant, and sometimes truly
+
+## Page 77
+
+frightening. Probably "nightmares" is the most accurate definition. Probably due to oversaturation of the atmosphere with ozone. At first it was worrying, but then everyone got used to it one way or another, and some even liked it. Nightmares became a common topic of conversation, like discussing the weather. Unless those dreams were very personal. After all, for example, I from time to time dreamed again of terrible butterflies. Or variations on the theme of "dancing fools." So I didn't discuss my dreams with anyone.
 
 "You tossed and turned like a flea-bitten dog," Vira informed me. "Half the night back and forth..."
 
@@ -83,6 +95,8 @@ She pulled my cup toward herself and took a sip.
 I placed a cup and sugar bowl in front of Vira. She put in her usual three spoons and began noisily stirring.
 
 "And you're jealous, it turns out."
+
+## Page 78
 
 "Like everyone..."
 
@@ -119,6 +133,8 @@ At that second it seemed for some reason that it would be wiser to reduce it by 
 This wasn't a reproach. Just a request.
 
 "I thought I'd gotten on your nerves back in Kyiv," I called from the bathroom.
+
+## Page 79
 
 "Your Kyiv was twenty years ago, if by Earth time!"
 
@@ -160,7 +176,11 @@ I approached and wanted to kiss her on the lips, but Virka offered her cheek.
 
 "In movies — it's editing," and Virunchik automatically wiped her cheek after the kiss, as if reminding that this was still her, and not an improved copy of my wife.
 
-A research all-terrain vehicle was backing up to the biostation building, clanking its treads. Anton was running around waving his arms. Obviously, he was trying to make the driver's work easier in this way, but was actually significantly complicating it and twice nearly ended up under the treads. He often seemed absurd, this Anton. But he knew his work pretty well. Abu Asad quietly barked at him, and he, covered in bright red blotches, finally let the all-terrain vehicle drive in. I should say, the major had a talent for "shouting" commands quietly, without raising his voice. And often the more nervous he got, the quieter he spoke.
+A research all-terrain vehicle was backing up to the biostation building, clanking its treads. Anton was running around waving his arms. Obviously, he was trying to make the driver's work easier in this way, but was actually significantly complicating it and twice nearly ended up under the treads. He often seemed absurd, this Anton. But he knew his work pretty well. Abu Asad quietly barked at him, and he,
+
+## Page 80
+
+covered in bright red blotches, finally let the all-terrain vehicle drive in. I should say, the major had a talent for "shouting" commands quietly, without raising his voice. And often the more nervous he got, the quieter he spoke.
 
 Noticing me, Aba nodded briefly:
 
@@ -178,7 +198,11 @@ Irma was interesting from any point of view. A biologist with the highest qualif
 
 Yes, she always expressed herself very clearly.
 
-By the way, we quarreled over her bracelet. Yesterday we were all sitting together in the cafeteria after work, because Anton decided to celebrate his first month in his first alien mission and ordered pizza and beer for everyone. And he, as always, began complaining about Ix-Chel, where he didn't like everything. And Irma made a toast: "Just three years — and everyone will be admiring planet Earth again!" As if joking, since in the first month three years is not at all "just," but a hellish eternity.
+By the way, we quarreled over her bracelet. Yesterday we were all sitting together in the cafeteria after work, because Anton decided to celebrate his first month in his first alien mission and ordered pizza and beer for everyone. And he, as always, began complaining about Ix-Chel, where he didn't like everything. And Irma made a toast: "Just three years — and everyone will be
+
+## Page 81
+
+admiring planet Earth again!" As if joking, since in the first month three years is not at all "just," but a hellish eternity.
 
 And then I up and blurted out:
 
@@ -204,6 +228,8 @@ Those dimples of hers completely scrambled my brains. Every time I saw them, I h
 
 "No way..." I wasn't up to the fish lizard.
 
+## Page 82
+
 I wanted to say something witty to Irma. Or at least intelligent. But nothing came to mind — those dimples on her cheeks were some kind of psychotropic weapon that turned off the brain. Especially in combination with the breasts.
 
 "Don't spread your fingers!" she nodded at my hand when I took hold of rolling the container.
@@ -223,6 +249,8 @@ Having finished, I carried the empty containers to the basement. Already descend
 Only now I realized that while I was going down the stairs, immersed in my thoughts, they were talking. And, it seems, in raised tones. What's more, the corporal was shouting, which was a bit strange in a conversation with an officer, even considering the democratic ways in the Corps.
 
 "Permission to carry on?" the corporal asked obviously for my benefit, since, first, we definitely didn't care about such formalities here, unless it concerned the colony leadership, and second, he said it too loudly and shot a glance in my direction.
+
+## Page 83
 
 "Carry on," Irma answered and also stole a glance at me.
 
@@ -256,6 +284,8 @@ Irma quickly turned and placed her neat little finger on my lips.
 
 "I'm fine, don't worry."
 
+## Page 84
+
 She took the first portion of coffee and held it out to me, coming a bit closer than necessary. She smelled pleasantly of perfume. I'd almost taken the cup when my fingers pulled some trick. I didn't even understand right away... As if the middle finger suddenly flicked the cardboard body of the cup a ringing flick, involuntarily and sharply straightening... Irma shrieked, jumping back. The cup hit the floor, spilling coffee. I also jumped back to avoid getting splattered.
 
 "Damn!" I looked at my hand in surprise.
@@ -283,5 +313,3 @@ I stealthily looked at my fingers again. Now my hand was trembling even harder �
 "Not very... Thank you."
 
 She smiled at me, showing her dizzying dimples.
-
-## Page 75

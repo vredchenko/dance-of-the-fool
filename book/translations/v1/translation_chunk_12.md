@@ -266,9 +266,11 @@ I raised my hands, showing that I pass. I definitely didn't sign up for this. Ju
 
 Another moment I hesitated. And then I took her palm and pressed my boot against the wall. Irma pulled me damn hard, and I found myself on the windowsill. We jumped into the corridor and crouched down. A moment later rhythmic footsteps sounded below. I froze, praying the guard wouldn't notice the open window.
 
-Suddenly the footsteps stopped. Everything inside me went cold. I clearly imagined him looking attentively at the open shutters. Now he'll take a step toward the doors, apply his card, come in and see us... I looked at the window, expecting that any second his flashlight beam would run along the window frame. Screwed... I really did get screwed...
+Suddenly the footsteps stopped. Everything inside me went cold. I clearly imagined him looking attentively at the open shutters. Now he'll take a step toward the doors, apply his card, come in and see us... I looked at the window, expecting that any second
 
 ## Page 141
+
+his flashlight beam would run along the window frame. Screwed... I really did get screwed...
 
 ### 11
 
@@ -290,7 +292,11 @@ And, decisively standing up, I opened the shutters. Good thing I had enough sens
 
 "Really? You think the guard of an empty hospital stares continuously at empty corridors every night? With their empty eyes?"
 
-I didn't answer—footsteps sounded outside the window again. Irma figured out what was happening before me. She jerked me by the elbow and almost dragged me down the corridor. A moment later the door lock beeped. When we turned the corner, I wasn't even sure we'd made it in time. My heart was pounding. We both wheezed like hedgehogs. The guard's unhurried footsteps sounded. He was even whistling something. He stopped. The window shutter knocked. The mechanism clicked. Footsteps again—now moving away. A second later the door opened and the guard went out. I exhaled. From the rush of adrenaline there was ringing in my ears. The whole time I imagined how well we could be seen right now on several monitors.
+I didn't answer—footsteps sounded outside the window again. Irma figured out what was happening before me. She jerked me by the elbow and almost dragged me down the corridor. A moment later the door lock beeped. When we turned the corner, I wasn't even sure we'd made it in time. My heart was pounding. We both wheezed like hedgehogs. The guard's unhurried footsteps sounded. He was even whistling something. He stopped. The window shutter knocked.
+
+## Page 142
+
+The mechanism clicked. Footsteps again—now moving away. A second later the door opened and the guard went out. I exhaled. From the rush of adrenaline there was ringing in my ears. The whole time I imagined how well we could be seen right now on several monitors.
 
 "Look," Irma suddenly said quietly. "Either we go, or, really—get out! We almost got caught twice because of your whining!"
 
@@ -310,7 +316,7 @@ Before the meaning of what was said reached me, she closed the door and we found
 
 For a moment I was disoriented. I turned my head, trying to make out something, but the darkness was so thick you could poke your eye out. From this I somehow
 
-## Page 142
+## Page 143
 
 completely lost orientation, and it seemed it would even be hard to say where was up and where was down. Time seemed to stop.
 
@@ -336,7 +342,11 @@ I shuddered, finally shaking off the last remnants of panic. Obviously only a fe
 
 "Don't even think about it!"
 
-We needed to get out. I don't know how... But definitely not by disconnecting artificial sleep for a guy who was shot at with an induction rifle today. I wanted to approach and stop her. But as soon as I took a step, panic returned, screaming in my head that right now I'll run into a spider. With my face into its downy paws. And though how absurd this thought was, it paralyzed me, pinning me to the spot.
+We needed to get out. I don't know how... But definitely not by disconnecting artificial sleep for a guy who was shot at with an induction rifle today. I wanted to approach and stop her. But as soon as I took a step, panic returned, screaming in my head that right now
+
+## Page 144
+
+I'll run into a spider. With my face into its downy paws. And though how absurd this thought was, it paralyzed me, pinning me to the spot.
 
 "Irma!" I repeated. "Don't do it!"
 

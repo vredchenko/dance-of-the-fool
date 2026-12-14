@@ -36,7 +36,11 @@ A crowd quickly gathered around. Irma and I had to push through. Some officers w
 
 "That guy," someone answered, pointing toward a solitary body lying at the very edge of the parade ground, like a pile of clothes. "Started firing at everyone indiscriminately. Threw two grenades. Then they shot him."
 
-Irma walked swiftly through the crowd, deftly pushing people with her elbows. I barely kept up with her. We walked around the parade ground along the perimeter and finally stopped, looking over the shoulders of the guys in the cordon. Medics were running around, loading wounded onto stretchers. The shooter was now quite close to us. He was still alive — medics were fussing over him. Someone threw his backpack aside and began cutting off his clothes. Opened a case with a defibrillator. "Hands! Discharge!" The boots on the guy jerked. A quiet "Useless" sounded. Another discharge...
+Irma walked swiftly through the crowd, deftly pushing people with her elbows. I barely kept up with her. We walked around the parade ground along the perimeter and
+
+## Page 122
+
+finally stopped, looking over the shoulders of the guys in the cordon. Medics were running around, loading wounded onto stretchers. The shooter was now quite close to us. He was still alive — medics were fussing over him. Someone threw his backpack aside and began cutting off his clothes. Opened a case with a defibrillator. "Hands! Discharge!" The boots on the guy jerked. A quiet "Useless" sounded. Another discharge...
 
 "Hey!"
 
@@ -70,6 +74,8 @@ I looked at Irma. But she shook her head, as if saying: "Not here!". And immedia
 
 "And I'm telling you about this! Last night my Vira was acting strange. And if I find out she's also..."
 
+## Page 123
+
 "So what?" Irma looked at me defiantly and with cold contempt. "I thought you were a scientist! But you're incapable of just thinking logically! If people shot each other from pollen, then one half of the camp would have already shot the other, because I, lieutenant, sell half a kilo a week!"
 
 "Half a kilo a week? Half a kilo a week of an unknown substance of biological origin on an alien planet? You know who you are?! You're insane!"
@@ -80,17 +86,17 @@ I looked at Irma. But she shook her head, as if saying: "Not here!". And immedia
 
 She flared up at these words and pressed her lips tight. And I simply turned and ran home.
 
-## Page 122
-
 Vira and Elza were already gone. At first I wanted to call Vira, but changed my mind. She won't confess anyway. And I ran to the bathroom — for some reason I thought I'd find the pollen exactly there. Even seemed I'd seen a packet on the shelf among Vira's creams. But in the bathroom there was nothing like that... The robe! Of course... It hung in our bedroom. I ran there and thoroughly searched the pockets. Empty.
 
 The robe smelled of Vira... Such a dear Vira, incredibly precious and close to me, despite everything...
 
-Okay, and if it's not pollen but something else. For example, coke — even ordinary Earth coke — where could it be? She didn't go to courses with a packet of drugs in her pocket! Need to search at home. Vanity, her jacket, jeans in the closet, purse... I even climbed under the mattress — nothing. Maybe I really imagined it. She was simply in the bathroom. Wanted to sleep, light hit her eyes... But her pupils — they were abnormally dilated. Weren't they? And the force with which she pushed me! Though maybe I just stumbled... Returned to the bathroom again, replaying many times what happened at night. Blood... Blood was flowing from her nose... Opening the cabinet doors again, I thoughtfully examined Vira's shelf. Nothing! Nothing like what you could keep powder in, not to mention packets of pollen... Perfumes, hand cream, dental floss, nasal spray... By the way, blood could have been flowing precisely because of the spray — it quite strongly dries the mucous membrane. This thought again made me doubt my suspicions. What do I know about pollen? Why did I decide Vira is on it? Probably should have looked at Irma's research to at least understand something. After all, I don't even imagine what mechanism of its effect is. And honestly, whether there's a narcotic effect at all and what it is — I don't know either. Obviously there's a doping effect — that's true. And also pollen seems to enhance regeneration... That's if Irma isn't lying.
+Okay, and if it's not pollen but something else. For example, coke — even ordinary Earth coke — where could it be? She didn't go to courses with a packet of drugs in her pocket! Need to search at home. Vanity, her jacket, jeans in the closet, purse... I even climbed under the mattress — nothing. Maybe I really imagined it. She was simply in the bathroom. Wanted to sleep, light hit her eyes... But her pupils — they were abnormally dilated. Weren't they? And the force with which she pushed me! Though maybe I just stumbled... Returned to the bathroom again, replaying many times what happened at night. Blood... Blood was flowing from her nose... Opening the cabinet doors again, I thoughtfully examined Vira's shelf. Nothing! Nothing like what you could keep powder in, not to mention packets of pollen... Perfumes, hand cream,
+
+## Page 124
+
+dental floss, nasal spray... By the way, blood could have been flowing precisely because of the spray — it quite strongly dries the mucous membrane. This thought again made me doubt my suspicions. What do I know about pollen? Why did I decide Vira is on it? Probably should have looked at Irma's research to at least understand something. After all, I don't even imagine what mechanism of its effect is. And honestly, whether there's a narcotic effect at all and what it is — I don't know either. Obviously there's a doping effect — that's true. And also pollen seems to enhance regeneration... That's if Irma isn't lying.
 
 I suddenly realized I must check this — whether Irma is lying. Or maybe not lying, but simply exaggerating the healing properties. I immediately mechanically rubbed my numb hand. No, that's not the question yet. I simply need to understand what we're dealing with. If a guy who's on pollen shot a bunch of people, and I also suspect my own wife of using it, I absolutely must learn everything possible about this filth!
-
-## Page 123
 
 Alex was leading me down an unfamiliar corridor. Ahead sounded uniform loud blows, but I couldn't understand what kind of sound it was.
 
@@ -113,6 +119,8 @@ The sound of blows was now much closer. Alex paid no attention to it.
 The blows stopped. The gladiator peered into the corridor. His tank top was wet with sweat, and he stood on his legs as if the day before yesterday there had been no execution.
 
 "Training on the fifth day," Alex rumbled in a bass. "Forgot?"
+
+## Page 125
 
 "I'm just warming up," he muttered.
 
@@ -155,6 +163,8 @@ I flew to the wall like a bowling pin. And no matter how I tried to stay on my f
 "For real?" Capybara immediately stopped laughing. "Sorry, brother. I thought since you're with Irma..."
 
 "Everything's fine..."
+
+## Page 126
 
 I got up. My leg went numb, and I also hit my shoulder well when falling.
 
@@ -200,6 +210,8 @@ At first I didn't even understand.
 
 "Nose spray?"
 
+## Page 127
+
 "Kidding, it's not spray. One press — one dose. Very convenient. Or did you also promise your mother?"
 
 For some time I silently looked at the extended bottle while some thought slowly floated to the surface from the depths of my subconscious...
@@ -240,6 +252,8 @@ After several long beeps Irma picked up.
 
 I was silent, digesting.
 
+## Page 128
+
 "And what's the reason?"
 
 "Definitely not pollen. You must see for yourself. In his room. Hurry!" and before disconnecting, added: "Because everything's much worse."
@@ -269,6 +283,8 @@ On the wall, from ceiling all the way to floor, hung a huge cocoon. It was torn,
 "The corporal, who else. If it was someone else, Okamura hardly would have calmly gone to formation, right?"
 
 "Wait... What did you just say? That the corporal hatched from a cocoon?"
+
+## Page 129
 
 You've probably also noticed that the most distrust and even indignation can be caused precisely by those assumptions you already know are true.
 
@@ -304,6 +320,8 @@ The mess in the room was obviously a continuation of the same feast.
 
 "You don't fucking get it!" for the first time in her life Irma was yelling at me. "I'll be sent to a tribunal — that's what will happen! Or do you think anyone will pity a deserter?!"
 
+## Page 130
+
 And she shoved in my face her wrist with the non-removable bracelet. Irma's lips were pressed into a thin white line, and eyes wet with tears shot furious lightning. Yes, here she's right. Tracking yesterday's route will lead them to both the flower and the warehouse. The powder story will surface immediately...
 
 "And what do you propose?"
@@ -330,6 +348,8 @@ Already downstairs, at the barracks exit, we ran into Vandlik. The woman-colonel
 
 It seemed to me the colonel put as much suspicion into her tone as she could. "A paranoid working in her specialty" — that's what they said about her behind her back.
 
+## Page 131
+
 "We stopped by the neighbor of the guy who caused the carnage today," I feverishly recalled Alex's words, hoping I remembered the surname correctly. "Joyce. He's from the bio-company, we often talked. This morning, as you know, he had to shoot his roommate... We wanted to somehow support the guy. But he's not home."
 
 "The room is locked?" Vandlik pierced me with her pupils the color of faded jeans, and from this gaze I wanted to confess everything.
@@ -354,7 +374,11 @@ Vandlik was looking directly at me. As if waiting for me to turn, not Irma. Catc
 
 ### 10
 
-That day I went "to the conversation" with Vandlik with lead-filled legs and brimming with dire premonitions. The path to the entrance of the internal security company building seemed specially laid past kennels with dogs. Seeing me, they began to howl, wheeze and throw themselves at the metal fence as if they were usually fed people. What's more — biologists. All this didn't add to my cheerfulness.
+That day I went "to the conversation" with Vandlik with lead-filled legs and brimming with dire premonitions. The path to the entrance of the internal security company building seemed specially laid
+
+## Page 132
+
+past kennels with dogs. Seeing me, they began to howl, wheeze and throw themselves at the metal fence as if they were usually fed people. What's more — biologists. All this didn't add to my cheerfulness.
 
 The "black sleeves" loitering by the entrance parted, letting me inside. Few entered them of their own free will. I crossed the threshold. Ordinary doors right opposite the entrance, made of translucent plastic, were adorned with a laconic inscription "VANDLIK".
 
@@ -385,5 +409,3 @@ And she looked at me with a nasty smile.
 "I don't know what data you have, colonel..."
 
 "Data on exits beyond the camp. My guys from internal security keep them," she said this sharply, and because of the cigarette it came out through her teeth too. "And by the way, Captain Irma Salvatierro, who so values sharp-minded..."
-
-## Page 124

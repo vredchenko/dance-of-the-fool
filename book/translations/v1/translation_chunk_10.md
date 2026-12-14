@@ -18,8 +18,6 @@ I simply turned and left. Shame she turned out like this. But whatever. My hand 
 
 ...Irma takes off her dirty T-shirt in a crowded warehouse corridor, and I can't tear my eyes from her large brown nipples — for some reason I thought about exactly that.
 
-## Page 110
-
 Everyone at home was already asleep. I took off my shoes without turning on the light so as not to wake anyone. Now I'll grab a quick bite and sleep... I rubbed my hand again. The "glove" had indeed transformed from surgical to rough household... Anyway, it's not yet a fact that this is — it. More likely even — it's not it.
 
 I quietly opened the bathroom door and turned on the light.
@@ -31,6 +29,8 @@ Fear shook my insides like an electric shock. There was someone in the bathroom.
 "Virka?" my temples pounded from the experienced fright. "Why are you in the dark?"
 
 "Turn it off, I said!" she approached the door and fumbled for the switch, covering her eyes with her palm. It went dark, but I'd already managed to notice it on her face.
+
+## Page 110
 
 "Wait..." I turned the light on again.
 
@@ -76,6 +76,8 @@ Eyes... Something about eyes...
 
 "Where noisy?" Vira went on the attack. "At the warehouses? Were loaders rehearsing?!"
 
+## Page 111
+
 "Rehearsing..."
 
 "Yes, little brother, a-a-a-a-h!"
@@ -114,7 +116,7 @@ I tried to stick my hand in her pocket, and she pushed me — this time really h
 
 And she slammed the door behind her.
 
-## Page 111
+## Page 112
 
 In the morning it seemed to me the "glove" on my hand had gotten thinner. At least it definitely hadn't gotten thicker. This gave me a bit of strength. Vira was sulking and didn't want to talk. I, on the contrary, tried to stir her up with questions. It seemed this way I could understand whether my nighttime suspicions were justified or not. Maybe she'd give herself away somehow. But Virka didn't have a guilty look, didn't do anything inadequate. I almost convinced myself I'd imagined it.
 
@@ -123,6 +125,8 @@ Honestly, that morning the only thing that really worried me was the terrible do
 Memory mercilessly accurately reproduced the disgusting crunch of a broken tibia. I shuddered. No, I won't be an accomplice to this savagery! I didn't ask to join their clan of drug dealers and didn't promise anything anyway. I don't know what they're thinking, but I have a daughter. A daughter and a diagnosis they never even dreamed of. And I won't risk my career, because it's the only thing that can secure my Elza's future. Not their stinking pollen and especially not Capybara's victory in the next fight!
 
 That's why I'll do what I decided. Doesn't matter what they'll call me after this... Now or never.
+
+## Page 113
 
 ### 7
 
@@ -135,6 +139,8 @@ Vandlik was at the sports ground. When I saw her, she was demonstrating to the n
 "Animals will attack you with paws, chelicerae, stingers, claws, horns, teeth... And the rule is always one — move off the attack line!" Vandlik demonstratively released the poor fellow, and he fell to the ground. "And you're too in love with your assault rifles! Keep being dumb, they'll bite them off along with your arms!"
 
 She spoke beautifully, weightily, calmly. Vividly. Vandlik had a talent for hammering new skills directly into her charges' subcortex.
+
+## Page 114
 
 I had the chance to get better acquainted with her at recent shooting competitions. Only combat units participated. I was present then only because such were the rules: at any mass events in the colony there must be at least one biologist, just in case. Vandlik noticed something in my eyes when I was watching the next fighter performing tasks. Shooting prone, standing, from cover and on the move. Once, back in the army, I went through enhanced marksmanship training and didn't become a sniper in my unit only because there were too many like me there. But my love for shooting hadn't gone anywhere, and I sadly noted the crude mistakes of some shooters, thinking how great it would be to participate myself.
 
@@ -155,6 +161,8 @@ I understood from the tone that this was a kind of invitation to participate, an
 The new rifle indeed differed from everything I was used to dealing with. After figuring out the bolt fairly quickly, I got stuck trying to understand how to snap the body together. Someone was shouting completely senseless hints. I mentally counted off precious seconds in my head — instead of the allotted fifteen I was fumbling for probably all fifty. But it didn't matter: following Vandlik's advice, I threw out the very thought of victory and just got pleasure. Finally the lock pin clicked, and I raised the combat-ready rifle.
 
 I remember how I took prone position, reminding myself I could take my time now. How I made myself slowly inhale and exhale, allowing my body to "spread around the rifle," as my instructor once said. How I smoothly pressed the trigger... The shot thundered, and as always when you can't see whether you hit or not, the thought arose that I'd missed.
+
+## Page 115
 
 After all, I only see the target outline, and any deviation to the side... But I habitually threw all this out of my head, focusing on the shooting process. Just need to repeat everything exactly the same as the first time. Shot! And again — exactly the same, to the smallest movement. Shot! And again...
 
@@ -177,6 +185,8 @@ She didn't spoil me with any special treatment, and I was hardly her best studen
 "I have information," I said. "Unofficial. Concerns security."
 
 Vandlik looked at me seriously with her pale blue eyes.
+
+## Page 116
 
 "Twenty more laps!" she barked at her charges. "Whoever has a dry back — penalty duty!"
 
@@ -218,7 +228,11 @@ She shrugged.
 
 "I knew sooner or later they'd overdo it. But those are their problems. For violating the Corps charter they get kicked out to hell without compensation."
 
-I hesitated. I should have told her about the pollen. But at the same time manage not to name Irma. Even though I came with a report to the control officer, I definitely wasn't planning to become a traitor. Though at that moment I felt exactly like one.
+I hesitated. I should have told her about the pollen. But at the same time manage not to name Irma. Even though I came with a report to
+
+## Page 117
+
+the control officer, I definitely wasn't planning to become a traitor. Though at that moment I felt exactly like one.
 
 "They're taking some filth," I finally said.
 
@@ -254,7 +268,11 @@ She interrupted:
 
 "Didn't know you were a philosopher..."
 
-"I, lieutenant, am a practitioner. In one mission in our unit there was a guy. Such a nerd... Wouldn't hurt a fly. Some important specialist in something... Private first class. Once he took his rifle in the middle of the parade ground and started shooting everyone in a row. I was still an ordinary internal security lieutenant then. Was standing right in formation... And he killed a guy next to me. And a bunch of people. And then someone shot him... That's how it was... And you know why he did it? They drove him crazy. They had some conflict with the commander, and he decided to get back at the nerd, driving him to hysteria with petty harassment. If this had happened with us, the guy would have gone to the warehouses, taken some powder, won a hundred on the tote, and mentally showed the commander 'fuck you'!" Vandlik warmed up, she gestured animatedly, clenching the cigarette in her teeth. "Understand? Felt free and subject to no one — look, and the person doesn't have a depressed but elevated mood! But in that mission there was nothing like that. The nerd endured humiliation for about half a year, and then he snapped."
+"I, lieutenant, am a practitioner. In one mission in our unit there was a guy. Such a nerd... Wouldn't hurt a fly. Some important specialist in something... Private first class. Once he took his rifle in the middle of the parade ground and started shooting everyone in a row. I was still an ordinary internal security lieutenant then. Was standing right in formation... And he killed a guy next to me. And a bunch of people. And then someone shot him... That's how it was... And you know why he did it? They drove him crazy. They had some conflict with the commander, and he decided to get back at the nerd, driving him to hysteria
+
+## Page 118
+
+with petty harassment. If this had happened with us, the guy would have gone to the warehouses, taken some powder, won a hundred on the tote, and mentally showed the commander 'fuck you'!" Vandlik warmed up, she gestured animatedly, clenching the cigarette in her teeth. "Understand? Felt free and subject to no one — look, and the person doesn't have a depressed but elevated mood! But in that mission there was nothing like that. The nerd endured humiliation for about half a year, and then he snapped."
 
 "I understand..." I said somewhat confusedly. "May I ask another question."
 
@@ -292,7 +310,7 @@ Vandlik extended her hand to me in a manly way. Her handshake was surprisingly f
 
 We said goodbye, and I shuffled off to the biostation, feeling embarrassed.
 
-## Page 112
+## Page 119
 
 From a distance I noticed that all our people were crowding outside, surrounding the transformer box. Anton, cursing under his breath, was rummaging inside. I stood behind the others' backs and silently watched, trying with all my might not to let one guess form into a full thought. I waved it off like a persistent autumn fly, mentally repeating the word "nonsense." But in a minute Anton turned to us, and the guess became reality: he disgustedly held out to us two freshly extracted from the transformer's depths dead reapers.
 
@@ -309,6 +327,8 @@ Closing the transformer box doors, Anton looked at me wearily. He didn't say any
 The day turned out long and strange. I often rubbed my hand and kept thinking about Irma. She acted as if nothing had happened, smiled, flashing her dimples on her cheeks, and all that. And I again and again returned in thought either to that terrible execution of the poor fighter, or to how Irma unceremoniously changes clothes in front of everyone. This combination of sexuality and cruelty didn't fit in my head and constantly troubled me. Irma was a complete contradiction. On one hand — to sell drugs... Stimulants, as Vandlik says... And on the other — to arrange, what the hell, a colossal experiment on the pollen's effect on humans! These studies should really be looked at. I'm not saying, of course, about tasting the pollen... At least without a full laboratory analysis... I rubbed my hand again. Seems now I do this always when I think about pollen. No, kid, let's not rush. I haven't forgotten Okamura who was vomiting some black shit.
 
 Speaking of Okamura. Finishing work, I immediately went to him.
+
+## Page 120
 
 On the barracks second floor it was ideally clean. The corridor was flooded with uniform cold light. Okamura's door turned out to be the last one. I knocked. It was quiet. I knocked again and put my ear to the door. No steps, no other sounds.
 
@@ -341,5 +361,3 @@ The nightmare happened the morning of the next day.
 ### 8
 
 It was around eight. Seems I was just standing in the middle of the kitchen and for the hundredth time rubbing my fingers, convincing myself everything would pass. Though actually that morning the "glove" on my hand had become noticeably longer. Now it evenly covered my whole wrist. Vira sat with her nose buried in a cup. We'd hardly talked for the second day. The radio chattered. I even remember that morning the announcer was reading the emergency forecast and promising some ridiculous fractions of a percent calculated per colony resident... And then gunshots rang out. So unexpectedly that I didn't believe my ears.
-
-## Page 113
