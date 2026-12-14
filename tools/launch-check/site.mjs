@@ -13,7 +13,7 @@ import { chromium, firefox, webkit, devices } from 'playwright';
 import { createServer } from 'node:http';
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { extname, join, resolve } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 // ---- What the smoke test drives. Update when the reader's structure changes. ----
@@ -87,7 +87,7 @@ async function servePages(dir, basePath) {
     const notFound = () => send(join(root, '404.html'), 404).catch(() => { res.writeHead(404); res.end('Not found'); });
     if (!url.pathname.startsWith(basePath)) return notFound();
     const file = resolve(root, `.${decodeURIComponent(url.pathname.slice(basePath.length - 1))}`);
-    if (!file.startsWith(root)) return notFound();
+    if (file !== root && !file.startsWith(root + sep)) return notFound();
     try {
       if ((await stat(file)).isDirectory()) {
         if (!url.pathname.endsWith('/')) {
