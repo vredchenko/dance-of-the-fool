@@ -17,6 +17,8 @@ export const repo = {
     corrections: `${repoUrl}/discussions/categories/corrections`,
   },
   license: `${repoUrl}/blob/main/LICENSE-CODE`,
+  /** A file as of a commit or branch, e.g. a source chunk linked from a feedback report. */
+  file: (ref: string, path: string) => `${repoUrl}/blob/${ref}/${path}`,
   releases: `${repoUrl}/releases/latest`,
   download: (file: string) => `${repoUrl}/releases/latest/download/${file}`,
 };

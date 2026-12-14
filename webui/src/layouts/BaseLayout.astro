@@ -62,7 +62,10 @@ const cardAlt = 'The title The Dance of the Fool beside an ember sun, with a pop
         root.classList.add('dark');
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#262523');
       }
-      root.setAttribute('data-lang-mode', localStorage.getItem('readingMode') || 'en');
+      // A feedback link into the Ukrainian text (?lang=uk) opens side by side,
+      // without changing the saved preference.
+      const fromReport = new URLSearchParams(location.search).get('lang') === 'uk';
+      root.setAttribute('data-lang-mode', fromReport ? 'parallel' : localStorage.getItem('readingMode') || 'en');
       root.setAttribute('data-font-scale', localStorage.getItem('fontScale') || 'm');
       // Translator's notes are hidden unless the reader has chosen to show them.
       root.setAttribute('data-notes', localStorage.getItem('showUncertainties') === 'true' ? 'on' : 'off');
