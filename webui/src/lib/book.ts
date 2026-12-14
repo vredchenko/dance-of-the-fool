@@ -29,6 +29,8 @@ export interface PageSegment {
   uncertainties: Note[];
   /** Set when this page's Ukrainian is shown with the neighbouring chapter. */
   ukrainian_with?: 'previous' | 'next';
+  /** Where the page is written in each language's source file. */
+  source?: Record<'en' | 'uk', { chunk: number; lines: [number, number] } | null>;
 }
 
 export interface Chapter {
@@ -74,6 +76,8 @@ export const frontMatter = data.front_matter as FrontMatter;
 export const backMatter = data.back_matter as FrontMatter;
 export const chapters: Chapter[] = parts.flatMap((p) => p.chapters);
 export const pageIndex = data.page_index as [number, string][];
+/** Source file paths by language, with {nn} for the two-digit chunk number. */
+export const sources = data.sources as Record<'en' | 'uk', string>;
 
 const base = import.meta.env.BASE_URL;
 

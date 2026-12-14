@@ -30,6 +30,13 @@ interface Page {
   uncertainties: Note[];
   /** Set when this page's Ukrainian is shown with the neighbouring chapter. */
   ukrainian_with?: 'previous' | 'next';
+  /** Where the page is written in each language's source file. */
+  source?: Record<'en' | 'uk', SourceLines | null>;
+}
+
+interface SourceLines {
+  chunk: number;
+  lines: [number, number];
 }
 
 interface Props {
@@ -57,12 +64,18 @@ const blockHtml = (block: Block) =>
 const hasUk = Boolean(page.ukrainian_text && page.ukrainian_text.trim());
 // A page whose English all belongs to the neighbouring chapter is hidden in English mode.
 const hasEn = page.blocks.length > 0;
+
+// For feedback reports: source chunk and line range in each language ("5:267-304")
+const sourceAttr = (s?: SourceLines | null) =>
+  s ? `${s.chunk}:${s.lines[0]}-${s.lines[1]}` : undefined;
 ---
 
 <article
   id={`page-${page.page_number}`}
   class:list={['page-spread scroll-mt-24', { 'is-en-empty': !hasEn }]}
   data-page={page.page_number}
+  data-src-en={sourceAttr(page.source?.en)}
+  data-src-uk={sourceAttr(page.source?.uk)}
 >
   <!-- Page label for side-by-side mode; English mode uses margin references instead -->
   <div class="page-marker">

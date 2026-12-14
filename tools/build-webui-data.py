@@ -46,6 +46,13 @@ FRONT_MATTER = ("opening", "Annotation and dedication")
 PAGE_REF = re.compile(r'<span class="page-ref"[^>]*></span>')
 BACK_MATTER = ("disclaimer", "Disclaimer")
 
+# Source files, by language, for the reader's feedback reports: the path
+# (with {nn} for the two-digit chunk) and the heading that opens each page.
+SOURCE_FILES = {
+    "en": ("book/translations/v1/translation_chunk_{nn}.md", r"Page"),
+    "uk": ("book/translations/v1/original_chunk_{nn}.md", r"Сторінка"),
+}
+
 
 def parse_ukrainian_md(chunk_num: int) -> List[Dict[str, Any]]:
     """Parse Ukrainian source from original_chunk_XX.md"""
@@ -89,6 +96,39 @@ def parse_ukrainian_md(chunk_num: int) -> List[Dict[str, Any]]:
         )
 
     return pages
+
+
+def source_lines(lang: str) -> Dict[int, Dict[str, Any]]:
+    """Where each page is written in one language's source files.
+
+    Maps page number -> {"chunk": n, "lines": [first, last]}: the page's
+    heading line and its last non-blank line (1-based), so a feedback report
+    can link straight to them. A page heading repeated in the same file
+    extends the range; one in a later file is ignored, as the text is joined
+    to the first.
+    """
+    template, word = SOURCE_FILES[lang]
+    heading = re.compile(rf"^##\s+{word}\s+(\d+)\b")
+    found: Dict[int, Dict[str, Any]] = {}
+    for chunk in range(1, book_text.CHUNK_COUNT + 1):
+        path = REPO_ROOT / template.format(nn=f"{chunk:02d}")
+        if not path.exists():
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines()
+        starts = [
+            (i + 1, int(m.group(1)))
+            for i, line in enumerate(lines)
+            if (m := heading.match(line))
+        ]
+        for index, (start, page_num) in enumerate(starts):
+            end = starts[index + 1][0] - 1 if index + 1 < len(starts) else len(lines)
+            while end > start and not lines[end - 1].strip():
+                end -= 1
+            if page_num not in found:
+                found[page_num] = {"chunk": chunk, "lines": [start, end]}
+            elif found[page_num]["chunk"] == chunk:
+                found[page_num]["lines"][1] = end
+    return found
 
 
 def page_ref_html(page: int) -> str:
@@ -431,6 +471,14 @@ def main():
 
     stops = [front] + [c for p in parts for c in p.chapters] + [back]
 
+    # Where each page is written, for the reader's feedback reports
+    sources = {lang: source_lines(lang) for lang in SOURCE_FILES}
+    for stop in stops:
+        for page in stop.pages:
+            page["source"] = {
+                lang: found.get(page["page_number"]) for lang, found in sources.items()
+            }
+
     # First place each page appears with English text, for resolving page
     # numbers and old page links (the English view hides pages without it)
     page_index: List[List[Any]] = []
@@ -470,6 +518,8 @@ def main():
         "parts": parts_json,
         "back_matter": stop_json(back),
         "page_index": page_index,
+        # Source file paths by language, {nn} standing for the chunk number
+        "sources": {lang: template for lang, (template, _) in SOURCE_FILES.items()},
         # The retired per-chunk pages, for redirecting their old addresses
         "chunks": [
             {
