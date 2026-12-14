@@ -1,9 +1,10 @@
 ---
 import { contentsHref } from '../lib/book';
+import { repoUrl } from '../config/links';
 
-// Repo URL for the header backlink (set during CI; falls back to the public repo).
-const repoUrl = import.meta.env.PUBLIC_REPO_URL || 'https://github.com/vredchenko/dance-of-the-fool';
 const base = import.meta.env.BASE_URL;
+const aboutHref = `${base}about/`;
+const onAbout = Astro.url.pathname.replace(/\/?$/, '/') === aboutHref;
 
 // Below the `lg` breakpoint (1024px) the header is compact: title, search and a
 // menu button. Everything else moves into the menu sheet or, on reading pages,
@@ -79,6 +80,19 @@ const githubPath =
 
       <!-- Wide: full navigation -->
       <div class="hidden lg:flex items-center gap-4 flex-shrink-0">
+        <a
+          href={aboutHref}
+          title="About the book and this translation"
+          aria-current={onAbout ? 'page' : undefined}
+          class={`px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+            onAbout
+              ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
+              : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+          }`}
+        >
+          About
+        </a>
+
         <!-- GitHub repo backlink -->
         <a
           href={repoUrl}
@@ -166,6 +180,17 @@ const githubPath =
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
           </svg>
           Contents
+        </a>
+        <a
+          href={aboutHref}
+          aria-current={onAbout ? 'page' : undefined}
+          class="flex items-center gap-2 min-h-11 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke-width="2" />
+            <path stroke-linecap="round" stroke-width="2" d="M12 11v5M12 8h.01" />
+          </svg>
+          About this translation
         </a>
         <a
           href={repoUrl}
