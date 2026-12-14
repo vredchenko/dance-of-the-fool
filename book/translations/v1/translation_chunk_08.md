@@ -48,6 +48,8 @@ Her eyes radiated holy innocence.
 
 "With the ability to be amazed. A sign of intelligence, by the way. Didn't you know?" laughing loudly, she tousled my hair again.
 
+## Page 86
+
 "So are you coming or not?"
 
 Hating myself at that moment, I squeezed out an answer:
@@ -62,8 +64,6 @@ Did he have something like this? Or did it affect his brain first? I wonder if I
 
 I was about to go inside when I heard from around the corner our Anton swearing loudly and filthily. I was curious, and Anton probably needed at least sympathy. So I went to look.
 
-## Page 86
-
 He was sitting with his legs dangling into the hatch of a technological shaft for an artesian well, and raining curses down into it.
 
 "You'd think you had a fight with the inhabitants of hell," I said.
@@ -77,6 +77,8 @@ He looked up, and his confused face immediately broke out in bright red blotches
 "'If you're afraid some shit will happen, don't doubt it — it will happen!'" Anton quoted, raising his finger. "Well, isn't that about us, Gil? Not about this God-forsaken planet, whose name is even hard to pronounce?!"
 
 "It seems in the original that phrase sounds like 'anything that can go wrong will go wrong.' I don't even know where you could insert the word 'shit' in it."
+
+## Page 87
 
 "Anywhere! On Ix-Chel it should be inserted in every statistical forecast instead of idiotic percentages! 'And finally about the weather: today SHIT awaits you. We remind you, category "A" risks mean SHIT for each colony member individually based on expedition duration of at least three years! That's all. SHIT.'"
 
@@ -110,6 +112,8 @@ Naming new species was what I loved. Irma was the author of most. Obviously, she
 
 "Dangerous?" Anton asked confusedly.
 
+## Page 88
+
 "Well... They're not poisonous and not aggressive. So if you don't stick your hand out to them, quite safe."
 
 "Aha. And tomorrow they'll climb not into the pump but into the transformer — and bye-bye! The whole biostation can take a vacation."
@@ -136,11 +140,13 @@ I turned around. A barely noticeable smile played on her lips. I'm sure you've s
 
 "I'll even show you," Irma promised. "Waiting in the all-terrain vehicle!"
 
-My answer didn't actually mean "yes" at all. To start, I planned to hear more about the raid she didn't want to discuss in front of the commander. But Irma had already left quarantine, leaving the decision entirely to my conscience. I thought with chagrin about the problems potentially promised by any rule violation. I doubtfully rubbed my fingertips, as if hoping I could wipe off the disgusting feeling of stuck film from them... Now they'd leave, and I'd be forced either to remain alone with these thoughts, or listen to Anton's fears about destroyer transformers and electric pumps...
+My answer didn't actually mean "yes" at all. To start, I planned to hear more about the raid she didn't want to discuss in front of the commander. But Irma had already left quarantine, leaving the decision entirely to my conscience. I thought with chagrin about the problems potentially promised by any rule violation. I doubtfully rubbed my fingertips, as if hoping I could wipe off the disgusting feeling of stuck film from them... Now they'd leave, and I'd be forced either to remain alone with these thoughts, or
+
+## Page 89
+
+listen to Anton's fears about destroyer transformers and electric pumps...
 
 "Okay," I said to myself and went to get ready.
-
-## Page 87
 
 Irma and I had already been riding on the armor of our all-terrain vehicle for over two hours, far beyond the camp limits. I'd never been this far. I even forgot about the "glove" on my fingers. Raids were always what I loved most here. They made me live in the present day. Sitting on armor in the taiga is strictly forbidden, but biologists violated this rule point on all planets, believing they themselves knew where it was dangerous and where it wasn't.
 
@@ -168,6 +174,8 @@ Such familiarity with an officer, to put it mildly, didn't quite correspond to t
 
 "Is he in the loop?" Okamura immediately asked.
 
+## Page 90
+
 "He's with us," she answered confidently. "And we'll bring him into the loop now. Right?"
 
 The last "right?" was addressed to me and reinforced by the appearance on Irma's cheeks of those same magic dimples. All I needed was to get into some mess. I involuntarily touched my right fingertips. My task — impeccable service, insurance, payouts, and all that.
@@ -187,6 +195,8 @@ I tried to get out of the all-terrain vehicle as quickly as they did, but felt c
 We stood in sparse undergrowth. The corporal was on alert — it was clear from everything that the guy took his service seriously. Irma, on the contrary, confidently headed for the nearest thickets, not even bothering to get the rifle from her back. Honestly, I was more drawn to the corporal's tense alertness. I hurried after Irma, activating the stadishot "arm" on the go — the manipulator neatly fed me the rifle. The corporal brought up the rear of our small group, ready to incinerate anything that showed aggression. And there was plenty to show aggression — ahead, literally ten steps away, a pack of bipedal reptiles scattered in all directions, quite docile at first glance. But the beast they'd killed eloquently refuted their "docility." On Ix-Chel there was some strange density of fauna: animals only gave way to humans at the last moment, managing to impress with their fearsome appearance.
 
 Irma walked forward quickly. Here she parted the branches of a tall bush... And I froze. It was an amazing sight.
+
+## Page 91
 
 In the center of the clearing, in the middle of black volcanic sand, grew a flower. A giant five-meter flower. Four huge, bright purple petals, gracefully curved, lay on the sand. Between the petals proudly towered several semi-transparent six-meter stamens — also bright purple. The flower fluoresced with an even neon glow. And so intensely that even during the day, albeit as gloomy as now, it was noticeable. Under the light gusts of wind, the stamens swayed, as if dancing to an inaudible slow melody.
 
@@ -212,7 +222,11 @@ Indeed, near the petals of the purple flower sat motionlessly a gigantic insect.
 
 I helped the corporal get special equipment from his backpack that shoots a net and automatically tightens it on the object. We began slowly approaching the death beetle.
 
-In open space it was hard not to notice us, but the beetle, as before, sat motionless. We were already about twenty paces away. This was strange... If it had deliberately hidden, having let us get so close, it would have started to rattle its chitin threateningly. But its behavior was atypical. Unless it was itself preparing to attack us while we thought we were hunting it...
+In open space it was hard not to notice us, but the beetle, as before, sat motionless. We were already about twenty paces away. This was strange... If it had deliberately hidden, having let us get so close, it would have started to rattle its chitin threateningly. But its behavior was
+
+## Page 92
+
+atypical. Unless it was itself preparing to attack us while we thought we were hunting it...
 
 An unpleasant chill arose in my chest. I took a few more steps... And exhaled, lowering my rifle. Now you could clearly distinguish sand and bird droppings on the death beetle's carapace. Dead.
 
@@ -233,6 +247,8 @@ Irma didn't answer. I looked again at the flower, whose petals spread on both si
 I couldn't tear my eyes from the flower. Something was wrong with it... If you didn't count my associations with caterpillars, it was beautiful. The stamens danced just as charmingly in the wind, and the aroma was intoxicating. And strangely, when we got closer, the smell didn't become either unpleasant or stupefying, but instead became somehow voluminous and so strikingly delicious that saliva flowed. New notes opened in it, and I wanted to climb inside the flower to feel how it smelled there...
 
 Irma bent over the second death beetle. From below it also turned out to be "stitched" to the soil with white threads, but the carapace was already almost empty.
+
+## Page 93
 
 "It rotted from the inside!" Irma said. "We know there are no putrefactive bacteria on this planet, but this death beetle did rot! Look!"
 
@@ -260,6 +276,8 @@ It swayed toward her, but was also caught. Irma stuffed it into the same bag. Sh
 
 The cloud hung around the helmet, settling on the glass. Irma laughed at this joke understandable only to them, wiping the visor with her glove.
 
+## Page 94
+
 "Is this dangerous?" I asked.
 
 He shrugged.
@@ -277,8 +295,6 @@ I stepped toward her.
 I carefully walked around the petals and took the bag from her hands. There was about a liter of some very light, very fine pollen.
 
 "Let's get out!" Irma commanded, and we returned to the all-terrain vehicle.
-
-## Page 88
 
 It was black, completely matte and fine like powder. Like dust. But the grains still had shape and weren't round but elongated. Irma and the corporal took off their helmets and began pouring the pollen into small bags. At one moment Irma carefully stuck her pinky into the large bag and got a tiny bit on the very tip of her nail. Bending over, she noisily sucked the black pollen into her nose. Froze. Then sharply straightened, throwing back her head, and breathed deeply.
 
@@ -301,6 +317,8 @@ Irma took the bag and with fantastic dexterity climbed onto the two-meter all-te
 The corporal caught my gaze.
 
 "Impressed?"
+
+## Page 95
 
 "Indeed..." I nodded. "Not bad for someone who's on something..."
 
@@ -346,6 +364,8 @@ Irma easily jumped down from the armor and approached Okamura looking like she w
 
 Irma looked as if trying to incinerate the corporal with her gaze.
 
+## Page 96
+
 He stuck his hand in the bag, got a decent pinch on his pinky and showed it to Irma. Like a magician demonstrating an empty top hat. I was standing behind Okamura and could see: he tricked Irma. Raising his pinky to his nostril, he sharply plugged it with his finger, pretended to inhale, and turning away, shook the pollen onto the ground. Slick — from the side it seemed he did everything.
 
 Irma nodded and again climbed onto the all-terrain vehicle to portion out the black powder.
@@ -377,5 +397,3 @@ Okamura easily jumped onto the all-terrain vehicle. I don't know about a world h
 "You think you recovered because of the pollen?" I asked the Japanese.
 
 "It grows neurons," Irma answered for him, "millions of neurons per hour! Restores muscle and bone tissue, increases reaction time. Lots of things."
-
-## Page 89

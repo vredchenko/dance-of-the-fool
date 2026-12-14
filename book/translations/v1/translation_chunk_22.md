@@ -168,9 +168,11 @@ I stared at her. She giggled. Joking. Decided to relieve the tension.
 
 We walked silently. I stared at the jungle that had grown here under artificial light. In some rooms were whole bushes. A thought flashed that there might be animals here. Light panels burned with carefree dim light, as if they were nightlights in the corridor of a house wrapped in sleep. Or rather, lanterns in a park... The feeling of anxiety let go. Got scared of my own fright—that's what it was. Not a premonition and not an approaching chimera. And yet I caught myself waiting for something scarier than the woman with the axe to appear. For example, a huge, calf-sized bog spider from Proxima. And I involuntarily twitched my shoulders. Yes... Spiders were the only thing missing here. Not that I have arachnophobia... But few things evoke such feelings in me as spiders.
 
-In childhood I could watch for hours as a cross-spider with a thick patterned abdomen weaves a web, but would never take it in my hands. Not because it could hypothetically bite (actually, if you take it right—it couldn't), but because of something ancient and irrefutable, written somewhere at the DNA level thousands of generations ago. And once my father showed me a karakurt. A large black spider with a round, almost spherical abdomen—so inflated, as if about to burst. And bright red dots like beads. This was in the south, at grandma's—father found it in the flowerbeds. "Never touch such spiders," he said seriously. Before that he hadn't said anything similar even about scary-looking hairy tarantulas, of which there were many.
+In childhood I could watch for hours as a cross-spider with a thick patterned abdomen weaves a web, but would never take it in my hands. Not because it could hypothetically bite (actually, if you take it right—it couldn't), but because of something ancient and irrefutable, written somewhere at the DNA level thousands of generations ago. And once my father showed me a karakurt. A large black spider with a round,
 
 ## Page 258
+
+almost spherical abdomen—so inflated, as if about to burst. And bright red dots like beads. This was in the south, at grandma's—father found it in the flowerbeds. "Never touch such spiders," he said seriously. Before that he hadn't said anything similar even about scary-looking hairy tarantulas, of which there were many.
 
 Since then the image of the karakurt attracted me. I read in reference books everything I could find about them, and the black spider with red dots became for me a symbol not even of danger but of disgusting painful death...
 
@@ -244,9 +246,11 @@ She shakes her head and seems about to cry. For two seconds I don't know what to
 
 Then I saw.
 
-The surrounding world with all its chimeras, giant spiders and dead clones ceased to exist—in the middle of the corridor stood my daughter, frightened, with tears smeared across her cheeks. My little Elza. Behind her back from around the corner crawled the gigantic karakurt missing two legs on its side, and in its movements was no more haste or predatory fuss. The prey turned out closer than it expected.
+The surrounding world with all its chimeras, giant spiders and dead clones ceased to exist—in the middle of the corridor stood my daughter, frightened, with tears smeared across her cheeks. My
 
 ## Page 262
+
+little Elza. Behind her back from around the corner crawled the gigantic karakurt missing two legs on its side, and in its movements was no more haste or predatory fuss. The prey turned out closer than it expected.
 
 I released my hands, plopping to the floor. It seems Irma also jumped down and tried to grab my sleeve, but I easily broke free. She shouted frantically after me. I didn't hear. I ran at full speed to protect my tiny daughter. Raced, blinded by the greatest of all conceivable fears—fear for her life. Not understanding that Elza couldn't be here under any, even the most fantastic circumstances. Not seeing that my little girl's legs didn't end where ankles should be, but continued, growing into the shins of Rosalyn Dilan kneeling.
 
@@ -266,7 +270,11 @@ The light immediately disappeared. My cheeks were released. For some time I sat 
 
 Behind him stood more people in white suits and transparent sealed masks covering their faces. The man stood up and approached them. The room was rectangular, large and completely empty, if you don't count the chair I was sitting on. Floor and walls faced with white tile... No windows. Only a large rectangular mirror covering the whole wall. The classic pseudo-mirror from movies came to mind, where on its other side invisible observers always stand...
 
-I'm sitting. My lower back hurts. I straightened and tried to raise my hands, but something hard immediately cut into my wrist. Looking down, I discovered with surprise on my wrists... By the way, what is this? Hard to think, as if my brain's fogged by some drugs. Earphones... Handjobs... No. Close but not it. What did they inject me with?! I jerked my hands, and the metal objects on them quietly jingled.
+I'm sitting. My lower back hurts. I straightened and tried to raise my hands, but something hard immediately cut into my wrist. Looking down, I discovered with surprise on my wrists... By the way, what is this? Hard to think, as if my brain's fogged by some drugs. Earphones...
+
+## Page 264
+
+Handjobs... No. Close but not it. What did they inject me with?! I jerked my hands, and the metal objects on them quietly jingled.
 
 The people were silent, staring at me unblinkingly. Won't be surprised if they don't blink behind their masks... Handcuffs! Remembered the word. Lord, why am I in handcuffs... How long have I been here? This thought led me to a dead end. Don't even remember how I ended up in this room...
 
@@ -284,8 +292,4 @@ Perplexed, I uncertainly shrugged. For a moment the light went out and immediate
 
 And if they're in suits and I'm not... Understanding came sharply, like a finger snap—together with tactile sensations. Like the hardness of plastic touching my buttocks, like the smooth coolness of the floor where my feet stood. I'm naked. I lowered my eyes to make sure. Not a scrap of clothing. They stared at me just as dispassionately. For a moment it seemed this was a dream. One of those strange, stupid delusions when you find yourself in what your mother bore you in in a public place. For example, at work. There's a crowd of people around, and you walk naked as if that's how it should be. But then a timid suspicion creeps into your head: maybe you shouldn't have come to the office like this... But the suspicion is still very weak, and you try to brush it off, but as soon as the strange thought visits you, everyone immediately begins to notice your indecent nudity. They say nothing, but in their gazes (first at you, then at each other) you can absolutely clearly read the answer: no, you shouldn't have come in such a state. And here, as if breaking through a dam, shame hits you like a waterfall, trampling, shattering to pieces your self-confidence.
 
-I swear, for a few seconds I was convinced I'd wake up now. But the sensation of the surrounding environment with its hard corners and
-
-## Page 264
-
-fluorescent light, the smell of chemicals and...
+I swear, for a few seconds I was convinced I'd wake up now. But the sensation of the surrounding environment with its hard corners and fluorescent light, the smell of chemicals and...

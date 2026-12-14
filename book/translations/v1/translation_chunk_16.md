@@ -46,8 +46,6 @@ I looked attentively at Alex's photo on the display, as if this could clarify so
 
 "I'll explain on site, bro! Everything's very serious. Waiting for you at the warehouses in fifteen minutes."
 
-## Page 183
-
 ### 19
 
 Alex was smoking under the blue light of lamps on the concrete pad by the back entrance. I waved to him from afar. He barely noticeably nodded and took a drag. Judging by the three cigarette butts, the guy was nervous.
@@ -59,6 +57,8 @@ Alex was smoking under the blue light of lamps on the concrete pad by the back e
 He muttered: "Follow me," flicked the butt toward the urn (missing by a good meter), somehow hunched over completely and went inside the warehouses. At the gates Alex struggled for a long time with an electronic key that resembled either a remote or a miniature smartphone, and it kept not unlocking.
 
 "Battery dead?"
+
+## Page 183
 
 "No..." Alex winced. "It's hacked. Entry is basically forbidden like this in the middle of the night..."
 
@@ -226,8 +226,6 @@ He shrugged.
 
 "Nobody has access except command. But considering all this secrecy, there's at minimum the Spear of Destiny. Well, or whatever they killed Christ with..."
 
-## Page 188
-
 ### 20
 
 I stuffed the cocoon remains deeper into a trash container on the other end of the camp, then wandered the territory for about half an hour, maybe more—went home only when I could finally calm down and quiet the whirlpool in my head. Alex and I did everything right. Now the problem with the new one hatched from the cocoon will be solved one way or another. And the cause, I hope, Irma and I will know already tonight. And then I'll decide what to do with this.
@@ -243,6 +241,8 @@ I squatted in front of her. Red eyes, swollen eyelids, a face gray with fatigue.
 "Elza?" I guessed.
 
 She nodded and burst into tears. I hugged her.
+
+## Page 188
 
 "She walked again? And you got scared..."
 
@@ -350,8 +350,10 @@ Vandlik stood up and drew air into her chest, obviously about to give some order
 
 "To the hospital with him," Vandlik commanded the stormtroopers, then loudly addressed everyone. "You'll have to stay and sign some documents! This incident will remain our secret!"
 
-Five minutes later the "black sleeves" were leading Okamura through the back entrance of the hospital. He struggled so that the painter's coverall on him tore and now hung as a long rag from his hips, and the tattooed black dragons writhed on the swollen muscles of his back, as if converging in a duel. Coming toward them was a medic who when necessary also performed the functions of the local pathologist. It was he who yesterday had brought the corporal's neighbor Jenkins for identification. Probably due to his mindset, the medic was not so struck by the very fact of the deceased Japanese man's resurrection as by the unthinkable, from the point of view of mechanics, fact of his independent release from the section in the morgue—that section had from outside a simple but reliable bolt. So, seeing the corporal in the company of "black sleeves," the medic first of all headed to the morgue, located in the basement, to clarify this strange circumstance.
+Five minutes later the "black sleeves" were leading Okamura through the back entrance of the hospital. He struggled so that the painter's coverall on him tore and now hung as a long rag from his hips, and the tattooed black dragons writhed on the swollen muscles of his back, as if converging in a duel. Coming toward them was a medic who when necessary
 
 ## Page 192
+
+also performed the functions of the local pathologist. It was he who yesterday had brought the corporal's neighbor Jenkins for identification. Probably due to his mindset, the medic was not so struck by the very fact of the deceased Japanese man's resurrection as by the unthinkable, from the point of view of mechanics, fact of his independent release from the section in the morgue—that section had from outside a simple but reliable bolt. So, seeing the corporal in the company of "black sleeves," the medic first of all headed to the morgue, located in the basement, to clarify this strange circumstance.
 
 The bolt of the needed section was absolutely intact. Confused by this fact, our medic mechanically unlocked and locked the door again, and then, without any sense, opened it. Inside, on a pull-out metal shelf, lay Corporal Okamura's corpse, the front part of whose head remained quite recognizable, while the back was completely absent. Not relying on the death-distorted features of the face, the medic took the corporal by the shoulder and slightly raised him—on the back of the deceased two black tattooed dragons intertwined in a fanciful dance.

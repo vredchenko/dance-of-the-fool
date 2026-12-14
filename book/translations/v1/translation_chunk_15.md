@@ -18,8 +18,6 @@ I looked at Irma, trying to figure out what she was getting at.
 
 "I have no idea. But having been there, the corporal decided to erase the tracking data," Irma turned to me, drilling into me with her penetrating gaze. "And what happened next, you know. Whatever happened to the corporal, it happened somewhere to the northeast. Close enough to return the same day. We'll go there right after the funeral. And then I'll tell you the rest."
 
-## Page 170
-
 ### 17
 
 She came around five. It seems to me, as soon as the entrance doors clicked, I already knew who it was. And at minimum, I was afraid it would be exactly her. And when the person who entered stopped behind my back, I immediately recognized this rare mixture of smells in the colony: tobacco and a delicate, barely perceptible aroma of perfume.
@@ -29,6 +27,8 @@ She came around five. It seems to me, as soon as the entrance doors clicked, I a
 "Reflection in the monitor? Or were you waiting for me, Gilel?"
 
 "The smell," I finally turned around. "Wonderful perfume."
+
+## Page 170
 
 Miniature and muscular, like a gymnast, Vandlik smiled at me with her best smile, and at that moment seemed attractive to me. I was so surprised by this unexpected thought that I involuntarily glanced at her breasts (probably for the first time in my life), as if wanting to make sure she was really a woman. However, Vandlik had nothing that field uniform couldn't hide. And I immediately raised my eyes, this time encountering the prickly gaze of her light, husky-like irises. Unlike the smile, there was no warmth in them. Not a single joule. In them was the excitement of a wolf that has caught its prey by the throat and with delight clenches its teeth, waiting for the crunch of vertebrae.
 
@@ -176,8 +176,6 @@ Squinting, Vandlik looked into emptiness and was silent.
 
 And Vandlik briskly walked away.
 
-## Page 176
-
 ### 18
 
 Something woke me in the middle of the night.
@@ -197,6 +195,8 @@ And here she rapidly walked somewhere. I even had to run to keep up—so decisiv
 "Wait-wait-wait, where..." I said quietly to myself.
 
 I ran around Elza a few meters and stood in front of her. I'd read somewhere that you just need to gently hug a little sleepwalker, and she'll immediately go soft, falling asleep already, so to speak, normally. But three steps from me Elza, without slowing down, turned off the path and
+
+## Page 176
 
 went on the lawn. And suddenly stopped and dropped to her knees, as if examining something on the ground.
 
@@ -292,9 +292,11 @@ Practically the whole camp lined up on the large clearing right by the Perimeter
 
 My fingers were somehow "latex," as if it wasn't a "glove" on them anymore, but they themselves had turned into prosthetics... The situation was deteriorating quite rapidly. Yesterday I discovered the "glove" reaches to the elbow, and the fingers became so numb I could stab them with a needle till they bled and not feel pain. Somewhere in the depths of my soul a weak hope still smoldered that this was still a pinched nerve, and not for the first time I thought about the need to go to a neurologist and put a period to these torments. But I still couldn't find time for the visit. And I understood the reason well. Because if it's not a nerve, then you're in deep shit, buddy.
 
-Now I was kneading my hand with my left hand, and it seemed to me a disgusting warm prosthetic. So at the funeral I almost didn't think about the dead. And not even about the cocoon in Okamura's room. I thought about what Father felt when he had the first symptoms. Interesting, did his arm go numb too? I never asked. And another thought: "Will I notice my own mental degradation? How do I know if maybe right now I'm already unable to take an IQ test even for a mediocre result?"
+Now I was kneading my hand with my left hand, and it seemed to me a disgusting warm prosthetic. So at the funeral I almost didn't think about the dead. And not even about the cocoon in Okamura's room. I thought about what Father felt when he had the first symptoms. Interesting, did his arm
 
 ## Page 179
+
+go numb too? I never asked. And another thought: "Will I notice my own mental degradation? How do I know if maybe right now I'm already unable to take an IQ test even for a mediocre result?"
 
 The chaplain conducted three different ceremonies according to the religious beliefs of the deceased. I was surprised to recognize in him the bald guy whose high singing voice three days ago proclaimed in the underground club at the warehouses "Let the fight begin!". So in the prayers I obsessively heard cruel sarcasm, as if they were giving last rites to gladiators who lost, and we all are those who'll be sent into the ring next. You have to break something in yourself to become more perfect...
 
@@ -304,11 +306,13 @@ Standing separately were about ten girls, pale, with aged faces—wives. I invol
 
 The commandant spoke. Read from a piece of paper—something standard and awkward, like himself. I didn't listen. I thought I could never do what Great-grandfather or Grandfather did. Or Father, if he really consciously stepped through the windowsill. Not because I'm so noble and don't want to cause suffering to loved ones, no. I simply can't—I'm too afraid of death. I love life too much to give it up without a fight. Even for the sake of the Corps' posthumous insurance. I suddenly realized I still hadn't lost hope. Why did I even decide I'd have the same severe form as Father! After all, there are many factors here... As a biologist, I perceived such a category as God very specifically, my ideas about Him would be called heresy by any religion, but that this world has a creator—I was absolutely convinced precisely as a scientist. So if we assume this creator hasn't abandoned us to fate, but at least is a bit interested in our life...
 
-The stream of my thoughts was brutally interrupted by the command "Attention!" and everyone in uniform straightened up, turning their heads. "At ease!" The honor guard company aimed rifles at the sky, the rifles taken off safety shrieked—and the next moment shots tore the air. Soon the urns were businesslike lowered into the holes, and clumps of grave earth thudded dully. Everyone started dispersing.
-
-Already quite far from the just-laid cemetery, Irma caught up with me.
+The stream of my thoughts was brutally interrupted by the command "Attention!" and everyone in uniform straightened up, turning their heads. "At ease!" The honor guard company aimed rifles at the sky,
 
 ## Page 180
+
+the rifles taken off safety shrieked—and the next moment shots tore the air. Soon the urns were businesslike lowered into the holes, and clumps of grave earth thudded dully. Everyone started dispersing.
+
+Already quite far from the just-laid cemetery, Irma caught up with me.
 
 "I know the place," she said without preamble.
 

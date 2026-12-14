@@ -138,7 +138,11 @@ She's not crying, but her eyes, inflamed from tears and sleeplessness, haven't d
 
 "Dream," I tell myself at the last moment.
 
-Flinching, I wake up and straighten up. It's hard to understand where I am. At a desk. This is my desk, yes... Only I don't seem to recognize it with some part of my consciousness... Metal, small, with two projection monitors... Where do I have one like this? At the biostation?
+Flinching, I wake up and straighten up. It's hard to understand where I am. At a desk. This is my desk, yes... Only I don't seem to recognize it with some
+
+## Page 437
+
+part of my consciousness... Metal, small, with two projection monitors... Where do I have one like this? At the biostation?
 
 The answer is definitely "yes"... Only for some reason it seemed like my desk should be plastic, light beige...
 

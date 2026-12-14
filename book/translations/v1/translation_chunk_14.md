@@ -168,8 +168,6 @@ This time before me was an absolutely healthy brain, without any tumors or anoma
 
 "The key word is 'had,'" her eyes burned with triumph.
 
-## Page 163
-
 ### 15
 
 Irma closed the tablet.
@@ -199,6 +197,8 @@ She threw off her bathrobe, for a moment standing before me completely naked aga
 She looked at me as if trying to understand what exactly was bothering me.
 
 "Come on! You really decided I want to sleep with you?"
+
+## Page 163
 
 I realized this probably does look exactly like that, and got embarrassed. The uniform was wet and dirty, I couldn't get into clean sheets like this... I quickly undressed and, in my underwear and undershirt, lay as far from her as I could. For some time I lay as if I'd swallowed a poker, and then sleep started to take over. I just needed to relax and fall asleep...
 

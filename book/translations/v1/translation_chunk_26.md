@@ -236,7 +236,11 @@ I threw off the blanket. The foot was bandaged. I moved my ankle—it hurt, of c
 
 "In a day," Irma looked at her watch. "In twenty-five hours, to be exact."
 
-...Probably only that night did I truly understand the meaning of the word "despair." From time to time a siren wailed monotonously. Frightened conquistadors in full gear rushed here and there. Searchlights flared at full power. Somewhere armored personnel carriers roared with engines, surveying the farthest corners of the camp. Irma and I stood by the headquarters entrance. We waited every minute. And now the roar of an all-terrain vehicle began to grow. Hope stirred in me. The vehicle approached in a cloud of snow dust. And suddenly it'll stop and from the hatch some big guy will stick out with my little daughter in his arms! And probably he'll grumble that she was two hundred meters away and there was no need to raise the whole camp. Let him say that! It would be incredibly wonderful to hear it. To hear that all the worries were in vain. That Vira, even becoming a mushroom, didn't lose that ancient and strong maternal instinct written into the very essence of a woman. Maybe she scared Elza and she ran away... Don't care. Now the hatch will open and I can hug her. But the transporter rushed past us without slowing down, and sped off to sweep another sector. Then a second one appeared and also didn't stop.
+...Probably only that night did I truly understand the meaning of the word "despair." From time to time a siren wailed monotonously. Frightened conquistadors in full gear rushed here and there. Searchlights flared at full power. Somewhere armored personnel carriers roared with engines, surveying the farthest corners of the camp. Irma and I stood by the headquarters entrance. We waited every minute. And now the roar of an all-terrain vehicle began to grow. Hope stirred in me. The vehicle approached in a cloud of snow dust. And suddenly it'll stop and from the hatch some big guy will stick out with my little daughter in his arms! And probably he'll grumble that she was two hundred meters away and there was no need to raise the whole camp. Let him
+
+## Page 311
+
+say that! It would be incredibly wonderful to hear it. To hear that all the worries were in vain. That Vira, even becoming a mushroom, didn't lose that ancient and strong maternal instinct written into the very essence of a woman. Maybe she scared Elza and she ran away... Don't care. Now the hatch will open and I can hug her. But the transporter rushed past us without slowing down, and sped off to sweep another sector. Then a second one appeared and also didn't stop.
 
 In half an hour all six armored vehicles sent to search converged on the headquarters entrance. Conquistadors climbed out of hatches and clustered, waiting for instructions. The duty officer came out with sleepy eyes, looked at me sympathetically and said: "We're waiting for the general. We'll keep searching. And..." he wanted to add something else, but didn't find the words.
 
@@ -262,7 +266,7 @@ Because officially both disappeared—the child and mother. He nodded:
 
 "I don't care, General," I said quietly and belatedly added: "Sir. My daughter's there! And wife... Daughter and wife who were allowed
 
-## Page 311
+## Page 312
 
 to come here with promises of minimal risks! I don't care what wasp's nest you stir up. Go and find her. Sir."
 
@@ -289,8 +293,6 @@ I fell silent mid-word, as if choking.
 With a sickening feeling I found the windows of the commandant's office. They're lit.
 
 "He already told you everything," Irma noted, catching my gaze.
-
-## Page 312
 
 to come here with promises of minimal risks! I don't care what wasp's nest you stir up. Go and find her. Sir."
 
