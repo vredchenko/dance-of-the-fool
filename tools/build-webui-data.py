@@ -175,7 +175,24 @@ def split_markdown(markdown: str) -> List[str]:
         if PART.match(line) or CHAPTER.match(line) or line == DISCLAIMER:
             pieces.append("")
         pieces[-1] += line + "\n"
-    return pieces
+    # Merge a piece with nothing but headings into the next one, as the
+    # segments are merged in build_structure, so the two lists stay aligned.
+    merged: List[str] = []
+    for piece in pieces:
+        if merged and not markdown_body(merged[-1]):
+            merged[-1] += piece
+        else:
+            merged.append(piece)
+    return merged
+
+
+def markdown_body(markdown: str) -> str:
+    """Markdown without its part, chapter and disclaimer headings."""
+    return "\n".join(
+        line
+        for line in markdown.strip().split("\n")
+        if not (PART.match(line) or CHAPTER.match(line) or line == DISCLAIMER)
+    ).strip()
 
 
 def find_uk_marker(text: str, kind: tuple) -> Optional[re.Match]:
@@ -322,6 +339,11 @@ def build_structure(
         uk_slices.append(rest)
 
         markdown_pieces = split_markdown(page.markdown if page else "")
+        if page and len(markdown_pieces) != len(segments):
+            problems.append(
+                f"page {page_num}: {len(markdown_pieces)} Markdown pieces"
+                f" for {len(segments)} segments"
+            )
         for index, (segment, uk_text) in enumerate(zip(segments, uk_slices)):
             uk_text = uk_text.strip()
             blocks = [b for b in map(reader_block_json, segment.blocks) if b]
@@ -345,13 +367,7 @@ def build_structure(
                 "ukrainian_text": uk_text,
                 "char_count": len(uk_text),
                 "word_count": len(uk_text.split()),
-                "english_text": "\n".join(
-                    line
-                    for line in english.strip().split("\n")
-                    if not (
-                        PART.match(line) or CHAPTER.match(line) or line == DISCLAIMER
-                    )
-                ).strip(),
+                "english_text": markdown_body(english),
                 "blocks": blocks,
                 "uncertainties": [note_json(n) for group in notes for n in group],
             }
