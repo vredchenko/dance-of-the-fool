@@ -27,8 +27,8 @@ const stripHtml = (html: string) =>
 
 // English as the reader shows it in its default (English-only) view: blocks
 // for every view plus those for English-only, which join paragraphs across page
-// seams. Taken from the rendered blocks rather than english_text, which is
-// empty for segments that open with a chapter heading.
+// seams. Taken from the rendered blocks rather than english_text, which keeps
+// each page's own Markdown and so cuts paragraphs at the page edge.
 const english = (page: PageSegment) =>
   collapse(
     page.blocks
