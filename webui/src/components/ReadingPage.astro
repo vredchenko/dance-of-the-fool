@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import PageSpread from './PageSpread.astro';
 import BottomBar from './BottomBar.astro';
+import Feedback from './Feedback.astro';
 import { contentsHref, href, neighbours, type Stop } from '../lib/book';
 
 interface Props {
@@ -71,6 +72,7 @@ const lastPage = stop.pages[stop.pages.length - 1];
   </main>
 
   <BottomBar prev={barPrev} next={barNext} />
+  <Feedback slug={stop.slug} />
 
   <script>
     // Keep the page in view in the address, for deep links

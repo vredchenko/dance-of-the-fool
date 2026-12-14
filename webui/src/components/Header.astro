@@ -435,7 +435,8 @@ const githubPath =
         b.setAttribute('aria-pressed', String(on));
       });
     };
-    applyReadingMode(localStorage.getItem('readingMode') || 'en');
+    // Start from the mode set before first paint (BaseLayout), which a feedback link can override.
+    applyReadingMode(document.documentElement.getAttribute('data-lang-mode') || 'en');
     readingModeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.readingMode || 'en';

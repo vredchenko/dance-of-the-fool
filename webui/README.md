@@ -11,6 +11,7 @@ Static website for proofreading the Ukrainian-to-English translation of "Тан�
 - **Keyboard navigation**: Use arrow keys to move between chapters
 - **Responsive design**: Works on desktop, tablet, and mobile
 - **Static generation**: Fast loading, works offline, easy to deploy
+- **Select-to-comment**: Select text, press *Comment*, and open a pre-filled GitHub issue or copy the report (see below)
 
 ## Development
 
@@ -41,6 +42,28 @@ npm run build
 npm run preview
 ```
 
+### Reader feedback
+
+`src/components/Feedback.astro`, mounted by `ReadingPage.astro`, with the report
+logic in `src/lib/feedback.js` (tested by `npm test`). Selecting text in a
+reading column shows a *Comment* button: next to the selection with a mouse,
+docked above the bottom bar on touch screens. The form opens a pre-filled
+GitHub issue (`repo.newIssue` in `src/config/links.ts`) or copies the report;
+it points readers who are unsure to the Corrections category in Discussions.
+Nothing is sent from the page itself, and there is no email route by design.
+
+Each report carries the quote, the chapter and source page, a link back to the
+passage, the source file and line range, the reading mode, theme, text size and
+viewport, the site version and commit, and the time. Long quotes are trimmed in
+the middle to keep the issue address under GitHub's limit (about 8 KB); *Copy*
+is never trimmed. The source page comes from the page references in the text,
+so a paragraph that crosses a page seam is reported from the page it starts on.
+
+The link back has the form `part-1/chapter-8/?hl=<start>&hl_end=<end>&lang=uk#page-57`.
+Opening it highlights the passage, switching to side by side for Ukrainian
+quotes (without changing the saved reading mode), and says so if the text has
+since changed.
+
 ### Data Pipeline
 
 The build process:
@@ -67,12 +90,14 @@ webui/
 │   │   ├── Header.astro
 │   │   ├── ReadingPage.astro      # Shell for the opening pages, each chapter, the disclaimer
 │   │   ├── PageSpread.astro
+│   │   ├── Feedback.astro         # Select-to-comment (see Reader feedback)
 │   │   ├── TranslatorNotes.astro
 │   │   └── Redirect.astro         # Sends retired addresses to chapters
 │   ├── layouts/
 │   │   └── BaseLayout.astro
 │   ├── lib/
 │   │   ├── book.ts                # Parts, chapters, reading order
+│   │   ├── feedback.js            # Feedback reports, deep links (+ feedback.test.js)
 │   │   └── resolve.ts             # Page number / old URL → chapter (client side)
 │   ├── pages/
 │   │   ├── index.astro            # Landing page and contents
