@@ -32,7 +32,6 @@ jobs:
     name: Site and downloads
     runs-on: ubuntu-latest
     env:
-      EPUBCHECK_VERSION: '5.2.1'
       IS_PR: ${{ github.event_name == 'pull_request' }}
     steps:
       - name: Checkout
@@ -55,11 +54,10 @@ jobs:
       - name: Install check tools
         run: |
           (cd tools/launch-check && npm ci && npx playwright install --with-deps chromium firefox webkit)
-          pip install pymupdf==1.26.6 reportlab==4.4.4 ebooklib==0.20
-          curl -sSL -o /tmp/epubcheck.zip \
-            "https://github.com/w3c/epubcheck/releases/download/v${EPUBCHECK_VERSION}/epubcheck-${EPUBCHECK_VERSION}.zip"
-          unzip -q /tmp/epubcheck.zip -d /tmp
-          java -version
+          # The book builders' versions as in release.yml, plus PyMuPDF to read the PDFs.
+          # The epubcheck package bundles the EPUBCheck jar; Java is preinstalled.
+          pip install pymupdf==1.26.6 reportlab==4.4.4 ebooklib==0.20 pyphen==0.19.0 pillow==12.0.0 epubcheck==5.4.0
+          echo "EPUBCHECK_JAR=$(python3 -c 'import epubcheck, os; print(os.path.join(os.path.dirname(epubcheck.__file__), "epubcheck.jar"))')" >> "$GITHUB_ENV"
 
       - name: Build the branch (pull requests)
         if: env.IS_PR == 'true'
@@ -91,7 +89,7 @@ jobs:
           if [ "$IS_PR" = "true" ]; then source=(--dir candidate); else source=(--tag "$TAG"); fi
           set +e
           python3 tools/launch-check/downloads.py "${source[@]}" \
-            --epubcheck "/tmp/epubcheck-${EPUBCHECK_VERSION}/epubcheck.jar" --out dist/launch-check
+            --epubcheck "$EPUBCHECK_JAR" --out dist/launch-check
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
       - name: Summary
