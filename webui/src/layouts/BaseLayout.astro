@@ -23,6 +23,8 @@ const site = import.meta.env.SITE || 'https://vredchenko.github.io';
 // Social card: public/og-card.jpg, rendered from public/plates/card.svg by
 // scripts/render-og-card.mjs. The publisher's cover is no longer the share image.
 const cardUrl = `${site.replace(/\/$/, '')}${base}og-card.jpg`;
+// The page's own address, so a shared link previews as itself (none for the 404 page).
+const pageUrl = /\/404(\.html|\/)?$/.test(Astro.url.pathname) ? null : new URL(Astro.url.pathname, site).href;
 const cardAlt = 'The title The Dance of the Fool beside an ember sun, with a poppy seed at one end of a measured line.';
 ---
 
@@ -38,6 +40,7 @@ const cardAlt = 'The title The Dance of the Fool beside an ember sun, with a pop
 
     <!-- Social / Open Graph -->
     <meta property="og:type" content="book" />
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={cardUrl} />
