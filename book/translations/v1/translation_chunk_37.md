@@ -284,11 +284,9 @@ She looks at me, smiling as if I'd asked a complete stupidity.
 
 I hurl the tray and try to wake up—the way you do it in a very realistic dream when you suddenly realize the surrounding world can't be real: I close my eyes and try to open them again—but this time for real. And I open them in the same dream.
 
-"You won't have time to wake up," Irma says calmly. "You won't have time in your body. Because soon, the mycelium will create a new one for you.
+"You won't have time to wake up," Irma says calmly. "You won't have time in your body. Because soon, the mycelium will create a new one for you."
 
 ## Page 442
-
-new one."
 
 It seems to me I put all my strength into trying to open my eyes... But I opened them in the same dream.
 
