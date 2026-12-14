@@ -4,7 +4,7 @@ Quick start guide for running the translation proofreading web UI locally.
 
 ## Prerequisites
 
-1. **Node.js 18+** - Download from [nodejs.org](https://nodejs.org/)
+1. **Node.js 22.23.4+** (Astro 7) - Download from [nodejs.org](https://nodejs.org/)
 2. **Python 3.11+** - Should already be installed for this project
 
 ## Installation
@@ -123,14 +123,14 @@ npm run dev -- --port 3000
 
 ### Styling looks broken
 
-Make sure Tailwind CSS is working:
+Tailwind 3 runs as a PostCSS plugin, configured in `webui/postcss.config.mjs`
+(there is no Astro integration for it). Check that both plugins are installed:
 
 ```bash
-# Check that @astrojs/tailwind is installed
-npm list @astrojs/tailwind
+npm list tailwindcss autoprefixer
 
-# If missing, reinstall
-npm install @astrojs/tailwind
+# If either is missing, reinstall
+npm ci
 ```
 
 ## Project Structure

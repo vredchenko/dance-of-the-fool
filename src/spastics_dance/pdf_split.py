@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Optional
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf
 except ImportError:
     print("Error: PyMuPDF not installed. Install with: pip install PyMuPDF", file=sys.stderr)
     sys.exit(1)
@@ -50,7 +50,7 @@ def split_pdf(
 
     # Open source PDF
     try:
-        doc = fitz.open(pdf_path)
+        doc = pymupdf.open(pdf_path)
     except Exception as e:
         raise Exception(f"Failed to open PDF: {e}") from e
 
@@ -95,7 +95,7 @@ def split_pdf(
         output_num = page_idx - start_idx + 1
 
         # Create new PDF with just this page
-        new_doc = fitz.open()
+        new_doc = pymupdf.open()
         new_doc.insert_pdf(doc, from_page=page_idx, to_page=page_idx)
 
         # Generate output filename

@@ -73,5 +73,5 @@ python3 tools/generate-epub.py --output dist/test-notes.epub --include-uncertain
 ## Dependencies (installed automatically in CI)
 
 - Python 3.11 · ReportLab, pyphen, Pillow (PDF) · ebooklib (EPUB) · EPUBCheck (Java)
-- Node.js 20 (webui build)
+- Node.js 24 (webui build; Astro 7 needs 22.23.4 or later)
 - Literata is vendored in `tools/fonts/`; DejaVu covers the few glyphs it lacks

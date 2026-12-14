@@ -3,12 +3,12 @@
 Demonstration of PDF chunking/splitting tools using PyMuPDF
 """
 
-import fitz  # PyMuPDF
+import pymupdf
 import os
 
 def get_pdf_info(pdf_path):
     """Get basic PDF information"""
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     info = {
         'filename': os.path.basename(pdf_path),
         'page_count': len(doc),
@@ -20,7 +20,7 @@ def get_pdf_info(pdf_path):
 
 def chunk_load_pages(pdf_path, max_pages=3):
     """Demonstrate loading pages one by one (memory efficient)"""
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     print(f"\n📄 Loading pages one by one from: {os.path.basename(pdf_path)}")
     print(f"Total pages: {len(doc)}\n")
 
@@ -40,14 +40,14 @@ def chunk_load_pages(pdf_path, max_pages=3):
 
 def split_pdf_to_single_pages(pdf_path, output_dir="pages"):
     """Split PDF into individual one-page PDFs"""
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     os.makedirs(output_dir, exist_ok=True)
 
     print(f"\n✂️  Splitting PDF into {len(doc)} single-page PDFs...")
 
     for page_num in range(len(doc)):
         # Create new PDF with just this page
-        new_doc = fitz.open()
+        new_doc = pymupdf.open()
         new_doc.insert_pdf(doc, from_page=page_num, to_page=page_num)
 
         output_path = os.path.join(output_dir, f"page_{page_num + 1:03d}.pdf")
@@ -61,8 +61,8 @@ def split_pdf_to_single_pages(pdf_path, output_dir="pages"):
 
 def extract_page_range(pdf_path, start_page, end_page, output_path):
     """Extract a specific page range to new PDF"""
-    doc = fitz.open(pdf_path)
-    new_doc = fitz.open()
+    doc = pymupdf.open(pdf_path)
+    new_doc = pymupdf.open()
     new_doc.insert_pdf(doc, from_page=start_page-1, to_page=end_page-1)
     new_doc.save(output_path)
     new_doc.close()

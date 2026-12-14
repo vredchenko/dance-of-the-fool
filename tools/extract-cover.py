@@ -3,7 +3,7 @@
 Extract book cover from PDF page 1 as an image for webui background.
 """
 
-import fitz  # PyMuPDF
+import pymupdf
 from pathlib import Path
 
 PDF_PATH = Path(__file__).parent.parent / "book" / "originals" / "pavlyuk_tanets_nedoumka_e27087_470337.pdf"
@@ -13,7 +13,7 @@ def extract_cover():
     """Extract page 1 of PDF as high-quality PNG image."""
 
     print(f"📖 Opening PDF: {PDF_PATH.name}")
-    doc = fitz.open(str(PDF_PATH))
+    doc = pymupdf.open(str(PDF_PATH))
 
     # Get first page (page 0)
     page = doc[0]
@@ -21,7 +21,7 @@ def extract_cover():
 
     # Render at 2x resolution for better quality
     zoom = 2.0
-    mat = fitz.Matrix(zoom, zoom)
+    mat = pymupdf.Matrix(zoom, zoom)
     pix = page.get_pixmap(matrix=mat, alpha=False)
 
     # Save as PNG
