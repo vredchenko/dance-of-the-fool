@@ -1,6 +1,7 @@
 ---
 import { contentsHref } from '../lib/book';
-import { repoUrl } from '../config/links';
+import { repoUrl, videoReview } from '../config/links';
+import YouTubeIcon from './YouTubeIcon.astro';
 
 const base = import.meta.env.BASE_URL;
 const aboutHref = `${base}about/`;
@@ -107,6 +108,18 @@ const githubPath =
           </svg>
         </a>
 
+        <!-- Feral Historian's video review -->
+        <a
+          href={videoReview.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+          aria-label={`Watch ${videoReview.channel}'s video review on YouTube`}
+          title={`Watch ${videoReview.channel}'s video review on YouTube`}
+        >
+          <YouTubeIcon />
+        </a>
+
         <!-- Settings -->
         <button
           type="button"
@@ -202,6 +215,15 @@ const githubPath =
             <path fill-rule="evenodd" clip-rule="evenodd" d={githubPath} />
           </svg>
           Source on GitHub ↗
+        </a>
+        <a
+          href={videoReview.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 min-h-11 text-sm text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+        >
+          <YouTubeIcon />
+          Video review by {videoReview.channel} ↗
         </a>
       </div>
 

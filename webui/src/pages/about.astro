@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import { repo, publisher, stores, maintainer } from '../config/links';
+import YouTubeIcon from '../components/YouTubeIcon.astro';
+import { repo, publisher, stores, maintainer, videoReview } from '../config/links';
 
 const base = import.meta.env.BASE_URL;
 
 const sections = [
   { id: 'book', label: 'The book' },
+  { id: 'review', label: 'Video review' },
   { id: 'author', label: 'The author' },
   { id: 'publisher', label: 'Publisher and where to buy' },
   { id: 'method', label: 'How this translation was made' },
@@ -103,7 +105,92 @@ const prose = 'text-gray-700 dark:text-gray-300 leading-relaxed space-y-4';
       </div>
     </section>
 
-    <!-- 2. The author -->
+    <!-- 2. Video review -->
+    <section id="review" class="mb-14 scroll-mt-24" aria-labelledby="review-h">
+      <h2 id="review-h" class={h2}>Video review</h2>
+      <div class={prose}>
+        <p>
+          <a href={videoReview.channelUrl} {...ext} class={`${link} font-semibold`}>{videoReview.channel}</a>
+          took the time to read this translation and then made a full video essay about the
+          novel for his English-speaking audience. For a book with no English edition, that
+          is about the best thing that could happen to it. Thank you.
+        </p>
+
+        <div class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/60 shadow-sm grid sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <a
+            href={videoReview.url}
+            {...ext}
+            class="group relative block bg-black"
+            aria-label={`Watch “${videoReview.title}” on YouTube`}
+          >
+            <img
+              src={`${base}video-review.webp`}
+              alt=""
+              class="block w-full h-full object-cover aspect-video transition-opacity group-hover:opacity-80"
+              width="960"
+              height="540"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="absolute inset-0 flex items-center justify-center">
+              <YouTubeIcon class="w-16 h-16 drop-shadow-lg transition-transform group-hover:scale-110" />
+            </span>
+          </a>
+
+          <div class="p-5 flex flex-col gap-4">
+            <a href={videoReview.channelUrl} {...ext} class="group flex items-center gap-3">
+              <img
+                src={`${base}feral-historian.webp`}
+                alt=""
+                class="w-12 h-12 rounded-full ring-1 ring-black/10 dark:ring-white/10"
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="leading-tight">
+                <span class="block font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                  {videoReview.channel}
+                </span>
+                <span class="block text-sm text-gray-500 dark:text-gray-400">{videoReview.channelHandle} on YouTube</span>
+              </span>
+            </a>
+
+            <h3 class="font-display text-2xl font-medium leading-tight text-gray-900 dark:text-white text-balance">
+              {videoReview.title}
+            </h3>
+
+            <div class="mt-auto flex flex-wrap gap-2 text-sm">
+              <a
+                href={videoReview.url}
+                {...ext}
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold tracking-wide transition-colors"
+              >
+                Watch the review ↗
+              </a>
+              <a
+                href={videoReview.channelUrl}
+                {...ext}
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:border-blue-500 dark:hover:border-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-bold tracking-wide transition-colors"
+              >
+                Visit the channel ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p>
+          Like any proper review it talks about the plot, so if you would rather go in cold,
+          read first and watch after. And if you enjoy it, his channel has plenty more in the
+          same vein; subscribing is the cheapest way to say thanks.
+        </p>
+        <p class="text-xs text-gray-500 dark:text-gray-400">
+          Video, thumbnail and channel picture © {videoReview.channel}, shown here to point you to his work.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. The author -->
     <section id="author" class="mb-14 scroll-mt-24" aria-labelledby="author-h">
       <h2 id="author-h" class={h2}>The author</h2>
       <div class={prose}>
@@ -133,7 +220,7 @@ const prose = 'text-gray-700 dark:text-gray-300 leading-relaxed space-y-4';
       </div>
     </section>
 
-    <!-- 3. Publisher and where to buy -->
+    <!-- 4. Publisher and where to buy -->
     <section id="publisher" class="mb-14 scroll-mt-24" aria-labelledby="publisher-h">
       <h2 id="publisher-h" class={h2}>Publisher and where to buy</h2>
       <div class={prose}>
@@ -180,7 +267,7 @@ const prose = 'text-gray-700 dark:text-gray-300 leading-relaxed space-y-4';
       </div>
     </section>
 
-    <!-- 4. How this translation was made -->
+    <!-- 5. How this translation was made -->
     <section id="method" class="mb-14 scroll-mt-24" aria-labelledby="method-h">
       <h2 id="method-h" class={h2}>How this translation was made</h2>
       <div class={prose}>
@@ -239,7 +326,7 @@ const prose = 'text-gray-700 dark:text-gray-300 leading-relaxed space-y-4';
       </div>
     </section>
 
-    <!-- 5. Get in touch -->
+    <!-- 6. Get in touch -->
     <section id="contact" class="mb-6 scroll-mt-24" aria-labelledby="contact-h">
       <h2 id="contact-h" class={h2}>Get in touch</h2>
       <div class={prose}>
