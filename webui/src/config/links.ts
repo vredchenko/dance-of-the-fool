@@ -40,6 +40,15 @@ export const stores = {
   goodreads: 'https://www.goodreads.com/book/show/49447405',
 };
 
+/** Feral Historian's video review of the novel, made from this translation. */
+export const videoReview = {
+  title: 'The Dance of the Fool: Chimeras and Conquistadors',
+  url: 'https://www.youtube.com/watch?v=o8YN6-iJuWg',
+  channel: 'Feral Historian',
+  channelHandle: '@feralhistorian',
+  channelUrl: 'https://www.youtube.com/@feralhistorian',
+};
+
 /** The maintainer's public channels. No email or LinkedIn, by the owner's choice. */
 export const maintainer = {
   site: 'https://tinkerlab.dev/',

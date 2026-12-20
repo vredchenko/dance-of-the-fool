@@ -21,6 +21,8 @@ and a web reader for proofreading the translation.
   <em>The web reader is published to GitHub Pages at <a href="https://vredchenko.github.io/dance-of-the-fool/">vredchenko.github.io/dance-of-the-fool</a>.</em>
 </p>
 
+Heartfelt thanks to [Feral Historian](https://www.youtube.com/@feralhistorian) for producing a video review of the book for an English-speaking audience: watch [_The Dance of the Fool: Chimeras and Conquistadors_](https://www.youtube.com/watch?v=o8YN6-iJuWg) on YouTube.
+
 > [!IMPORTANT]
 > **This is a fan translation, published for non-commercial and educational purposes.**
 > It is **not** authorized by or affiliated with the author or the original publisher.
